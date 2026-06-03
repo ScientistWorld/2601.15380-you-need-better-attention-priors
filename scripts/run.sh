@@ -1,9 +1,9 @@
 #!/bin/bash
-# Compute-node entry point for the train/test scoring pass.
+# Compute-node entry point for a fresh reproduction run.
 
 set -e
 
 cd /home/user
 
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash scripts/reproduce.sh
+python validate.py --compare

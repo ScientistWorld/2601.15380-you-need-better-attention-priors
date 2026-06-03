@@ -12,7 +12,7 @@ The paper derives standard attention as a KL-regularized optimal transport solut
 ## Key Results
 
 - On C4 with 125M GPT-style models, the paper reports GOAT improves in-distribution perplexity over ALiBi by 1.55 points while preserving long-context extrapolation.
-- On synthetic retrieval tasks, GOAT remains near-perfect at contexts far beyond the training window while RoPE, interpolated RoPE, sinusoidal encodings, and ALiBi degrade.
+- On synthetic retrieval tasks, GOAT remains near-perfect at contexts far beyond the training window while RoPE, interpolated RoPE, and sinusoidal encodings degrade.
 - On the copy-mixture toy task, GOAT learns a decomposed prior with a first-token sink and a relative local component.
 
 ## Reproduced Result

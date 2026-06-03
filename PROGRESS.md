@@ -2,6 +2,9 @@
 
 ## What Works
 
+- Final audit on 2026-06-03 confirmed `python validate.py --compare` passes from the current workspace, with method/eval separation intact and official scores recomputed from prediction artifacts.
+- `scoring/reference.json` now includes paper-reported C4 and DNA reference-only experiments alongside the reduced-scale passkey gym targets.
+- `scripts/run.sh` now invokes the full end-to-end reproduction path (`scripts/reproduce.sh`) followed by validation.
 - Verification pass on 2026-06-03 confirmed `python validate.py --compare` passes with both scored passkey experiments and the benchmark packaging checks.
 - Continuation audit on 2026-06-03 found and fixed an evaluation provenance issue: official accuracy metrics are now recomputed from full prediction/label artifacts rather than copied from method-authored summaries.
 - `method/train_passkey.py` now writes complete prediction records for train-length, extrapolated-length, and deep-extrapolation splits.
@@ -48,6 +51,7 @@ The copy-mixture diagnostic remains a negative secondary result:
 
 ## Issues
 
+- Final audit found no blocking packaging or scoring issues. `scripts/run.sh` now performs a fresh end-to-end reproduction, while `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` remain available for verifier slice checks.
 - Continuation audit found an evaluation provenance issue: the previous evaluator copied benefit metrics from method-authored summaries and method outputs contained sampled predictions. This was fixed by writing complete prediction artifacts and recomputing all official accuracy metrics in `eval/`.
 - Validation attempt 1 failed because the 8-digit standard-attention operational reference target used `0.20` for extrapolated token accuracy while the reproduced reduced-scale baseline was `0.4677`. The paper does not tabulate this value; after inspecting Figure 3(a), the target was corrected to a plotted-range value of `0.45`, and `python validate.py --compare` passes.
 - Continuation audit found one documentation mismatch: `briefing/problem.md` still listed copy-mixture prior mass as a success criterion even though official scoring only includes passkey retrieval. This was fixed by clarifying copy-mixture as an unscored secondary diagnostic.

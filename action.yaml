@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification fixed method-agnostic docs and evaluator label/constraint checks; validate.py --compare passes."
+notes: "Final audit revalidated core_claim_plus: validate.py --compare passes, GOAT method code is faithful, run.sh uses the full reproduction path, and scores are recomputed from prediction artifacts."

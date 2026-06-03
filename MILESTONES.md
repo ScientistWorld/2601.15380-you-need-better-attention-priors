@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-03 06:53] - core_claim_plus
+- Revalidated the current packaged environment with `python validate.py --compare`; scoring, artifact-based evaluation, import separation, train/test score slices, and shared-path checks all pass.
+- Confirmed the implemented method still uses the paper's GOAT computation: Fourier relative prior factors, explicit key-only sink lane, content/prior head split, and a single SDPA call.
+- Added paper-reported C4 and DNA reference-only experiments to `scoring/reference.json` and restored `scripts/run.sh` to the full reproduction path.
+- No additional GPU job was needed because prior compute artifacts already support `core_claim_plus` on two passkey retrieval settings.
+
 ### [2026-06-03 06:51] - core_claim_plus
 - Completed final verification of the packaged gym at milestone `core_claim_plus`.
 - Tightened method-agnostic documentation for from-scratch agents and fixed evaluator reuse issues so labels and constraint metrics are checked from artifacts instead of trusted blindly.

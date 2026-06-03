@@ -1,8 +1,8 @@
 {
   "experiments": {
     "passkey_long_context_retrieval": {
-      "description": "Long-context passkey retrieval from Figure 3: train within a short context window and evaluate span-token retrieval at extrapolated context lengths.",
-      "weight": 0.65,
+      "description": "Reduced-scale long-context passkey retrieval benchmark based on Figure 3: train within a short context window and evaluate span-token retrieval at extrapolated context lengths. Figure 3 is plotted rather than tabulated, so the numeric values here are operational targets for this gym and the paper-reported setup is captured in the C4/DNA reference experiments below.",
+      "weight": 0.55,
       "primary_metric": "extrap_token_accuracy",
       "metrics": {
         "train_token_accuracy": {
@@ -59,7 +59,7 @@
     },
     "passkey_8digit_long_context_retrieval": {
       "description": "Long-context passkey retrieval with an 8-digit answer length, evaluated as an additional extrapolation setting at reduced context/model scale. Figure 3 is plotted rather than tabulated, so baseline targets use approximate plotted ranges rather than exact table values.",
-      "weight": 0.35,
+      "weight": 0.30,
       "primary_metric": "extrap_token_accuracy",
       "metrics": {
         "train_token_accuracy": {
@@ -111,6 +111,114 @@
           "extrap_exact_accuracy": 0.15,
           "param_count_M": 0.52,
           "dense_bias_elements": 0
+        }
+      }
+    },
+    "c4_language_modeling_paper": {
+      "description": "Paper-reported C4 125M language-modeling result from Figure 2 and Table 1. This reference-only experiment records the published setup and in-window perplexity trade-off; it is not reproduced at full scale in this workspace.",
+      "weight": 0.10,
+      "primary_metric": "in_window_perplexity",
+      "metrics": {
+        "in_window_perplexity": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Published in-distribution C4 perplexity from the Figure 2 inset."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Published model size, approximately 125M parameters."
+        },
+        "train_tokens_B": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Published C4 training budget in billions of tokens."
+        },
+        "train_context_length": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Published training context length."
+        },
+        "max_eval_context_multiple": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Published extrapolation range as a multiple of the training context."
+        }
+      },
+      "results": {
+        "rope": {
+          "type": "baseline",
+          "in_window_perplexity": 33.24,
+          "param_count_M": 125.0,
+          "train_tokens_B": 4.0,
+          "train_context_length": 2048,
+          "max_eval_context_multiple": 16.0
+        },
+        "alibi": {
+          "type": "baseline",
+          "in_window_perplexity": 32.49,
+          "param_count_M": 125.0,
+          "train_tokens_B": 4.0,
+          "train_context_length": 2048,
+          "max_eval_context_multiple": 16.0
+        },
+        "goat": {
+          "type": "proposed",
+          "in_window_perplexity": 30.95,
+          "param_count_M": 125.0,
+          "train_tokens_B": 4.0,
+          "train_context_length": 2048,
+          "max_eval_context_multiple": 16.0
+        }
+      }
+    },
+    "dna_modeling_paper": {
+      "description": "Paper-reported human-reference genome language-modeling result from Figure 4. This reference-only experiment records the published NLL, bits/base, memory, and GC-profile metrics.",
+      "weight": 0.05,
+      "primary_metric": "validation_nll",
+      "metrics": {
+        "validation_nll": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Published validation negative log-likelihood."
+        },
+        "bits_per_base": {
+          "higher_is_better": false,
+          "coefficient": -0.8,
+          "description": "Published bits per base."
+        },
+        "peak_cuda_memory_GB": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Published peak CUDA memory allocation."
+        },
+        "gc_percent_pearson": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Published Pearson correlation between generated and ground-truth sliding-window GC percentage."
+        },
+        "num_continuations": {
+          "higher_is_better": false,
+          "coefficient": -0.05,
+          "description": "Published number of continuations used for the generative-quality metrics."
+        }
+      },
+      "results": {
+        "rope": {
+          "type": "baseline",
+          "validation_nll": 1.2054,
+          "bits_per_base": 1.7390,
+          "peak_cuda_memory_GB": 2.86,
+          "gc_percent_pearson": 0.320,
+          "num_continuations": 3
+        },
+        "goat": {
+          "type": "proposed",
+          "validation_nll": 1.1294,
+          "bits_per_base": 1.6294,
+          "peak_cuda_memory_GB": 1.83,
+          "gc_percent_pearson": 0.466,
+          "num_continuations": 3
         }
       }
     }
