@@ -31,4 +31,4 @@
 - Both methods used comparable parameter counts and zero dense prior-bias elements, satisfying the kernel-compatible constraint.
 
 ## Stop Justification
-- Not stopped.
+- Stopping at `core_claim`: the passkey retrieval benchmark reproduces the paper's central long-context retrieval claim at reduced scale, with a same-size standard-attention baseline and constraint metrics recorded.
