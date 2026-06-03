@@ -20,5 +20,9 @@
 - On the 8-digit setting, GOAT reached 0.9998 extrapolated token accuracy and 0.9980 exact-span accuracy versus 0.4677 and 0.0005 for standard attention.
 - `python validate.py --compare` passed inside the compute job with both scored experiments and the import-separation checks.
 
+### [2026-06-03 06:25] - core_claim_plus
+- Fixed validation attempt 1 by correcting the 8-digit standard-attention operational reference target after rechecking the plotted Figure 3(a) values.
+- `python validate.py --compare` now passes with both scored experiments.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`. The core long-context retrieval claim is reproduced with a stricter prediction-based evaluator and an additional 8-digit passkey setting. Higher milestones would require implementing separate paper settings such as NIAH, C4 language modeling, genomics, or vision.

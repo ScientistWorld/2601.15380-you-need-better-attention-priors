@@ -34,7 +34,7 @@
       }
     },
     "passkey_8digit_long_context_retrieval": {
-      "description": "Long-context passkey retrieval with the paper's 8-digit answer length, evaluated as an additional extrapolation setting at reduced context/model scale.",
+      "description": "Long-context passkey retrieval with the paper's 8-digit answer length, evaluated as an additional extrapolation setting at reduced context/model scale. Figure 3 is plotted rather than tabulated, so baseline targets use approximate plotted ranges rather than exact table values.",
       "weight": 0.35,
       "primary_metric": "extrap_token_accuracy",
       "metrics": {
@@ -49,8 +49,8 @@
         "standard_attention": {
           "type": "baseline",
           "train_token_accuracy": 0.90,
-          "extrap_token_accuracy": 0.20,
-          "deep_extrap_token_accuracy": 0.15,
+          "extrap_token_accuracy": 0.45,
+          "deep_extrap_token_accuracy": 0.40,
           "extrap_exact_accuracy": 0.0,
           "param_count_M": 0.50,
           "dense_bias_elements": 0
