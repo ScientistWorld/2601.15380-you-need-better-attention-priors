@@ -31,6 +31,26 @@
           "param_count_M": 0.078149
         }
       }
+    },
+    "passkey_long_context_retrieval": {
+      "results": {
+        "standard_attention": {
+          "train_token_accuracy": 0.9827880859375,
+          "extrap_token_accuracy": 0.4898681640625,
+          "deep_extrap_token_accuracy": 0.4552001953125,
+          "extrap_exact_accuracy": 0.0263671875,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "goat": {
+          "train_token_accuracy": 0.9993896484375,
+          "extrap_token_accuracy": 0.8670654296875,
+          "deep_extrap_token_accuracy": 0.7137451171875,
+          "extrap_exact_accuracy": 0.5634765625,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
     }
   }
 }
