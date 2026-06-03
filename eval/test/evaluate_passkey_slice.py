@@ -325,6 +325,13 @@ def score_run(run: dict) -> dict:
     }
 
 
+def slice_counts(rows: Iterable[dict]) -> dict[str, int]:
+    counts = {}
+    for split in REQUIRED_SPLITS:
+        counts[split] = sum(1 for row in rows if row["split"] == split and row_in_slice(row))
+    return counts
+
+
 def build_scores(runs: list[dict]) -> dict:
     scores = {
         "_metadata": {
@@ -333,6 +340,7 @@ def build_scores(runs: list[dict]) -> dict:
             "source": "outputs/*/summary.json and outputs/*/predictions.jsonl",
             "artifact_prefix": "test_slice",
             "label_policy": "prefer emitted sequence labels, then regenerated synthetic labels, then legacy artifact labels",
+            "slice_counts": {},
         },
         "experiments": {},
     }
@@ -345,6 +353,8 @@ def build_scores(runs: list[dict]) -> dict:
             },
         )
         exp["results"][run["method_name"]] = score_run(run)
+        score_counts = scores["_metadata"]["slice_counts"].setdefault(run["experiment"], {})
+        score_counts[run["method_name"]] = slice_counts(run["predictions"])
     return scores
 
 
