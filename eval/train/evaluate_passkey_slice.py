@@ -284,7 +284,7 @@ def score_run(run: dict) -> dict:
         "deep_extrap_token_accuracy": deep_token,
         "extrap_exact_accuracy": extrap_exact,
         "param_count_M": float(summary["param_count_M"]),
-        "dense_bias_elements": float(summary.get("dense_bias_elements", 0.0)),
+        "dense_bias_elements": float(summary["dense_bias_elements"]),
     }
 
 

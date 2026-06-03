@@ -1,121 +1,293 @@
 #!/usr/bin/env python3
-"""Evaluate run artifacts without importing method code."""
+"""Evaluate passkey run artifacts without importing method code."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
+import sys
+from collections import defaultdict
 from pathlib import Path
+from typing import Iterable
+
+import torch
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from data.passkey import PasskeyConfig, generate_passkey_batch, inputs_targets_mask
 
 
-def load_summary(run_name: str) -> dict:
-    path = ROOT / "outputs" / run_name / "summary.json"
+OUTPUTS = ROOT / "outputs"
+EXPERIMENT_BY_KEY_LEN = {
+    4: "passkey_long_context_retrieval",
+    8: "passkey_8digit_long_context_retrieval",
+}
+REQUIRED_SPLITS = ("train_length", "extrap_length", "deep_extrap")
+SPLIT_SEED_OFFSETS = {
+    "train_length": 200,
+    "extrap_length": 300,
+    "deep_extrap": 400,
+}
+SPLIT_DEPTHS = {
+    "train_length": None,
+    "extrap_length": None,
+    "deep_extrap": 0.15,
+}
+
+
+def load_json(path: Path) -> dict:
     if not path.exists():
-        raise FileNotFoundError(f"Missing run summary: {path}")
+        raise FileNotFoundError(f"Missing JSON artifact: {path}")
     return json.loads(path.read_text())
 
 
-def summary_exists(run_name: str) -> bool:
-    return (ROOT / "outputs" / run_name / "summary.json").exists()
+def sanitize_name(value: str) -> str:
+    name = re.sub(r"[^A-Za-z0-9_]+", "_", value.strip().lower()).strip("_")
+    return name or "method"
 
 
-def load_predictions(run_name: str) -> list[dict]:
-    path = ROOT / "outputs" / run_name / "predictions.jsonl"
+def method_name(summary: dict) -> str:
+    variant = sanitize_name(str(summary.get("variant") or summary.get("run_name") or "method"))
+    if variant == "standard":
+        return "standard_attention"
+    return variant
+
+
+def key_len_from_summary(summary: dict) -> int | None:
+    config = summary.get("config")
+    if isinstance(config, dict) and "key_len" in config:
+        return int(config["key_len"])
+    if "key_len" in summary:
+        return int(summary["key_len"])
+    return None
+
+
+def config_value(summary: dict, key: str, default: int | None = None) -> int:
+    config = summary.get("config") if isinstance(summary.get("config"), dict) else {}
+    if key in config:
+        return int(config[key])
+    if key in summary:
+        return int(summary[key])
+    if default is None:
+        raise KeyError(f"Missing config value {key!r} in summary for {summary.get('run_name')}")
+    return int(default)
+
+
+def load_predictions(path: Path) -> list[dict]:
     if not path.exists():
-        raise FileNotFoundError(f"Missing run predictions: {path}")
+        raise FileNotFoundError(f"Missing prediction artifact: {path}")
     rows = []
+    seen = set()
     with path.open() as f:
         for line_no, line in enumerate(f, start=1):
             if not line.strip():
                 continue
             row = json.loads(line)
-            if "split" not in row or "prediction" not in row or "label" not in row:
+            if "split" not in row or "prediction" not in row or "sample" not in row:
                 raise ValueError(f"Malformed prediction row {line_no} in {path}")
-            if len(row["prediction"]) != len(row["label"]):
-                raise ValueError(f"Prediction/label length mismatch on row {line_no} in {path}")
+            if not isinstance(row["prediction"], list):
+                raise ValueError(f"Prediction must be a list on row {line_no} in {path}")
+            key = (row["split"], int(row["sample"]))
+            if key in seen:
+                raise ValueError(f"Duplicate prediction for split/sample {key} in {path}")
+            seen.add(key)
+            row["_line_no"] = line_no
             rows.append(row)
     return rows
 
 
-def accuracy_from_predictions(rows: list[dict], split: str) -> tuple[float, float]:
+def regenerated_labels(summary: dict, split: str) -> dict[int, list[int]]:
+    config = summary.get("config") if isinstance(summary.get("config"), dict) else {}
+    if not config or split not in SPLIT_SEED_OFFSETS:
+        raise ValueError(f"Cannot independently recover labels for split={split!r}; missing run config.")
+
+    device = torch.device("cpu")
+    seq_len = config_value(summary, "seq_len", 64) if split == "train_length" else config_value(summary, "extrap_seq_len", 192)
+    cfg = PasskeyConfig(
+        seq_len=seq_len,
+        vocab_size=config_value(summary, "vocab_size", 32),
+        key_len=config_value(summary, "key_len", 4),
+    )
+    batch_size = config_value(summary, "eval_batch_size", 128)
+    batches = config_value(summary, "eval_batches", 16)
+    gen = torch.Generator(device=device)
+    gen.manual_seed(config_value(summary, "seed", 11) + SPLIT_SEED_OFFSETS[split])
+    labels: dict[int, list[int]] = {}
+    for batch_idx in range(batches):
+        seq, mask = generate_passkey_batch(
+            batch_size,
+            cfg,
+            device=device,
+            generator=gen,
+            fixed_depth=SPLIT_DEPTHS[split],
+        )
+        _, y, answer_mask = inputs_targets_mask(seq, mask)
+        answer_gold = y[answer_mask].view(batch_size, cfg.key_len)
+        for b in range(batch_size):
+            labels[(batch_idx * batch_size) + b] = [int(v) for v in answer_gold[b].tolist()]
+    return labels
+
+
+def label_from_sequence(row: dict, summary: dict) -> list[int] | None:
+    seq = row.get("sequence") or row.get("tokens") or row.get("input_ids")
+    if seq is None:
+        return None
+    key_len = key_len_from_summary(summary)
+    if key_len is None:
+        return None
+    query_token = config_value(summary, "query_token", 17)
+    query_pos = len(seq) - key_len - 1
+    if query_pos < 0 or int(seq[query_pos]) != query_token:
+        raise ValueError(f"Cannot locate passkey query token for sample {row.get('sample')}")
+    return [int(v) for v in seq[query_pos + 1 : query_pos + 1 + key_len]]
+
+
+def trusted_labels(summary: dict, rows: Iterable[dict], split: str) -> dict[int, list[int]]:
+    generated = regenerated_labels(summary, split)
+    labels = {}
+    for row in rows:
+        sample = int(row["sample"])
+        label = label_from_sequence(row, summary) or generated.get(sample)
+        if label is None:
+            raise ValueError(f"Prediction row for split={split} sample={sample} has no recoverable label")
+        if len(row["prediction"]) != len(label):
+            raise ValueError(f"Prediction/label length mismatch for split={split} sample={sample}")
+        if "label" in row and [int(v) for v in row["label"]] != label:
+            raise ValueError(f"Emitted label disagrees with independently recovered label for split={split} sample={sample}")
+        labels[sample] = label
+    return labels
+
+
+def accuracy_from_predictions(rows: list[dict], summary: dict, split: str) -> tuple[float, float]:
     split_rows = [row for row in rows if row["split"] == split]
     if not split_rows:
         raise ValueError(f"Missing prediction rows for split {split!r}")
+    labels = trusted_labels(summary, split_rows, split)
     correct = 0
     total = 0
     exact = 0
     for row in split_rows:
         pred = row["prediction"]
-        label = row["label"]
+        label = labels[int(row["sample"])]
         correct += sum(int(p == y) for p, y in zip(pred, label))
         total += len(label)
         exact += int(all(p == y for p, y in zip(pred, label)))
     return correct / max(total, 1), exact / len(split_rows)
 
 
-def passkey_scores(goat_run: str, baseline_run: str) -> dict:
-    passkey_goat = load_summary(goat_run)
-    passkey_baseline = load_summary(baseline_run)
-    goat_predictions = load_predictions(goat_run)
-    baseline_predictions = load_predictions(baseline_run)
-    baseline_train_token, _ = accuracy_from_predictions(baseline_predictions, "train_length")
-    baseline_extrap_token, baseline_extrap_exact = accuracy_from_predictions(baseline_predictions, "extrap_length")
-    baseline_deep_token, _ = accuracy_from_predictions(baseline_predictions, "deep_extrap")
-    goat_train_token, _ = accuracy_from_predictions(goat_predictions, "train_length")
-    goat_extrap_token, goat_extrap_exact = accuracy_from_predictions(goat_predictions, "extrap_length")
-    goat_deep_token, _ = accuracy_from_predictions(goat_predictions, "deep_extrap")
+def dense_bias_elements(summary: dict) -> float:
+    if "dense_bias_elements" not in summary:
+        raise KeyError(f"Run {summary.get('run_name')} did not report dense_bias_elements.")
+    return float(summary["dense_bias_elements"])
+
+
+def discover_runs() -> list[dict]:
+    if not OUTPUTS.exists():
+        raise FileNotFoundError(f"Missing outputs directory: {OUTPUTS}")
+
+    candidates = []
+    for summary_path in sorted(OUTPUTS.glob("*/summary.json")):
+        run_dir = summary_path.parent
+        predictions_path = run_dir / "predictions.jsonl"
+        if not predictions_path.exists():
+            continue
+        summary = load_json(summary_path)
+        key_len = key_len_from_summary(summary)
+        if key_len not in EXPERIMENT_BY_KEY_LEN:
+            continue
+        predictions = load_predictions(predictions_path)
+        present_splits = {row["split"] for row in predictions}
+        if not set(REQUIRED_SPLITS).issubset(present_splits):
+            continue
+        candidates.append(
+            {
+                "run_name": str(summary.get("run_name") or run_dir.name),
+                "method_name": method_name(summary),
+                "experiment": EXPERIMENT_BY_KEY_LEN[key_len],
+                "summary": summary,
+                "predictions": predictions,
+            }
+        )
+
+    if not candidates:
+        raise FileNotFoundError("No passkey prediction artifacts found under outputs/.")
+
+    by_exp_and_name: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for candidate in candidates:
+        by_exp_and_name[(candidate["experiment"], candidate["method_name"])].append(candidate)
+    for group in by_exp_and_name.values():
+        if len(group) == 1:
+            continue
+        for candidate in group:
+            candidate["method_name"] = sanitize_name(candidate["run_name"])
+    return sorted(candidates, key=lambda item: (item["experiment"], item["method_name"], item["run_name"]))
+
+
+def runs_from_legacy_contract(run_names: list[str]) -> list[dict] | None:
+    if not run_names:
+        return None
+    if len(run_names) != 6:
+        raise ValueError(
+            "Use no positional arguments for auto-discovery, or pass the legacy six run-name "
+            "arguments: copy_method copy_baseline passkey_method passkey_baseline passkey8_method passkey8_baseline."
+        )
+    explicit = [
+        ("passkey_long_context_retrieval", run_names[2]),
+        ("passkey_long_context_retrieval", run_names[3]),
+        ("passkey_8digit_long_context_retrieval", run_names[4]),
+        ("passkey_8digit_long_context_retrieval", run_names[5]),
+    ]
+    runs = []
+    for experiment, run_name in explicit:
+        run_dir = OUTPUTS / run_name
+        summary = load_json(run_dir / "summary.json")
+        runs.append(
+            {
+                "run_name": run_name,
+                "method_name": method_name(summary),
+                "experiment": experiment,
+                "summary": summary,
+                "predictions": load_predictions(run_dir / "predictions.jsonl"),
+            }
+        )
+    return runs
+
+
+def score_run(run: dict) -> dict:
+    predictions = run["predictions"]
+    summary = run["summary"]
+    train_token, _ = accuracy_from_predictions(predictions, summary, "train_length")
+    extrap_token, extrap_exact = accuracy_from_predictions(predictions, summary, "extrap_length")
+    deep_token, _ = accuracy_from_predictions(predictions, summary, "deep_extrap")
     return {
-        "results": {
-            "standard_attention": {
-                "train_token_accuracy": baseline_train_token,
-                "extrap_token_accuracy": baseline_extrap_token,
-                "deep_extrap_token_accuracy": baseline_deep_token,
-                "extrap_exact_accuracy": baseline_extrap_exact,
-                "param_count_M": passkey_baseline["param_count_M"],
-                "dense_bias_elements": passkey_baseline["dense_bias_elements"],
-            },
-            "goat": {
-                "train_token_accuracy": goat_train_token,
-                "extrap_token_accuracy": goat_extrap_token,
-                "deep_extrap_token_accuracy": goat_deep_token,
-                "extrap_exact_accuracy": goat_extrap_exact,
-                "param_count_M": passkey_goat["param_count_M"],
-                "dense_bias_elements": passkey_goat["dense_bias_elements"],
-            },
-        }
+        "train_token_accuracy": train_token,
+        "extrap_token_accuracy": extrap_token,
+        "deep_extrap_token_accuracy": deep_token,
+        "extrap_exact_accuracy": extrap_exact,
+        "param_count_M": float(summary["param_count_M"]),
+        "dense_bias_elements": dense_bias_elements(summary),
     }
+
+
+def build_scores(runs: list[dict]) -> dict:
+    scores = {"experiments": {}}
+    for run in runs:
+        exp = scores["experiments"].setdefault(run["experiment"], {"results": {}})
+        exp["results"][run["method_name"]] = score_run(run)
+    return scores
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--goat-run", default="goat_copy_mixture")
-    parser.add_argument("--baseline-run", default="standard_copy_mixture")
-    parser.add_argument("--passkey-goat-run", default="goat_passkey")
-    parser.add_argument("--passkey-baseline-run", default="standard_passkey")
-    parser.add_argument("--passkey8-goat-run", default="goat_passkey_k8")
-    parser.add_argument("--passkey8-baseline-run", default="standard_passkey_k8")
+    parser.add_argument("run_names", nargs="*")
     parser.add_argument("--output", default=str(ROOT / "scoring" / "scores.json"))
     args = parser.parse_args()
 
-    if not (summary_exists(args.passkey_goat_run) and summary_exists(args.passkey_baseline_run)):
-        raise FileNotFoundError("Missing passkey summaries; run scripts/passkey.sh before evaluation.")
-
-    scores = {
-        "experiments": {
-            "passkey_long_context_retrieval": passkey_scores(
-                args.passkey_goat_run,
-                args.passkey_baseline_run,
-            )
-        }
-    }
-    if summary_exists(args.passkey8_goat_run) and summary_exists(args.passkey8_baseline_run):
-        scores["experiments"]["passkey_8digit_long_context_retrieval"] = passkey_scores(
-            args.passkey8_goat_run,
-            args.passkey8_baseline_run,
-        )
+    runs = runs_from_legacy_contract(args.run_names) or discover_runs()
+    scores = build_scores(runs)
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(scores, indent=2) + "\n")

@@ -16,7 +16,7 @@ Hold fixed:
 - Same tracked passkey generator in `data/passkey.py`.
 - Same train and extrapolation context lengths unless reported as a separate experiment.
 - Same passkey length and vocabulary.
-- No dense prior-bias matrix in the method forward pass.
+- No context-length-specific dense routing table in the method forward pass.
 
 ## `passkey_8digit_long_context_retrieval`
 
@@ -34,4 +34,4 @@ Hold fixed:
 - Same tracked passkey generator in `data/passkey.py`.
 - Same train and extrapolation context lengths as the core passkey experiment unless reported as a separate experiment.
 - Passkey length fixed to 8 answer digits.
-- No dense prior-bias matrix in the method forward pass.
+- No context-length-specific dense routing table in the method forward pass.

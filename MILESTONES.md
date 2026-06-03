@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-03 06:51] - core_claim_plus
+- Completed final verification of the packaged gym at milestone `core_claim_plus`.
+- Tightened method-agnostic documentation for from-scratch agents and fixed evaluator reuse issues so labels and constraint metrics are checked from artifacts instead of trusted blindly.
+- `python validate.py --compare` passes after the verification edits.
+
 ### [2026-06-03 06:47] - core_claim_plus
 - Verified the current packaged environment with `python validate.py --compare`; all scoring, comparison, import-separation, artifact-reading, and shared-path checks passed.
 - Re-audited the GOAT attention path and passkey evaluator: the method uses Fourier relative priors, a key-only sink lane, content/prior dimensional separation, and a single SDPA call, while evaluation recomputes accuracies from full prediction artifacts.

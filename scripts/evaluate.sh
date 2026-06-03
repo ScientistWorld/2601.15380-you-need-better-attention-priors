@@ -26,18 +26,4 @@ cd /home/user
 
 mkdir -p scoring
 
-GOAT_RUN="${1:-goat_copy_mixture}"
-BASELINE_RUN="${2:-standard_copy_mixture}"
-PASSKEY_GOAT_RUN="${3:-goat_passkey}"
-PASSKEY_BASELINE_RUN="${4:-standard_passkey}"
-PASSKEY8_GOAT_RUN="${5:-goat_passkey_k8}"
-PASSKEY8_BASELINE_RUN="${6:-standard_passkey_k8}"
-
-python eval/evaluate_copy_mixture.py \
-  --goat-run "$GOAT_RUN" \
-  --baseline-run "$BASELINE_RUN" \
-  --passkey-goat-run "$PASSKEY_GOAT_RUN" \
-  --passkey-baseline-run "$PASSKEY_BASELINE_RUN" \
-  --passkey8-goat-run "$PASSKEY8_GOAT_RUN" \
-  --passkey8-baseline-run "$PASSKEY8_BASELINE_RUN" \
-  --output scoring/scores.json
+python eval/evaluate_copy_mixture.py --output scoring/scores.json "$@"

@@ -1,19 +1,18 @@
 # Research Direction
 
-Work within the problem space of learned attention priors for causal sequence models.
+Work within the problem space of attention-based causal sequence models that extrapolate from short training contexts to longer evaluation contexts.
 
 Allowed directions:
 
-- Improve parameterizations of additive attention priors that remain compatible with SDPA-style kernels.
-- Improve initialization, regularization, or training schedules for such priors.
-- Add faithful baselines from the paper such as RoPE, interpolated RoPE, ALiBi, or sinusoidal encodings.
+- Improve attention mechanisms, positional structure, initialization, regularization, or training schedules that preserve the benchmark constraints.
+- Add faithful baseline families from the paper or other comparable attention-based length-generalization methods.
 - Extend the benchmark to the paper's passkey retrieval, NIAH, C4, genomics, or vision settings.
 
 Out of scope:
 
 - Replacing the task with a non-attention shortcut.
 - Using retrieval systems, external memory, or non-causal access that changes the problem.
-- Materializing dense learned attention-bias tables as the core method when claiming GOAT-style kernel compatibility.
+- Materializing dense learned context-length-specific tables as the core method when claiming the scored compatibility metric.
 - Scoring by matching paper values directly instead of computing metrics from run artifacts.
 
-The current reproduction is intentionally small. It preserves the paper's core computation and now prioritizes the paper's long-context retrieval claim, while retaining the copy-mixture prior diagnostic as a secondary check.
+The current reproduction is intentionally small. It focuses on the long-context retrieval target while retaining the copy-mixture diagnostic as a secondary check.
