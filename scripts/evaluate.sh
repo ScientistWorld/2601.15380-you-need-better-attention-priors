@@ -26,5 +26,10 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+GOAT_RUN="${1:-goat_copy_mixture}"
+BASELINE_RUN="${2:-standard_copy_mixture}"
+
+python eval/evaluate_copy_mixture.py \
+  --goat-run "$GOAT_RUN" \
+  --baseline-run "$BASELINE_RUN" \
+  --output scoring/scores.json

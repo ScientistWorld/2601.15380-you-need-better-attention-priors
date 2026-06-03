@@ -2,20 +2,16 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-03 05:34] - none
+- Started reproduction work from a placeholder workspace.
+- Read the paper and identified GOAT's required computational components.
+
+### [2026-06-03 06:10] - none
+- Implemented the first runnable reproduction target around the paper's copy-mixture prior-ablation task.
+- Added the released GOAT attention implementation, a small causal LM, a standard-attention baseline, scripts, scoring targets, and documentation.
+- Submitted the first compute job to verify that the method runs and produces scores.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

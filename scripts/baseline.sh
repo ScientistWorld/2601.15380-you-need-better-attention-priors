@@ -17,4 +17,13 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+RUN_NAME="${1:-standard_copy_mixture}"
+
+python method/train_copy_mixture.py \
+  --variant standard \
+  --run-name "$RUN_NAME" \
+  --steps "${BASELINE_STEPS:-1200}" \
+  --batch-size "${BATCH_SIZE:-128}" \
+  --eval-batches "${EVAL_BATCHES:-16}" \
+  --seq-len "${SEQ_LEN:-64}" \
+  --extrap-seq-len "${EXTRAP_SEQ_LEN:-192}"

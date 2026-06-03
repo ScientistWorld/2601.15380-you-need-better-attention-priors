@@ -1,14 +1,16 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+- **Paper ID:** 2601.15380
+- **Title:** You Need Better Attention Priors
+- **Domain:** Machine Learning / Transformer Attention
+- **TL;DR:** GOAT replaces attention's implicit uniform prior with a trainable Fourier plus key-only prior implemented inside standard SDPA.
 
 ## Short Summary
 
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
+The paper derives standard attention as a KL-regularized optimal transport solution with a uniform prior. It generalizes attention by learning the prior and implements that prior through additional query/key subspaces, preserving optimized attention-kernel compatibility. The main experiments show improved long-context extrapolation, explicit attention-sink behavior, and applicability to language, retrieval, genomics, and vision.
 
 ## Key Results
 
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+- On C4 with 125M GPT-style models, the paper reports GOAT improves in-distribution perplexity over ALiBi by 1.55 points while preserving long-context extrapolation.
+- On synthetic retrieval tasks, GOAT remains near-perfect at contexts far beyond the training window while RoPE, interpolated RoPE, sinusoidal encodings, and ALiBi degrade.
+- On the copy-mixture toy task, GOAT learns a decomposed prior with a first-token sink and a relative local component.

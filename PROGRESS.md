@@ -2,36 +2,30 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the GOAT paper and identified the minimum faithful target: the copy-mixture prior-ablation task from Figure 1.
+- Vendored the paper authors' released `GoatAttention` implementation into `method/goat/`.
+- Added a small causal language model using GOAT attention and a standard SDPA baseline.
+- Added a method-agnostic copy-mixture data generator in `data/`.
+- Wired `scripts/reproduce.sh`, `scripts/method.sh`, `scripts/baseline.sh`, and `scripts/evaluate.sh`.
+- Added `scoring/reference.json` and target/constraint documentation.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute-node result has completed yet. The next submitted job trains the baseline and GOAT model and writes `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first compute job and inspect `scoring/scores.json`.
+- If GOAT does not place substantially more prior mass on the structural targets than the uniform-prior baseline, adjust training scale or hyperparameters and resubmit.
+- After the copy-mixture claim is supported, consider extending to passkey retrieval or NIAH.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper reports the copy-mixture result qualitatively in Figure 1, so the reference file uses operational reproduction targets rather than numeric paper table values.
+- PyTorch is not installed on the login node environment, so model execution is deferred to the compute container.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper's main language-model setting uses a 125M GPT-style model trained on 4B C4 tokens at context length 2048. This reproduction first uses a small Transformer on the paper's synthetic copy-mixture task to fit the available budget.
+- The implemented copy-mixture benchmark evaluates numeric prior-recovery metrics derived from the Figure 1 task because the paper does not provide a numeric table for that figure.
+- The GOAT attention algorithm itself is not replaced: it uses additive learned log-priors, Fourier relative factors, key-only sink bias, content/prior subspace separation, and a single SDPA call.

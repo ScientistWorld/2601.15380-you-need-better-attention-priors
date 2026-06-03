@@ -13,8 +13,12 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+export BASELINE_STEPS="${BASELINE_STEPS:-800}"
+export GOAT_STEPS="${GOAT_STEPS:-800}"
+export BATCH_SIZE="${BATCH_SIZE:-128}"
+export EVAL_BATCHES="${EVAL_BATCHES:-12}"
+export SEQ_LEN="${SEQ_LEN:-64}"
+export EXTRAP_SEQ_LEN="${EXTRAP_SEQ_LEN:-192}"
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/reproduce.sh
+python validate.py --compare

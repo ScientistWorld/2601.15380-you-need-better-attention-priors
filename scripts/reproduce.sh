@@ -18,7 +18,6 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+bash scripts/baseline.sh standard_copy_mixture
+bash scripts/method.sh goat_copy_mixture
+bash scripts/evaluate.sh goat_copy_mixture standard_copy_mixture
