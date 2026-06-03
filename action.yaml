@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Rerun split evaluators after adding non-scored slice-count metadata to scores_train/test."
+notes: "Hash-salted train/test split over passkey artifacts; 48 scored metrics total plus slice-count metadata; max train/test gap 0.0066; caveat: GOAT 8-digit benefit metrics are near ceiling but baseline and 4-digit depth remain informative."
