@@ -299,6 +299,36 @@ Evaluation code in `eval/` does not import `method/`. It recomputes accuracy met
 
 </details>
 
+### Iteration 7: gpt-5.5 (packager)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 1m | **GPU**: 0.0h
+- **Jobs**: 6 total (6 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-03 06:05] - core_claim
+- Confirmed the GOAT attention implementation uses the paper's actual algorithmic components: additive learned log-prior, Fourier relative factors, key-only sink bias, content/prior subspace separation, and a single SDPA forward path.
+- Reproduced the core long-context retrieval claim at reduced scale on passkey retrieval: GOAT reached 0.8671 extrapolated answer-token accuracy versus 0.4899 for the same-size standard-attention baseline, with zero dense prior-bias elements.
+- `python validate.py --compare` passes, including import-separation and evaluator-output checks.
+
+### [2026-06-03 06:10] - method_runs
+- Continuation audit found the implementation is real GOAT, but the official evaluator was copying method-authored summary metrics and the prediction artifacts only contained sampled rows.
+- Updated passkey training to write complete prediction/label records for train-length, extrapolated-length, and deep-extrapolation splits.
+- Updated evaluation to recompute benefit metrics from full prediction artifacts and prepared a rerun of the core passkey task plus an 8-digit passkey extension.
+
+### [2026-06-03 06:14] - core_claim_plus
+- Job `94e2d0cc-b8e` reran the 4-digit core passkey task and the new 8-digit passkey task with full prediction artifacts.
+- Under the stricter evaluator, GOAT reached 0.8810 extrapolated token accuracy versus 0.4579 for standard attention on the core 4-digit setting.
+- On the 8-digit setting, GOAT reached 0.9998 extrapolated token accuracy and 0.9980 exact-span accuracy versus 0.4677 and 0.0005 for standard attention.
+- `python validate.py --compare` passed inside the compute job with both scored experiments and the import-separation checks.
+
+### [2026-06-03 06:25] - core_claim_plus
+- Fixed validation attempt 1 by correcting the 8-digit standard-attention operational reference target after rechecking the plotted Figure 3(a) values.
+- `python validate.py --compare` now passes with both scored experiments.
+
+</details>
+
 
 ---
 

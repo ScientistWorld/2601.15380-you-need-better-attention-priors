@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core claim reproduced at reduced scale: GOAT passkey extrapolation beats standard attention on 4-digit and 8-digit settings while preserving comparable parameter count and zero dense-bias elements; validate.py --compare passes."
+notes: "Packaging audit complete: no external artifacts are required, download.sh is consistent with synthetic data generation, and validate.py passes."
