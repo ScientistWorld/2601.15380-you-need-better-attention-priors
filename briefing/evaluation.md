@@ -28,7 +28,7 @@ bash scripts/reproduce.sh
 This trains the standard baseline and GOAT model on copy-mixture and passkey tasks, then writes official scores for the passkey retrieval target:
 
 ```bash
-bash scripts/evaluate.sh goat_copy_mixture standard_copy_mixture goat_passkey standard_passkey
+bash scripts/evaluate.sh goat_copy_mixture standard_copy_mixture goat_passkey standard_passkey goat_passkey_k8 standard_passkey_k8
 ```
 
 Evaluation code in `eval/` does not import `method/`. It recomputes accuracy metrics from saved prediction/label records written by the method or baseline scripts, so future agents can replace the method while preserving the same output contract.

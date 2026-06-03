@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -14,5 +14,11 @@
 - Updated passkey training to write complete prediction/label records for train-length, extrapolated-length, and deep-extrapolation splits.
 - Updated evaluation to recompute benefit metrics from full prediction artifacts and prepared a rerun of the core passkey task plus an 8-digit passkey extension.
 
+### [2026-06-03 06:14] - core_claim_plus
+- Job `94e2d0cc-b8e` reran the 4-digit core passkey task and the new 8-digit passkey task with full prediction artifacts.
+- Under the stricter evaluator, GOAT reached 0.8810 extrapolated token accuracy versus 0.4579 for standard attention on the core 4-digit setting.
+- On the 8-digit setting, GOAT reached 0.9998 extrapolated token accuracy and 0.9980 exact-span accuracy versus 0.4677 and 0.0005 for standard attention.
+- `python validate.py --compare` passed inside the compute job with both scored experiments and the import-separation checks.
+
 ## Stop Justification
-- Not stopped. A compute job is being submitted to regenerate scores under the stricter evaluator.
+- Completed at milestone `core_claim_plus`. The core long-context retrieval claim is reproduced with a stricter prediction-based evaluator and an additional 8-digit passkey setting. Higher milestones would require implementing separate paper settings such as NIAH, C4 language modeling, genomics, or vision.

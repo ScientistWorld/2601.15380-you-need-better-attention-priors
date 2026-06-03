@@ -17,4 +17,4 @@ The paper derives standard attention as a KL-regularized optimal transport solut
 
 ## Reproduced Result
 
-This workspace reproduces the core long-context retrieval claim at reduced scale. A small GOAT causal model trained on 64-token passkey sequences reached 0.867 answer-token accuracy at 192 tokens, compared with 0.490 for a same-size standard-attention baseline, while using no dense prior-bias table.
+This workspace reproduces the core long-context retrieval claim at reduced scale with prediction-based evaluation. A small GOAT causal model trained on 64-token 4-digit passkey sequences reached 0.881 answer-token accuracy at 192 tokens, compared with 0.458 for a same-size standard-attention baseline. In the added 8-digit setting, GOAT reached 0.9998 extrapolated answer-token accuracy and 0.998 exact-span accuracy, compared with 0.4677 and 0.0005 for the baseline, while using no dense prior-bias table.

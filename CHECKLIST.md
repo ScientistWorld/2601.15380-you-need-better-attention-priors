@@ -15,3 +15,6 @@
 - [x] Add passkey retrieval benchmark and scoring target.
 - [x] Complete passkey retrieval job.
 - [x] Reach `core_claim` or iterate.
+- [x] Fix evaluator to recompute accuracies from full prediction artifacts.
+- [x] Complete 8-digit passkey extension.
+- [x] Reach `core_claim_plus`.
