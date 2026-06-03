@@ -2,7 +2,7 @@
   "experiments": {
     "passkey_long_context_retrieval": {
       "description": "Long-context passkey retrieval from Figure 3: train within a short context window and evaluate span-token retrieval at extrapolated context lengths.",
-      "weight": 1.0,
+      "weight": 0.65,
       "primary_metric": "extrap_token_accuracy",
       "metrics": {
         "train_token_accuracy": {"higher_is_better": true, "coefficient": 0.3},
@@ -28,6 +28,39 @@
           "extrap_token_accuracy": 0.90,
           "deep_extrap_token_accuracy": 0.85,
           "extrap_exact_accuracy": 0.65,
+          "param_count_M": 0.52,
+          "dense_bias_elements": 0
+        }
+      }
+    },
+    "passkey_8digit_long_context_retrieval": {
+      "description": "Long-context passkey retrieval with the paper's 8-digit answer length, evaluated as an additional extrapolation setting at reduced context/model scale.",
+      "weight": 0.35,
+      "primary_metric": "extrap_token_accuracy",
+      "metrics": {
+        "train_token_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "extrap_token_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "deep_extrap_token_accuracy": {"higher_is_better": true, "coefficient": 0.8},
+        "extrap_exact_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
+        "dense_bias_elements": {"higher_is_better": false, "coefficient": -0.3}
+      },
+      "results": {
+        "standard_attention": {
+          "type": "baseline",
+          "train_token_accuracy": 0.90,
+          "extrap_token_accuracy": 0.20,
+          "deep_extrap_token_accuracy": 0.15,
+          "extrap_exact_accuracy": 0.0,
+          "param_count_M": 0.50,
+          "dense_bias_elements": 0
+        },
+        "goat": {
+          "type": "proposed",
+          "train_token_accuracy": 0.90,
+          "extrap_token_accuracy": 0.75,
+          "deep_extrap_token_accuracy": 0.60,
+          "extrap_exact_accuracy": 0.15,
           "param_count_M": 0.52,
           "dense_bias_elements": 0
         }

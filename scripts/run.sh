@@ -33,5 +33,14 @@ export PASSKEY_EXTRAP_SEQ_LEN="${PASSKEY_EXTRAP_SEQ_LEN:-192}"
 export PASSKEY_KEY_LEN="${PASSKEY_KEY_LEN:-4}"
 
 bash scripts/passkey.sh standard_passkey goat_passkey
-bash scripts/evaluate.sh goat_copy_mixture standard_copy_mixture goat_passkey standard_passkey
+
+PASSKEY_KEY_LEN=8 \
+PASSKEY_BASELINE_STEPS="${PASSKEY8_BASELINE_STEPS:-1600}" \
+PASSKEY_GOAT_STEPS="${PASSKEY8_GOAT_STEPS:-2400}" \
+bash scripts/passkey.sh standard_passkey_k8 goat_passkey_k8
+
+bash scripts/evaluate.sh \
+  goat_copy_mixture standard_copy_mixture \
+  goat_passkey standard_passkey \
+  goat_passkey_k8 standard_passkey_k8
 python validate.py --compare

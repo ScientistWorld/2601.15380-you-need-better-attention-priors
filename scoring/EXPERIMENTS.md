@@ -6,4 +6,10 @@ This experiment checks whether a sequence model trained on short passkey retriev
 
 The metrics measure answer-token accuracy, exact span accuracy, model size, and whether the method uses a dense context-length-specific bias table.
 
-The experiment is scored through `scripts/evaluate.sh`, which writes `scoring/scores.json`.
+The experiment is scored through `scripts/evaluate.sh`, which recomputes accuracies from full prediction/label records and writes `scoring/scores.json`.
+
+## `passkey_8digit_long_context_retrieval`
+
+This experiment repeats the long-context retrieval check with an 8-digit hidden span. The longer answer makes exact retrieval harder and aligns the answer length with the paper's passkey setting while preserving the reduced-scale training and extrapolation protocol.
+
+The metrics are the same as the core passkey experiment: answer-token accuracy, exact span accuracy, model size, and dense-bias usage.

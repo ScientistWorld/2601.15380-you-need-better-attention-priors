@@ -50,7 +50,7 @@ def evaluate(
     total_tokens = 0
     correct = 0
     exact = 0
-    rows: list[dict[str, int]] = []
+    rows: list[dict[str, object]] = []
     gen = torch.Generator(device=device)
     gen.manual_seed(seed)
     with torch.no_grad():
@@ -67,15 +67,15 @@ def evaluate(
             total_tokens += int(answer_losses.numel())
             correct += int((answer_pred == answer_gold).sum().item())
             exact += int((answer_pred == answer_gold).all(dim=1).sum().item())
-            if batch_idx == 0:
-                for b in range(min(16, batch_size)):
-                    rows.append(
-                        {
-                            "sample": b,
-                            "prediction": [int(v) for v in answer_pred[b].detach().cpu().tolist()],
-                            "label": [int(v) for v in answer_gold[b].detach().cpu().tolist()],
-                        }
-                    )
+            for b in range(batch_size):
+                rows.append(
+                    {
+                        "batch": batch_idx,
+                        "sample": (batch_idx * batch_size) + b,
+                        "prediction": [int(v) for v in answer_pred[b].detach().cpu().tolist()],
+                        "label": [int(v) for v in answer_gold[b].detach().cpu().tolist()],
+                    }
+                )
     token_acc = correct / max(total_tokens, 1)
     exact_acc = exact / max(batches * batch_size, 1)
     perplexity = math.exp(total_loss / max(total_tokens, 1))
@@ -136,7 +136,7 @@ def train(args: argparse.Namespace) -> None:
         device=device,
         seed=args.seed + 300,
     )
-    deep_token, deep_exact, deep_ppl, _ = evaluate(
+    deep_token, deep_exact, deep_ppl, deep_rows = evaluate(
         model,
         extrap_cfg,
         batches=args.eval_batches,
@@ -163,7 +163,11 @@ def train(args: argparse.Namespace) -> None:
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     with (out_dir / "predictions.jsonl").open("w") as f:
-        for split, rows in [("train_length", train_rows), ("extrap_length", extrap_rows)]:
+        for split, rows in [
+            ("train_length", train_rows),
+            ("extrap_length", extrap_rows),
+            ("deep_extrap", deep_rows),
+        ]:
             for row in rows:
                 f.write(json.dumps({"split": split, **row}) + "\n")
     torch.save(

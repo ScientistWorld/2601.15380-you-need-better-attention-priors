@@ -2,7 +2,7 @@
 
 ## Metrics
 
-The evaluator reads run artifacts from `outputs/<run_name>/summary.json` and writes `scoring/scores.json`.
+The evaluator reads full prediction artifacts from `outputs/<run_name>/predictions.jsonl`, reads non-benefit metadata from `outputs/<run_name>/summary.json`, and writes `scoring/scores.json`.
 
 - `train_token_accuracy`: passkey answer-token accuracy at the training context length. Higher is better.
 - `extrap_token_accuracy`: passkey answer-token accuracy at a longer context length. Higher is better.
@@ -31,4 +31,4 @@ This trains the standard baseline and GOAT model on copy-mixture and passkey tas
 bash scripts/evaluate.sh goat_copy_mixture standard_copy_mixture goat_passkey standard_passkey
 ```
 
-Evaluation code in `eval/` does not import `method/`. It only reads artifacts written by the method or baseline scripts, so future agents can replace the method while preserving the same output contract.
+Evaluation code in `eval/` does not import `method/`. It recomputes accuracy metrics from saved prediction/label records written by the method or baseline scripts, so future agents can replace the method while preserving the same output contract.

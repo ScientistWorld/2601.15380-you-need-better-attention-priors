@@ -2,8 +2,11 @@
 
 ## What Works
 
+- Continuation audit on 2026-06-03 found and fixed an evaluation provenance issue: official accuracy metrics are now recomputed from full prediction/label artifacts rather than copied from method-authored summaries.
+- `method/train_passkey.py` now writes complete prediction records for train-length, extrapolated-length, and deep-extrapolation splits.
+- `eval/evaluate_copy_mixture.py` now recomputes passkey train, extrapolation, deep-extrapolation, and exact-span accuracies from `predictions.jsonl` while still reading only non-benefit metadata from summaries.
 - Audit continuation on 2026-06-03 confirmed the existing implementation is a real GOAT reproduction rather than a surrogate: `method/goat/attention.py` contains the Fourier relative prior, key-only sink term, content/prior subspace split, and SDPA forward path described in the paper.
-- Audit continuation confirmed `scripts/evaluate.sh` works standalone, `eval/` reads output summaries without importing `method/`, and `python validate.py --compare` passes.
+- The earlier evaluator passed `python validate.py --compare`; after tightening the evaluator, fresh scores require a compute rerun because the old prediction artifacts were sampled.
 - Read the GOAT paper and identified the minimum faithful target: the copy-mixture prior-ablation task from Figure 1.
 - Vendored the paper authors' released `GoatAttention` implementation into `method/goat/`.
 - Added a small causal language model using GOAT attention and a standard SDPA baseline.
@@ -17,7 +20,9 @@
 
 ## Results
 
-The completed passkey run reaches `core_claim`.
+The previous passkey scores are now treated as stale until the stricter evaluator regenerates scores from full prediction artifacts. A compute job is being submitted to rerun the 4-digit core passkey setting and an additional 8-digit passkey setting.
+
+The previous completed passkey run supported `core_claim` under the summary-based evaluator. Those numbers are retained here for comparison, but the current milestone remains `method_runs` until the stricter prediction-based evaluation job finishes.
 
 | Experiment | Method | Train token acc | Extrap token acc | Deep extrap token acc | Extrap exact acc | Params M | Dense bias elems |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
