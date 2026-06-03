@@ -17,7 +17,7 @@ The paper derives standard attention as a KL-regularized optimal transport solut
 
 ## Reproduced Result
 
-This workspace reproduces the core long-context retrieval claim at reduced scale. A small GOAT causal model trained on 64-token passkey sequences reached 0.867 answer-token accuracy at 192 tokens, compared with 0.490 for a same-size standard-attention baseline, while using no dense prior-bias table.
+This workspace reproduces the core long-context retrieval claim at reduced scale with prediction-based evaluation. A small GOAT causal model trained on 64-token 4-digit passkey sequences reached 0.881 answer-token accuracy at 192 tokens, compared with 0.458 for a same-size standard-attention baseline. In the added 8-digit setting, GOAT reached 0.9998 extrapolated answer-token accuracy and 0.998 exact-span accuracy, compared with 0.4677 and 0.0005 for the baseline, while using no dense prior-bias table.
 
 ---
 
@@ -83,7 +83,7 @@ This reproduction now prioritizes the paper's long-context passkey retrieval cla
 
 ## Metrics
 
-The evaluator reads run artifacts from `outputs/<run_name>/summary.json` and writes `scoring/scores.json`.
+The evaluator reads full prediction artifacts from `outputs/<run_name>/predictions.jsonl`, reads non-benefit metadata from `outputs/<run_name>/summary.json`, and writes `scoring/scores.json`.
 
 - `train_token_accuracy`: passkey answer-token accuracy at the training context length. Higher is better.
 - `extrap_token_accuracy`: passkey answer-token accuracy at a longer context length. Higher is better.
@@ -109,10 +109,10 @@ bash scripts/reproduce.sh
 This trains the standard baseline and GOAT model on copy-mixture and passkey tasks, then writes official scores for the passkey retrieval target:
 
 ```bash
-bash scripts/evaluate.sh goat_copy_mixture standard_copy_mixture goat_passkey standard_passkey
+bash scripts/evaluate.sh goat_copy_mixture standard_copy_mixture goat_passkey standard_passkey goat_passkey_k8 standard_passkey_k8
 ```
 
-Evaluation code in `eval/` does not import `method/`. It only reads artifacts written by the method or baseline scripts, so future agents can replace the method while preserving the same output contract.
+Evaluation code in `eval/` does not import `method/`. It recomputes accuracy metrics from saved prediction/label records written by the method or baseline scripts, so future agents can replace the method while preserving the same output contract.
 
 ---
 
@@ -183,12 +183,38 @@ Evaluation code in `eval/` does not import `method/`. It only reads artifacts wr
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-03 06:05] - core_claim
+- Confirmed the GOAT attention implementation uses the paper's actual algorithmic components: additive learned log-prior, Fourier relative factors, key-only sink bias, content/prior subspace separation, and a single SDPA forward path.
+- Reproduced the core long-context retrieval claim at reduced scale on passkey retrieval: GOAT reached 0.8671 extrapolated answer-token accuracy versus 0.4899 for the same-size standard-attention baseline, with zero dense prior-bias elements.
+- `python validate.py --compare` passes, including import-separation and evaluator-output checks.
+
+### [2026-06-03 06:10] - method_runs
+- Continuation audit found the implementation is real GOAT, but the official evaluator was copying method-authored summary metrics and the prediction artifacts only contained sampled rows.
+- Updated passkey training to write complete prediction/label records for train-length, extrapolated-length, and deep-extrapolation splits.
+- Updated evaluation to recompute benefit metrics from full prediction artifacts and prepared a rerun of the core passkey task plus an 8-digit passkey extension.
+
+### [2026-06-03 06:14] - core_claim_plus
+- Job `94e2d0cc-b8e` reran the 4-digit core passkey task and the new 8-digit passkey task with full prediction artifacts.
+- Under the stricter evaluator, GOAT reached 0.8810 extrapolated token accuracy versus 0.4579 for standard attention on the core 4-digit setting.
+- On the 8-digit setting, GOAT reached 0.9998 extrapolated token accuracy and 0.9980 exact-span accuracy versus 0.4677 and 0.0005 for standard attention.
+- `python validate.py --compare` passed inside the compute job with both scored experiments and the import-separation checks.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.

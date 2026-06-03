@@ -25,4 +25,4 @@
 - `python validate.py --compare` now passes with both scored experiments.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The core long-context retrieval claim is reproduced with a stricter prediction-based evaluator and an additional 8-digit passkey setting. Higher milestones would require implementing separate paper settings such as NIAH, C4 language modeling, genomics, or vision.
+- Completed at milestone `core_claim_plus`.
