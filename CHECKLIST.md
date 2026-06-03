@@ -9,6 +9,7 @@
 - [x] Add `scoring/reference.json`.
 - [x] Fill briefing documents.
 - [x] Fill scoring target/constraint/direction documents.
-- [ ] Complete first compute job.
-- [ ] Inspect `scoring/scores.json` and compare against targets.
+- [x] Complete first compute job.
+- [x] Inspect `scoring/scores.json` and compare against targets.
 - [ ] Reach `core_claim` or iterate.
+- [ ] Complete routing-only copy-mixture rerun.

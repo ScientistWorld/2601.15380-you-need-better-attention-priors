@@ -23,6 +23,8 @@ class ModelConfig:
     dropout: float = 0.0
     goat_pos_rank: int = 4
     goat_abs_rank: int = 4
+    goat_prior_init: str = "seeded"
+    routing_only: bool = False
 
 
 class StandardCausalAttention(nn.Module):
@@ -70,7 +72,7 @@ class GoatCausalAttention(nn.Module):
             enable_key_bias=True,
             init_scale_prior=3e-3,
             training_seq_len=cfg.seq_len,
-            prior_init="uniform",
+            prior_init=cfg.goat_prior_init,
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -81,6 +83,7 @@ class GoatCausalAttention(nn.Module):
 class Block(nn.Module):
     def __init__(self, cfg: ModelConfig, variant: str) -> None:
         super().__init__()
+        self.routing_only = cfg.routing_only
         self.ln1 = nn.LayerNorm(cfg.d_model)
         self.ln2 = nn.LayerNorm(cfg.d_model)
         self.attn = GoatCausalAttention(cfg) if variant == "goat" else StandardCausalAttention(cfg)
@@ -92,7 +95,10 @@ class Block(nn.Module):
         )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        x = x + self.attn(self.ln1(x))
+        attn_out = self.attn(self.ln1(x))
+        if self.routing_only:
+            return attn_out
+        x = x + attn_out
         x = x + self.mlp(self.ln2(x))
         return x
 

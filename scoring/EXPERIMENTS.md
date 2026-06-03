@@ -4,7 +4,7 @@
 
 This experiment checks whether a model learns the structural routes required by a copy-mixture sequence process. The training split uses shorter sequences, while the evaluation split uses longer sequences to test extrapolation.
 
-The reported metrics measure next-token quality and the probability mass assigned by the model's learned prior to the two structural source positions. They do not inspect method internals beyond the artifacts written by the run.
+The diagnostic configuration restricts direct token-to-output shortcuts so that successful prediction requires routing information from earlier sequence positions. The reported metrics measure next-token quality and the probability mass assigned by the model's learned prior to the two structural source positions. They do not inspect method internals beyond the artifacts written by the run.
 
 ## `copy_mixture_sink_behavior`
 

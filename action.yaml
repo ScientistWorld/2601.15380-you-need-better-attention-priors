@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: true
-milestone: none
-notes: "First GOAT copy-mixture reproduction job: train standard baseline and GOAT, evaluate prior recovery, and write scoring/scores.json."
+milestone: method_runs
+notes: "Rerun copy-mixture with routing-only diagnostic and seeded GOAT prior to test whether the learned attention prior recovers structural targets."

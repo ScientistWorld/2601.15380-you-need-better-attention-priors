@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -8,10 +8,16 @@
 - Started reproduction work from a placeholder workspace.
 - Read the paper and identified GOAT's required computational components.
 
-### [2026-06-03 06:10] - none
+### [2026-06-03 05:40] - none
 - Implemented the first runnable reproduction target around the paper's copy-mixture prior-ablation task.
 - Added the released GOAT attention implementation, a small causal LM, a standard-attention baseline, scripts, scoring targets, and documentation.
 - Submitted the first compute job to verify that the method runs and produces scores.
+
+### [2026-06-03 05:45] - method_runs
+- The first compute job completed successfully and wrote model checkpoints plus `scoring/scores.json`.
+- GOAT and the standard-attention baseline both trained and evaluated end-to-end on the copy-mixture task.
+- The result does not yet support the core claim: GOAT matched baseline prediction quality but assigned less prior mass to the structural targets than the uniform diagnostic.
+- Added a routing-only diagnostic configuration to remove the residual/MLP shortcut and resubmitted the copy-mixture experiment.
 
 ## Stop Justification
 - Not stopped.

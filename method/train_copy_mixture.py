@@ -135,6 +135,8 @@ def train(args: argparse.Namespace) -> None:
         n_heads=args.n_heads,
         goat_pos_rank=args.goat_pos_rank,
         goat_abs_rank=args.goat_abs_rank,
+        goat_prior_init=args.goat_prior_init,
+        routing_only=args.routing_only,
     )
     model = CopyMixtureLM(model_cfg, args.variant).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95), weight_decay=args.weight_decay)
@@ -229,6 +231,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--n-heads", type=int, default=4)
     parser.add_argument("--goat-pos-rank", type=int, default=4)
     parser.add_argument("--goat-abs-rank", type=int, default=4)
+    parser.add_argument("--goat-prior-init", choices=["uniform", "seeded"], default="seeded")
+    parser.add_argument(
+        "--routing-only",
+        action="store_true",
+        help="Use attention output directly, removing residual/MLP shortcuts for the copy-prior diagnostic.",
+    )
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--weight-decay", type=float, default=0.01)
     parser.add_argument("--grad-clip", type=float, default=1.0)
