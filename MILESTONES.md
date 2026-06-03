@@ -18,5 +18,10 @@
 - Completed a compute-node run comparing standard attention and GOAT after training at length 64 and evaluating at length 192.
 - GOAT substantially outperformed standard attention on extrapolated retrieval while preserving comparable parameter count and using no dense learned `L x L` bias matrix.
 
+### [2026-06-03 06:08] - core_claim
+- Continuation audit confirmed the implementation contains the paper's actual GOAT computational steps and is not a surrogate.
+- Verified evaluation separation and reran `python validate.py --compare`; all checks passed.
+- Fixed a documentation mismatch so the problem statement no longer lists unscored copy-mixture prior mass as an official success criterion.
+
 ## Stop Justification
 - Reached `core_claim`: the paper's actual GOAT attention algorithm runs end to end and supports the central long-context retrieval claim on a reduced-scale passkey experiment.

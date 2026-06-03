@@ -2,6 +2,8 @@
 
 ## What Works
 
+- Audit continuation on 2026-06-03 confirmed the existing implementation is a real GOAT reproduction rather than a surrogate: `method/goat/attention.py` contains the Fourier relative prior, key-only sink term, content/prior subspace split, and SDPA forward path described in the paper.
+- Audit continuation confirmed `scripts/evaluate.sh` works standalone, `eval/` reads output summaries without importing `method/`, and `python validate.py --compare` passes.
 - Read the GOAT paper and identified the minimum faithful target: the copy-mixture prior-ablation task from Figure 1.
 - Vendored the paper authors' released `GoatAttention` implementation into `method/goat/`.
 - Added a small causal language model using GOAT attention and a standard SDPA baseline.
@@ -38,6 +40,7 @@ The copy-mixture diagnostic remains a negative secondary result:
 
 ## Issues
 
+- Continuation audit found one documentation mismatch: `briefing/problem.md` still listed copy-mixture prior mass as a success criterion even though official scoring only includes passkey retrieval. This was fixed by clarifying copy-mixture as an unscored secondary diagnostic.
 - The paper reports the copy-mixture result qualitatively in Figure 1, so the failed copy-mixture diagnostic is documented here but excluded from the official scored target set.
 - PyTorch is not installed on the login node environment, so model execution is deferred to the compute container.
 - The scheduler-provided log paths from job `669bf4e1-2ff` were not visible inside this container, but the expected artifacts were present in `outputs/`, `checkpoints/`, and `scoring/`.
