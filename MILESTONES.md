@@ -24,4 +24,4 @@
 - Fixed a documentation mismatch so the problem statement no longer lists unscored copy-mixture prior mass as an official success criterion.
 
 ## Stop Justification
-- Reached `core_claim`: the paper's actual GOAT attention algorithm runs end to end and supports the central long-context retrieval claim on a reduced-scale passkey experiment.
+- Completed at milestone `core_claim`.
