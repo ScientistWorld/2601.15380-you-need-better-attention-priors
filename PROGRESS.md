@@ -2,6 +2,7 @@
 
 ## What Works
 
+- Verification pass on 2026-06-03 confirmed `python validate.py --compare` passes with both scored passkey experiments and the benchmark packaging checks.
 - Continuation audit on 2026-06-03 found and fixed an evaluation provenance issue: official accuracy metrics are now recomputed from full prediction/label artifacts rather than copied from method-authored summaries.
 - `method/train_passkey.py` now writes complete prediction records for train-length, extrapolated-length, and deep-extrapolation splits.
 - `eval/evaluate_copy_mixture.py` now recomputes passkey train, extrapolation, deep-extrapolation, and exact-span accuracies from `predictions.jsonl` while still reading only non-benefit metadata from summaries.
