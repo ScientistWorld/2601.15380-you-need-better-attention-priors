@@ -11,23 +11,30 @@
 - Completed one compute-node run: both GOAT and the baseline train, evaluate, write checkpoints, and produce `scoring/scores.json`.
 - Completed a routing-only copy-mixture rerun; it also trained and scored successfully.
 - Added a method-agnostic passkey retrieval generator, a GOAT/baseline passkey training script, evaluator support, and scoring targets for long-context retrieval.
+- Completed the passkey retrieval job and wrote `passkey_long_context_retrieval` into `scoring/scores.json`.
 
 ## Results
 
-The completed runs have reached `method_runs`, not `core_claim`.
+The completed passkey run reaches `core_claim`.
+
+| Experiment | Method | Train token acc | Extrap token acc | Deep extrap token acc | Extrap exact acc | Params M | Dense bias elems |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| passkey retrieval | standard_attention | 0.9828 | 0.4899 | 0.4552 | 0.0264 | 0.2693 | 0 |
+| passkey retrieval | goat | 0.9994 | 0.8671 | 0.7137 | 0.5635 | 0.2695 | 0 |
+
+This supports the paper's central long-context retrieval claim at reduced scale: GOAT retains substantially higher answer-token and exact-span accuracy beyond the training context length while keeping model size comparable and using no dense context-length-specific bias table.
+
+The copy-mixture diagnostic remains a negative secondary result:
 
 | Experiment | Method | Extrap accuracy | Extrap perplexity | Prior target mass |
 | --- | --- | ---: | ---: | ---: |
 | copy mixture routing-only | standard_attention | 0.8242 | 2.1840 | 0.0509 |
 | copy mixture routing-only | goat | 0.8244 | 2.1639 | 0.0053 |
 
-The prediction metrics show the training/evaluation pipeline works, but the prior metric still does not support Figure 1 prior recovery. The next run pivots to the paper's more direct Figure 3 claim: short-context passkey training followed by longer-context retrieval evaluation.
-
 ## Remaining
 
-- Run the passkey retrieval job and inspect `passkey_long_context_retrieval` in `scoring/scores.json`.
-- If passkey retrieval supports the claim, package as `core_claim` and optionally expand to NIAH or longer contexts.
-- If passkey retrieval fails, inspect training accuracy first, then adjust training length/model scale before changing the benchmark.
+- Optional next steps for future agents: increase key length to 8 digits, add NIAH depth heatmaps, or reproduce the C4 language-model setting at a larger scale.
+- Improve the copy-mixture prior diagnostic if Figure 1 reproduction is needed; current attempts did not recover the reported learned prior.
 
 ## Issues
 
@@ -35,6 +42,7 @@ The prediction metrics show the training/evaluation pipeline works, but the prio
 - PyTorch is not installed on the login node environment, so model execution is deferred to the compute container.
 - The scheduler-provided log paths from job `669bf4e1-2ff` were not visible inside this container, but the expected artifacts were present in `outputs/`, `checkpoints/`, and `scoring/`.
 - The scheduler-provided log paths from job `249b0380-024` were also not visible inside this container; artifacts were again present locally.
+- The scheduler-provided log paths from job `58591b88-cb0` were also not visible inside this container; passkey artifacts were present locally.
 
 ## Deviations from Paper
 

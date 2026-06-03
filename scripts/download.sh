@@ -20,4 +20,4 @@ set -e
 cd /home/user
 
 mkdir -p data/downloads
-echo "No external downloads are required; the copy-mixture dataset is generated from tracked code."
+echo "No external downloads are required; synthetic copy-mixture and passkey datasets are generated from tracked code."

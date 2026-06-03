@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -23,6 +23,12 @@
 - The routing-only copy-mixture job completed successfully, but GOAT still failed the prior-recovery metric.
 - Added a long-context passkey retrieval benchmark matching the paper's Figure 3 core claim more directly.
 - Prepared the next job to train standard attention and GOAT on short-context passkey retrieval and evaluate extrapolated retrieval accuracy.
+
+### [2026-06-03 05:57] - core_claim
+- The passkey retrieval job completed successfully and wrote `passkey_long_context_retrieval` scores.
+- GOAT achieved 0.867 extrapolated token accuracy versus 0.490 for standard attention at length 192 after training at length 64.
+- GOAT also achieved 0.714 token accuracy on the fixed early-depth extrapolation split versus 0.455 for standard attention.
+- Both methods used comparable parameter counts and zero dense prior-bias elements, satisfying the kernel-compatible constraint.
 
 ## Stop Justification
 - Not stopped.

@@ -13,5 +13,5 @@
 - [x] Inspect `scoring/scores.json` and compare against targets.
 - [x] Complete routing-only copy-mixture rerun.
 - [x] Add passkey retrieval benchmark and scoring target.
-- [ ] Complete passkey retrieval job.
-- [ ] Reach `core_claim` or iterate.
+- [x] Complete passkey retrieval job.
+- [x] Reach `core_claim` or iterate.

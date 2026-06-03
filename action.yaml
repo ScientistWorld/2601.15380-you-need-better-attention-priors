@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Train standard attention and GOAT on the passkey retrieval benchmark, then evaluate extrapolated long-context retrieval accuracy."
+action: done
+milestone: core_claim
+notes: "Reproduced the core long-context retrieval claim on the passkey benchmark with GOAT outperforming a same-size standard-attention baseline while using zero dense prior-bias elements."
