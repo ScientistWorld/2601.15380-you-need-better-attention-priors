@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
-test: false
+test: true
 milestone: none
-notes: ""
+notes: "First GOAT copy-mixture reproduction job: train standard baseline and GOAT, evaluate prior recovery, and write scoring/scores.json."

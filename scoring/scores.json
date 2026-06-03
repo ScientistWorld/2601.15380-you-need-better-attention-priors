@@ -1,0 +1,36 @@
+{
+  "experiments": {
+    "copy_mixture_prior_recovery": {
+      "results": {
+        "standard_attention": {
+          "extrap_accuracy": 0.8245084805846422,
+          "extrap_perplexity": 2.161287580642466,
+          "prior_target_mass": 0.05086425904955198,
+          "param_count_M": 0.152832,
+          "dense_bias_elements": 0.0
+        },
+        "goat": {
+          "extrap_accuracy": 0.82432782504363,
+          "extrap_perplexity": 2.159205635274756,
+          "prior_target_mass": 0.018216251096639192,
+          "param_count_M": 0.153034,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "copy_mixture_sink_behavior": {
+      "results": {
+        "standard_attention": {
+          "prior_sink_mass": 0.02543212952477599,
+          "prior_previous_mass": 0.02543212952477599,
+          "param_count_M": 0.152832
+        },
+        "goat": {
+          "prior_sink_mass": 0.014020607105799412,
+          "prior_previous_mass": 0.004195643978585538,
+          "param_count_M": 0.153034
+        }
+      }
+    }
+  }
+}
