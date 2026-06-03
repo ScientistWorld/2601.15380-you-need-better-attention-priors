@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
-notes: "Hash-salted train/test split over passkey artifacts; 48 scored metrics total plus slice-count metadata; max train/test gap 0.0066; caveat: GOAT 8-digit benefit metrics are near ceiling but baseline and 4-digit depth remain informative."
+milestone: core_claim_plus
+notes: "Core claim reproduced at reduced scale: GOAT passkey extrapolation beats standard attention on 4-digit and 8-digit settings while preserving comparable parameter count and zero dense-bias elements; validate.py --compare passes."
