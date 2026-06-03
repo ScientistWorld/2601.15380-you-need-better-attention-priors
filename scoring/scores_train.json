@@ -3,7 +3,33 @@
     "slice": "train",
     "split_rule": "sha256(public_train_salt, original_split, sample_index) bucket < 50",
     "source": "outputs/*/summary.json and outputs/*/predictions.jsonl",
-    "label_policy": "prefer emitted sequence labels, then regenerated synthetic labels, then legacy artifact labels"
+    "label_policy": "prefer emitted sequence labels, then regenerated synthetic labels, then legacy artifact labels",
+    "slice_counts": {
+      "passkey_8digit_long_context_retrieval": {
+        "goat": {
+          "train_length": 1049,
+          "extrap_length": 1021,
+          "deep_extrap": 999
+        },
+        "standard_attention": {
+          "train_length": 1049,
+          "extrap_length": 1021,
+          "deep_extrap": 999
+        }
+      },
+      "passkey_long_context_retrieval": {
+        "goat": {
+          "train_length": 1049,
+          "extrap_length": 1021,
+          "deep_extrap": 999
+        },
+        "standard_attention": {
+          "train_length": 1049,
+          "extrap_length": 1021,
+          "deep_extrap": 999
+        }
+      }
+    }
   },
   "experiments": {
     "passkey_8digit_long_context_retrieval": {
