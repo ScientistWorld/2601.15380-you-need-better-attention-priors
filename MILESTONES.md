@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-03 06:59] - core_claim_plus
+- Completed final quality verification for the gym package.
+- `python validate.py --compare` passes, including scoring schema, import separation, artifact-reading checks, train/test split wiring, method-key consistency, and shared-path checks.
+- Confirmed strict method-agnostic documents do not leak the paper's implementation, scoring metrics are scientific quantities rather than paper-matching objectives, and `scripts/download.sh` has no unverified external URLs.
+- Left the milestone at `core_claim_plus`; no code changes or additional compute jobs were needed.
+
 ### [2026-06-03 06:53] - core_claim_plus
 - Revalidated the current packaged environment with `python validate.py --compare`; scoring, artifact-based evaluation, import separation, train/test score slices, and shared-path checks all pass.
 - Confirmed the implemented method still uses the paper's GOAT computation: Fourier relative prior factors, explicit key-only sink lane, content/prior head split, and a single SDPA call.
