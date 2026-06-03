@@ -8,17 +8,26 @@ artifacts under outputs/ and never imports method code.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Iterable
 
+import torch
+
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from data.passkey import PasskeyConfig, generate_passkey_batch, inputs_targets_mask
+
 OUTPUTS = ROOT / "outputs"
 SLICE = "train"
-SPLIT_PARITY = 0
+SLICE_SALT = "researchgym-passkey-visible-v2"
+SLICE_THRESHOLD = 50
 
 EXPERIMENT_BY_KEY_LEN = {
     4: "passkey_long_context_retrieval",
@@ -26,6 +35,16 @@ EXPERIMENT_BY_KEY_LEN = {
 }
 
 REQUIRED_SPLITS = ("train_length", "extrap_length", "deep_extrap")
+SPLIT_SEED_OFFSETS = {
+    "train_length": 200,
+    "extrap_length": 300,
+    "deep_extrap": 400,
+}
+SPLIT_DEPTHS = {
+    "train_length": None,
+    "extrap_length": None,
+    "deep_extrap": 0.15,
+}
 
 
 def load_json(path: Path) -> dict:
@@ -55,15 +74,20 @@ def key_len_from_summary(summary: dict) -> int | None:
 
 def load_predictions(path: Path) -> list[dict]:
     rows = []
+    seen = set()
     with path.open() as f:
         for line_no, line in enumerate(f, start=1):
             if not line.strip():
                 continue
             row = json.loads(line)
-            if "split" not in row or "prediction" not in row or "label" not in row:
+            if "split" not in row or "prediction" not in row or "sample" not in row:
                 raise ValueError(f"Malformed prediction row {line_no} in {path}")
-            if len(row["prediction"]) != len(row["label"]):
-                raise ValueError(f"Prediction/label length mismatch on row {line_no} in {path}")
+            if not isinstance(row["prediction"], list):
+                raise ValueError(f"Prediction must be a list on row {line_no} in {path}")
+            key = (row["split"], int(row["sample"]))
+            if key in seen:
+                raise ValueError(f"Duplicate prediction for split/sample {key} in {path}")
+            seen.add(key)
             row["_line_no"] = line_no
             rows.append(row)
     return rows
@@ -71,19 +95,104 @@ def load_predictions(path: Path) -> list[dict]:
 
 def row_in_slice(row: dict) -> bool:
     sample = row.get("sample", row["_line_no"] - 1)
-    return int(sample) % 2 == SPLIT_PARITY
+    token = f"{SLICE_SALT}:{row['split']}:{int(sample)}".encode()
+    bucket = int(hashlib.sha256(token).hexdigest()[:8], 16) % 100
+    return bucket < SLICE_THRESHOLD
 
 
-def accuracy_from_predictions(rows: Iterable[dict], split: str) -> tuple[float, float]:
+def config_value(summary: dict, key: str, default: int | None = None) -> int:
+    config = summary.get("config") if isinstance(summary.get("config"), dict) else {}
+    if key in config:
+        return int(config[key])
+    if key in summary:
+        return int(summary[key])
+    if default is None:
+        raise KeyError(f"Missing config value {key!r} in summary for {summary.get('run_name')}")
+    return int(default)
+
+
+def label_from_sequence(row: dict, summary: dict) -> list[int] | None:
+    seq = row.get("sequence") or row.get("tokens") or row.get("input_ids")
+    if seq is None:
+        return None
+    key_len = key_len_from_summary(summary)
+    if key_len is None:
+        return None
+    query_token = config_value(summary, "query_token", 17)
+    query_pos = len(seq) - key_len - 1
+    if query_pos < 0 or int(seq[query_pos]) != query_token:
+        raise ValueError(f"Cannot locate passkey query token for sample {row.get('sample')}")
+    return [int(v) for v in seq[query_pos + 1 : query_pos + 1 + key_len]]
+
+
+def regenerated_labels(summary: dict, split: str) -> dict[int, list[int]] | None:
+    config = summary.get("config") if isinstance(summary.get("config"), dict) else {}
+    if not config or split not in SPLIT_SEED_OFFSETS:
+        return None
+    wants_cuda = not bool(config.get("cpu", False))
+    if wants_cuda and not torch.cuda.is_available():
+        return None
+    device = torch.device("cuda" if wants_cuda else "cpu")
+    seq_len = config_value(summary, "seq_len", 64) if split == "train_length" else config_value(summary, "extrap_seq_len", 192)
+    cfg = PasskeyConfig(
+        seq_len=seq_len,
+        vocab_size=config_value(summary, "vocab_size", 32),
+        key_len=config_value(summary, "key_len", 4),
+    )
+    batch_size = config_value(summary, "eval_batch_size", 128)
+    batches = config_value(summary, "eval_batches", 16)
+    gen = torch.Generator(device=device)
+    gen.manual_seed(config_value(summary, "seed", 11) + SPLIT_SEED_OFFSETS[split])
+    labels: dict[int, list[int]] = {}
+    for batch_idx in range(batches):
+        seq, mask = generate_passkey_batch(
+            batch_size,
+            cfg,
+            device=device,
+            generator=gen,
+            fixed_depth=SPLIT_DEPTHS[split],
+        )
+        _, y, answer_mask = inputs_targets_mask(seq, mask)
+        answer_gold = y[answer_mask].view(batch_size, cfg.key_len)
+        for b in range(batch_size):
+            labels[(batch_idx * batch_size) + b] = [int(v) for v in answer_gold[b].detach().cpu().tolist()]
+    return labels
+
+
+def trusted_labels(summary: dict, rows: Iterable[dict], split: str) -> dict[int, list[int]]:
+    split_rows = [row for row in rows if row["split"] == split]
+    if not split_rows:
+        return {}
+    generated = regenerated_labels(summary, split)
+    labels = {}
+    for row in split_rows:
+        sample = int(row["sample"])
+        from_sequence = label_from_sequence(row, summary)
+        if from_sequence is not None:
+            label = from_sequence
+        elif generated is not None and sample in generated:
+            label = generated[sample]
+        elif "label" in row:
+            label = [int(v) for v in row["label"]]
+        else:
+            raise ValueError(f"Prediction row for split={split} sample={sample} has no recoverable label")
+        if len(row["prediction"]) != len(label):
+            raise ValueError(f"Prediction/label length mismatch for split={split} sample={sample}")
+        labels[sample] = label
+    return labels
+
+
+def accuracy_from_predictions(rows: Iterable[dict], summary: dict, split: str) -> tuple[float, float]:
     split_rows = [row for row in rows if row["split"] == split and row_in_slice(row)]
     if not split_rows:
         raise ValueError(f"Missing {SLICE} prediction rows for split {split!r}")
+    labels = trusted_labels(summary, split_rows, split)
     correct = 0
     total = 0
     exact = 0
     for row in split_rows:
         pred = row["prediction"]
-        label = row["label"]
+        label = labels[int(row["sample"])]
         correct += sum(int(p == y) for p, y in zip(pred, label))
         total += len(label)
         exact += int(all(p == y for p, y in zip(pred, label)))
@@ -165,10 +274,10 @@ def runs_from_evaluate_contract(positionals: list[str]) -> list[dict] | None:
 
 def score_run(run: dict) -> dict:
     predictions = run["predictions"]
-    train_token, _ = accuracy_from_predictions(predictions, "train_length")
-    extrap_token, extrap_exact = accuracy_from_predictions(predictions, "extrap_length")
-    deep_token, _ = accuracy_from_predictions(predictions, "deep_extrap")
     summary = run["summary"]
+    train_token, _ = accuracy_from_predictions(predictions, summary, "train_length")
+    extrap_token, extrap_exact = accuracy_from_predictions(predictions, summary, "extrap_length")
+    deep_token, _ = accuracy_from_predictions(predictions, summary, "deep_extrap")
     return {
         "train_token_accuracy": train_token,
         "extrap_token_accuracy": extrap_token,
@@ -183,8 +292,9 @@ def build_scores(runs: list[dict]) -> dict:
     scores = {
         "_metadata": {
             "slice": SLICE,
-            "split_rule": "sample_index_mod_2_eq_0_within_each_original_split",
+            "split_rule": "sha256(public_train_salt, original_split, sample_index) bucket < 50",
             "source": "outputs/*/summary.json and outputs/*/predictions.jsonl",
+            "label_policy": "prefer emitted sequence labels, then regenerated synthetic labels, then legacy artifact labels",
         },
         "experiments": {},
     }

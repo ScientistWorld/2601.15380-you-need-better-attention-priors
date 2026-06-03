@@ -5,12 +5,36 @@
       "weight": 0.65,
       "primary_metric": "extrap_token_accuracy",
       "metrics": {
-        "train_token_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "extrap_token_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "deep_extrap_token_accuracy": {"higher_is_better": true, "coefficient": 0.8},
-        "extrap_exact_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
-        "dense_bias_elements": {"higher_is_better": false, "coefficient": -0.3}
+        "train_token_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Answer-token accuracy inside the training context window, guarding against methods that only extrapolate by sacrificing in-window behavior."
+        },
+        "extrap_token_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Headline answer-token accuracy at the longer extrapolation context length."
+        },
+        "deep_extrap_token_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Answer-token accuracy when the passkey is placed early in the long context, probing depth robustness rather than only length."
+        },
+        "extrap_exact_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Exact full-span accuracy at the extrapolation context length, catching methods that recover only part of the passkey."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Model parameter count in millions, used as a machine-independent size constraint."
+        },
+        "dense_bias_elements": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Number of materialized dense attention-bias entries, penalizing shortcuts that violate the kernel-compatible prior constraint."
+        }
       },
       "results": {
         "standard_attention": {
@@ -34,16 +58,40 @@
       }
     },
     "passkey_8digit_long_context_retrieval": {
-      "description": "Long-context passkey retrieval with the paper's 8-digit answer length, evaluated as an additional extrapolation setting at reduced context/model scale. Figure 3 is plotted rather than tabulated, so baseline targets use approximate plotted ranges rather than exact table values.",
+      "description": "Long-context passkey retrieval with an 8-digit answer length, evaluated as an additional extrapolation setting at reduced context/model scale. Figure 3 is plotted rather than tabulated, so baseline targets use approximate plotted ranges rather than exact table values.",
       "weight": 0.35,
       "primary_metric": "extrap_token_accuracy",
       "metrics": {
-        "train_token_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "extrap_token_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "deep_extrap_token_accuracy": {"higher_is_better": true, "coefficient": 0.8},
-        "extrap_exact_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
-        "dense_bias_elements": {"higher_is_better": false, "coefficient": -0.3}
+        "train_token_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Answer-token accuracy inside the training context window for the harder 8-digit answer setting."
+        },
+        "extrap_token_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Headline answer-token accuracy at the longer extrapolation context length for 8-digit passkeys."
+        },
+        "deep_extrap_token_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.8,
+          "description": "Answer-token accuracy for 8-digit passkeys placed early in the long context, probing depth robustness."
+        },
+        "extrap_exact_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Exact full-span accuracy at the extrapolation context length, made harder by the 8-digit target."
+        },
+        "param_count_M": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Model parameter count in millions, used as a machine-independent size constraint."
+        },
+        "dense_bias_elements": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Number of materialized dense attention-bias entries, penalizing shortcuts that violate the kernel-compatible prior constraint."
+        }
       },
       "results": {
         "standard_attention": {
