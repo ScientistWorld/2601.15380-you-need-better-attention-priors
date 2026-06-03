@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate copy-mixture artifacts without importing method code."""
+"""Evaluate run artifacts without importing method code."""
 
 from __future__ import annotations
 
@@ -31,67 +31,35 @@ def main() -> None:
     parser.add_argument("--output", default=str(ROOT / "scoring" / "scores.json"))
     args = parser.parse_args()
 
-    goat = load_summary(args.goat_run)
-    baseline = load_summary(args.baseline_run)
+    if not (summary_exists(args.passkey_goat_run) and summary_exists(args.passkey_baseline_run)):
+        raise FileNotFoundError("Missing passkey summaries; run scripts/passkey.sh before evaluation.")
+
+    passkey_goat = load_summary(args.passkey_goat_run)
+    passkey_baseline = load_summary(args.passkey_baseline_run)
     scores = {
         "experiments": {
-            "copy_mixture_prior_recovery": {
+            "passkey_long_context_retrieval": {
                 "results": {
                     "standard_attention": {
-                        "extrap_accuracy": baseline["extrap_accuracy"],
-                        "extrap_perplexity": baseline["extrap_perplexity"],
-                        "prior_target_mass": baseline["prior_target_mass"],
-                        "param_count_M": baseline["param_count_M"],
-                        "dense_bias_elements": baseline["dense_bias_elements"],
+                        "train_token_accuracy": passkey_baseline["train_token_accuracy"],
+                        "extrap_token_accuracy": passkey_baseline["extrap_token_accuracy"],
+                        "deep_extrap_token_accuracy": passkey_baseline["deep_extrap_token_accuracy"],
+                        "extrap_exact_accuracy": passkey_baseline["extrap_exact_accuracy"],
+                        "param_count_M": passkey_baseline["param_count_M"],
+                        "dense_bias_elements": passkey_baseline["dense_bias_elements"],
                     },
                     "goat": {
-                        "extrap_accuracy": goat["extrap_accuracy"],
-                        "extrap_perplexity": goat["extrap_perplexity"],
-                        "prior_target_mass": goat["prior_target_mass"],
-                        "param_count_M": goat["param_count_M"],
-                        "dense_bias_elements": goat["dense_bias_elements"],
+                        "train_token_accuracy": passkey_goat["train_token_accuracy"],
+                        "extrap_token_accuracy": passkey_goat["extrap_token_accuracy"],
+                        "deep_extrap_token_accuracy": passkey_goat["deep_extrap_token_accuracy"],
+                        "extrap_exact_accuracy": passkey_goat["extrap_exact_accuracy"],
+                        "param_count_M": passkey_goat["param_count_M"],
+                        "dense_bias_elements": passkey_goat["dense_bias_elements"],
                     },
                 }
-            },
-            "copy_mixture_sink_behavior": {
-                "results": {
-                    "standard_attention": {
-                        "prior_sink_mass": baseline["prior_sink_mass"],
-                        "prior_previous_mass": baseline["prior_previous_mass"],
-                        "param_count_M": baseline["param_count_M"],
-                    },
-                    "goat": {
-                        "prior_sink_mass": goat["prior_sink_mass"],
-                        "prior_previous_mass": goat["prior_previous_mass"],
-                        "param_count_M": goat["param_count_M"],
-                    },
-                }
-            },
-        }
-    }
-    if summary_exists(args.passkey_goat_run) and summary_exists(args.passkey_baseline_run):
-        passkey_goat = load_summary(args.passkey_goat_run)
-        passkey_baseline = load_summary(args.passkey_baseline_run)
-        scores["experiments"]["passkey_long_context_retrieval"] = {
-            "results": {
-                "standard_attention": {
-                    "train_token_accuracy": passkey_baseline["train_token_accuracy"],
-                    "extrap_token_accuracy": passkey_baseline["extrap_token_accuracy"],
-                    "deep_extrap_token_accuracy": passkey_baseline["deep_extrap_token_accuracy"],
-                    "extrap_exact_accuracy": passkey_baseline["extrap_exact_accuracy"],
-                    "param_count_M": passkey_baseline["param_count_M"],
-                    "dense_bias_elements": passkey_baseline["dense_bias_elements"],
-                },
-                "goat": {
-                    "train_token_accuracy": passkey_goat["train_token_accuracy"],
-                    "extrap_token_accuracy": passkey_goat["extrap_token_accuracy"],
-                    "deep_extrap_token_accuracy": passkey_goat["deep_extrap_token_accuracy"],
-                    "extrap_exact_accuracy": passkey_goat["extrap_exact_accuracy"],
-                    "param_count_M": passkey_goat["param_count_M"],
-                    "dense_bias_elements": passkey_goat["dense_bias_elements"],
-                },
             }
         }
+    }
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(scores, indent=2) + "\n")

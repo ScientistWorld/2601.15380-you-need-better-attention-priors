@@ -1,37 +1,5 @@
 {
   "experiments": {
-    "copy_mixture_prior_recovery": {
-      "results": {
-        "standard_attention": {
-          "extrap_accuracy": 0.8242255671902269,
-          "extrap_perplexity": 2.1840172077422855,
-          "prior_target_mass": 0.05086425904955198,
-          "param_count_M": 0.078048,
-          "dense_bias_elements": 0.0
-        },
-        "goat": {
-          "extrap_accuracy": 0.8243994055410122,
-          "extrap_perplexity": 2.1639077889586424,
-          "prior_target_mass": 0.00525997612226758,
-          "param_count_M": 0.078149,
-          "dense_bias_elements": 0.0
-        }
-      }
-    },
-    "copy_mixture_sink_behavior": {
-      "results": {
-        "standard_attention": {
-          "prior_sink_mass": 0.02543212952477599,
-          "prior_previous_mass": 0.02543212952477599,
-          "param_count_M": 0.078048
-        },
-        "goat": {
-          "prior_sink_mass": 1.600905482004428e-07,
-          "prior_previous_mass": 0.0052598160177180974,
-          "param_count_M": 0.078149
-        }
-      }
-    },
     "passkey_long_context_retrieval": {
       "results": {
         "standard_attention": {

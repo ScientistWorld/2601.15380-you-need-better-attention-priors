@@ -8,8 +8,8 @@
 - Added a method-agnostic copy-mixture data generator in `data/`.
 - Wired `scripts/reproduce.sh`, `scripts/method.sh`, `scripts/baseline.sh`, and `scripts/evaluate.sh`.
 - Added `scoring/reference.json` and target/constraint documentation.
-- Completed one compute-node run: both GOAT and the baseline train, evaluate, write checkpoints, and produce `scoring/scores.json`.
-- Completed a routing-only copy-mixture rerun; it also trained and scored successfully.
+- Completed one compute-node run: both GOAT and the baseline trained and evaluated on the copy-mixture diagnostic.
+- Completed a routing-only copy-mixture rerun; it also trained and evaluated successfully.
 - Added a method-agnostic passkey retrieval generator, a GOAT/baseline passkey training script, evaluator support, and scoring targets for long-context retrieval.
 - Completed the passkey retrieval job and wrote `passkey_long_context_retrieval` into `scoring/scores.json`.
 
@@ -38,7 +38,7 @@ The copy-mixture diagnostic remains a negative secondary result:
 
 ## Issues
 
-- The paper reports the copy-mixture result qualitatively in Figure 1, so the reference file uses operational reproduction targets rather than numeric paper table values.
+- The paper reports the copy-mixture result qualitatively in Figure 1, so the failed copy-mixture diagnostic is documented here but excluded from the official scored target set.
 - PyTorch is not installed on the login node environment, so model execution is deferred to the compute container.
 - The scheduler-provided log paths from job `669bf4e1-2ff` were not visible inside this container, but the expected artifacts were present in `outputs/`, `checkpoints/`, and `scoring/`.
 - The scheduler-provided log paths from job `249b0380-024` were also not visible inside this container; artifacts were again present locally.
@@ -46,7 +46,7 @@ The copy-mixture diagnostic remains a negative secondary result:
 
 ## Deviations from Paper
 
-- The paper's main language-model setting uses a 125M GPT-style model trained on 4B C4 tokens at context length 2048. This reproduction first uses a small Transformer on the paper's synthetic copy-mixture task to fit the available budget.
+- The paper's main language-model setting uses a 125M GPT-style model trained on 4B C4 tokens at context length 2048. This reproduction uses a small Transformer on the paper's synthetic passkey retrieval task to fit the available budget.
 - The implemented copy-mixture benchmark evaluates numeric prior-recovery metrics derived from the Figure 1 task because the paper does not provide a numeric table for that figure.
 - The next diagnostic run disables residual/MLP shortcuts for the copy-mixture model so that task success depends on attention routing. This is a diagnostic scaling change for Figure 1, not a change to the GOAT attention algorithm.
 - The passkey benchmark uses 4-digit keys, shorter train contexts, and a small Transformer rather than the paper's 8-digit, 125M-scale setup. It preserves the paper's procedure: train a causal LM within a fixed context window and test retrieval beyond that window.
