@@ -28,8 +28,12 @@ mkdir -p scoring
 
 GOAT_RUN="${1:-goat_copy_mixture}"
 BASELINE_RUN="${2:-standard_copy_mixture}"
+PASSKEY_GOAT_RUN="${3:-goat_passkey}"
+PASSKEY_BASELINE_RUN="${4:-standard_passkey}"
 
 python eval/evaluate_copy_mixture.py \
   --goat-run "$GOAT_RUN" \
   --baseline-run "$BASELINE_RUN" \
+  --passkey-goat-run "$PASSKEY_GOAT_RUN" \
+  --passkey-baseline-run "$PASSKEY_BASELINE_RUN" \
   --output scoring/scores.json

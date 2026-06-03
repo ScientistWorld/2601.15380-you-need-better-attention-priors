@@ -19,5 +19,10 @@
 - The result does not yet support the core claim: GOAT matched baseline prediction quality but assigned less prior mass to the structural targets than the uniform diagnostic.
 - Added a routing-only diagnostic configuration to remove the residual/MLP shortcut and resubmitted the copy-mixture experiment.
 
+### [2026-06-03 05:52] - method_runs
+- The routing-only copy-mixture job completed successfully, but GOAT still failed the prior-recovery metric.
+- Added a long-context passkey retrieval benchmark matching the paper's Figure 3 core claim more directly.
+- Prepared the next job to train standard attention and GOAT on short-context passkey retrieval and evaluate extrapolated retrieval accuracy.
+
 ## Stop Justification
 - Not stopped.

@@ -18,10 +18,16 @@ def load_summary(run_name: str) -> dict:
     return json.loads(path.read_text())
 
 
+def summary_exists(run_name: str) -> bool:
+    return (ROOT / "outputs" / run_name / "summary.json").exists()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--goat-run", default="goat_copy_mixture")
     parser.add_argument("--baseline-run", default="standard_copy_mixture")
+    parser.add_argument("--passkey-goat-run", default="goat_passkey")
+    parser.add_argument("--passkey-baseline-run", default="standard_passkey")
     parser.add_argument("--output", default=str(ROOT / "scoring" / "scores.json"))
     args = parser.parse_args()
 
@@ -63,6 +69,29 @@ def main() -> None:
             },
         }
     }
+    if summary_exists(args.passkey_goat_run) and summary_exists(args.passkey_baseline_run):
+        passkey_goat = load_summary(args.passkey_goat_run)
+        passkey_baseline = load_summary(args.passkey_baseline_run)
+        scores["experiments"]["passkey_long_context_retrieval"] = {
+            "results": {
+                "standard_attention": {
+                    "train_token_accuracy": passkey_baseline["train_token_accuracy"],
+                    "extrap_token_accuracy": passkey_baseline["extrap_token_accuracy"],
+                    "deep_extrap_token_accuracy": passkey_baseline["deep_extrap_token_accuracy"],
+                    "extrap_exact_accuracy": passkey_baseline["extrap_exact_accuracy"],
+                    "param_count_M": passkey_baseline["param_count_M"],
+                    "dense_bias_elements": passkey_baseline["dense_bias_elements"],
+                },
+                "goat": {
+                    "train_token_accuracy": passkey_goat["train_token_accuracy"],
+                    "extrap_token_accuracy": passkey_goat["extrap_token_accuracy"],
+                    "deep_extrap_token_accuracy": passkey_goat["deep_extrap_token_accuracy"],
+                    "extrap_exact_accuracy": passkey_goat["extrap_exact_accuracy"],
+                    "param_count_M": passkey_goat["param_count_M"],
+                    "dense_bias_elements": passkey_goat["dense_bias_elements"],
+                },
+            }
+        }
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(scores, indent=2) + "\n")

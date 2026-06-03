@@ -11,5 +11,7 @@
 - [x] Fill scoring target/constraint/direction documents.
 - [x] Complete first compute job.
 - [x] Inspect `scoring/scores.json` and compare against targets.
+- [x] Complete routing-only copy-mixture rerun.
+- [x] Add passkey retrieval benchmark and scoring target.
+- [ ] Complete passkey retrieval job.
 - [ ] Reach `core_claim` or iterate.
-- [ ] Complete routing-only copy-mixture rerun.

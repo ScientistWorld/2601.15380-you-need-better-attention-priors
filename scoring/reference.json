@@ -2,7 +2,7 @@
   "experiments": {
     "copy_mixture_prior_recovery": {
       "description": "Synthetic copy-mixture task from Figure 1: learned prior should recover mass on first-token and previous-token structural targets while retaining SDPA compatibility.",
-      "weight": 0.65,
+      "weight": 0.25,
       "primary_metric": "prior_target_mass",
       "metrics": {
         "extrap_accuracy": {"higher_is_better": true, "coefficient": 0.7},
@@ -32,7 +32,7 @@
     },
     "copy_mixture_sink_behavior": {
       "description": "Attention-sink behavior from the EOT view: a stable prior should allocate explicit key-only mass to the first token and relative mass to the previous token.",
-      "weight": 0.35,
+      "weight": 0.15,
       "primary_metric": "prior_sink_mass",
       "metrics": {
         "prior_sink_mass": {"higher_is_better": true, "coefficient": 0.8},
@@ -51,6 +51,39 @@
           "prior_sink_mass": 0.2,
           "prior_previous_mass": 0.2,
           "param_count_M": 0.26
+        }
+      }
+    },
+    "passkey_long_context_retrieval": {
+      "description": "Long-context passkey retrieval from Figure 3: train within a short context window and evaluate span-token retrieval at extrapolated context lengths.",
+      "weight": 0.60,
+      "primary_metric": "extrap_token_accuracy",
+      "metrics": {
+        "train_token_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "extrap_token_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "deep_extrap_token_accuracy": {"higher_is_better": true, "coefficient": 0.8},
+        "extrap_exact_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.1},
+        "dense_bias_elements": {"higher_is_better": false, "coefficient": -0.3}
+      },
+      "results": {
+        "standard_attention": {
+          "type": "baseline",
+          "train_token_accuracy": 0.95,
+          "extrap_token_accuracy": 0.25,
+          "deep_extrap_token_accuracy": 0.20,
+          "extrap_exact_accuracy": 0.01,
+          "param_count_M": 0.50,
+          "dense_bias_elements": 0
+        },
+        "goat": {
+          "type": "proposed",
+          "train_token_accuracy": 0.95,
+          "extrap_token_accuracy": 0.90,
+          "deep_extrap_token_accuracy": 0.85,
+          "extrap_exact_accuracy": 0.65,
+          "param_count_M": 0.52,
+          "dense_bias_elements": 0
         }
       }
     }

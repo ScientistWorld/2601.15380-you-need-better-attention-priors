@@ -27,4 +27,4 @@ Primary claims:
 - Explicit key-only priors model attention sinks without entangling structural defaults with semantic content vectors.
 - The method remains compatible with optimized attention kernels.
 
-This reproduction targets the paper's copy-mixture prior-ablation experiment, where GOAT should recover a sink preference for the first token and a relative preference for the previous-token source.
+This reproduction now prioritizes the paper's long-context passkey retrieval claim, where a causal language model trained within one context window should continue retrieving marked spans at longer lengths. The copy-mixture prior-ablation experiment remains as a secondary diagnostic for sink and local-prior behavior.

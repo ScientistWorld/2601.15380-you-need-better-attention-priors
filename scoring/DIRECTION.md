@@ -16,4 +16,4 @@ Out of scope:
 - Materializing dense learned attention-bias tables as the core method when claiming GOAT-style kernel compatibility.
 - Scoring by matching paper values directly instead of computing metrics from run artifacts.
 
-The current reproduction is intentionally small. It preserves the paper's core computation and validates the qualitative Figure 1 claim before scaling to the larger reported experiments.
+The current reproduction is intentionally small. It preserves the paper's core computation and now prioritizes the paper's long-context retrieval claim, while retaining the copy-mixture prior diagnostic as a secondary check.

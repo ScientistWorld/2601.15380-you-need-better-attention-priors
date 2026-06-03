@@ -20,4 +20,5 @@ cd /home/user
 
 bash scripts/baseline.sh standard_copy_mixture
 bash scripts/method.sh goat_copy_mixture
-bash scripts/evaluate.sh goat_copy_mixture standard_copy_mixture
+bash scripts/passkey.sh standard_passkey goat_passkey
+bash scripts/evaluate.sh goat_copy_mixture standard_copy_mixture goat_passkey standard_passkey

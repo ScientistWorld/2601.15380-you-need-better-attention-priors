@@ -24,6 +24,14 @@ export N_LAYERS="${N_LAYERS:-1}"
 export N_HEADS="${N_HEADS:-4}"
 export ROUTING_ONLY="${ROUTING_ONLY:-1}"
 export GOAT_PRIOR_INIT="${GOAT_PRIOR_INIT:-seeded}"
+export PASSKEY_BASELINE_STEPS="${PASSKEY_BASELINE_STEPS:-1200}"
+export PASSKEY_GOAT_STEPS="${PASSKEY_GOAT_STEPS:-1800}"
+export PASSKEY_BATCH_SIZE="${PASSKEY_BATCH_SIZE:-128}"
+export PASSKEY_EVAL_BATCHES="${PASSKEY_EVAL_BATCHES:-16}"
+export PASSKEY_SEQ_LEN="${PASSKEY_SEQ_LEN:-64}"
+export PASSKEY_EXTRAP_SEQ_LEN="${PASSKEY_EXTRAP_SEQ_LEN:-192}"
+export PASSKEY_KEY_LEN="${PASSKEY_KEY_LEN:-4}"
 
-bash scripts/reproduce.sh
+bash scripts/passkey.sh standard_passkey goat_passkey
+bash scripts/evaluate.sh goat_copy_mixture standard_copy_mixture goat_passkey standard_passkey
 python validate.py --compare

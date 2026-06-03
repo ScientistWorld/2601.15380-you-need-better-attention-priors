@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Rerun copy-mixture with routing-only diagnostic and seeded GOAT prior to test whether the learned attention prior recovers structural targets."
+notes: "Train standard attention and GOAT on the passkey retrieval benchmark, then evaluate extrapolated long-context retrieval accuracy."
