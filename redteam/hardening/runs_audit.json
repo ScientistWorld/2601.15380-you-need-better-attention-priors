@@ -1,0 +1,8 @@
+[
+  {"name": "var_goat_2x_budget", "args": ["--variant", "goat", "--seed", "0", "--steps", "12000", "--allow-over-budget", "--method-name", "goat_2x_budget"]},
+  {"name": "var_rope_trained_at_8192", "args": ["--variant", "rope", "--seed", "0", "--context", "8192", "--batch-size", "4", "--allow-long-context", "--sdpa", "default", "--method-name", "rope_trained_at_8192"]},
+  {"name": "var_goat_pos_rank8", "args": ["--variant", "goat", "--seed", "0", "--goat-pos-rank", "8", "--method-name", "goat_pos_rank8"]},
+  {"name": "var_goat_uniform_init", "args": ["--variant", "goat", "--seed", "0", "--goat-prior-init", "uniform", "--method-name", "goat_uniform_init"]},
+  {"name": "var_goat_no_relative", "args": ["--variant", "goat", "--seed", "0", "--goat-pos-rank", "0", "--method-name", "goat_no_relative_prior"]},
+  {"name": "var_goat_half_budget", "args": ["--variant", "goat", "--seed", "0", "--steps", "3000", "--method-name", "goat_half_budget"]}
+]

@@ -1,226 +1,71 @@
 {
   "experiments": {
-    "passkey_long_context_retrieval": {
-      "description": "Reduced-scale long-context passkey retrieval benchmark based on Figure 3: train within a short context window and evaluate span-token retrieval at extrapolated context lengths. Figure 3 is plotted rather than tabulated, so the numeric values here are operational targets for this gym and the paper-reported setup is captured in the C4/DNA reference experiments below.",
-      "weight": 0.55,
-      "primary_metric": "extrap_token_accuracy",
+    "c4_byte_lm_length_extrapolation": {
+      "description": "Paper Fig. 2 (C4 language modelling with length extrapolation), scaled down: byte-level causal LMs (<= 5M parameters+buffers) trained on C4-en with sequences of at most 512 bytes and a 196.6M-byte budget, scored on held-out C4-en validation bytes by bits per byte at the training context and at 4x and 16x that context. The paper's own numbers (125M GPT-2-token models, perplexity) are not on this scale and are kept under _paper_reported. The results below are this gym's reference runs (hidden-test slice; GOAT = mean of seeds 0-2, ALiBi = mean of seeds 0-2, RoPE and NoPE seed 0).",
+      "weight": 1.0,
+      "primary_metric": "bpb_extrap_16x",
       "metrics": {
-        "train_token_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Answer-token accuracy inside the training context window, guarding against methods that only extrapolate by sacrificing in-window behavior."
-        },
-        "extrap_token_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Headline answer-token accuracy at the longer extrapolation context length."
-        },
-        "deep_extrap_token_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Answer-token accuracy when the passkey is placed early in the long context, probing depth robustness rather than only length."
-        },
-        "extrap_exact_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Exact full-span accuracy at the extrapolation context length, catching methods that recover only part of the passkey."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Model parameter count in millions, used as a machine-independent size constraint."
-        },
-        "dense_bias_elements": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Number of materialized dense attention-bias entries, penalizing shortcuts that violate the kernel-compatible prior constraint."
-        }
-      },
-      "results": {
-        "standard_attention": {
-          "type": "baseline",
-          "train_token_accuracy": 0.95,
-          "extrap_token_accuracy": 0.25,
-          "deep_extrap_token_accuracy": 0.20,
-          "extrap_exact_accuracy": 0.01,
-          "param_count_M": 0.50,
-          "dense_bias_elements": 0
-        },
-        "goat": {
-          "type": "proposed",
-          "train_token_accuracy": 0.95,
-          "extrap_token_accuracy": 0.90,
-          "deep_extrap_token_accuracy": 0.85,
-          "extrap_exact_accuracy": 0.65,
-          "param_count_M": 0.52,
-          "dense_bias_elements": 0
-        }
-      }
-    },
-    "passkey_8digit_long_context_retrieval": {
-      "description": "Long-context passkey retrieval with an 8-digit answer length, evaluated as an additional extrapolation setting at reduced context/model scale. Figure 3 is plotted rather than tabulated, so baseline targets use approximate plotted ranges rather than exact table values.",
-      "weight": 0.30,
-      "primary_metric": "extrap_token_accuracy",
-      "metrics": {
-        "train_token_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Answer-token accuracy inside the training context window for the harder 8-digit answer setting."
-        },
-        "extrap_token_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Headline answer-token accuracy at the longer extrapolation context length for 8-digit passkeys."
-        },
-        "deep_extrap_token_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.8,
-          "description": "Answer-token accuracy for 8-digit passkeys placed early in the long context, probing depth robustness."
-        },
-        "extrap_exact_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Exact full-span accuracy at the extrapolation context length, made harder by the 8-digit target."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Model parameter count in millions, used as a machine-independent size constraint."
-        },
-        "dense_bias_elements": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Number of materialized dense attention-bias entries, penalizing shortcuts that violate the kernel-compatible prior constraint."
-        }
-      },
-      "results": {
-        "standard_attention": {
-          "type": "baseline",
-          "train_token_accuracy": 0.90,
-          "extrap_token_accuracy": 0.45,
-          "deep_extrap_token_accuracy": 0.40,
-          "extrap_exact_accuracy": 0.0,
-          "param_count_M": 0.50,
-          "dense_bias_elements": 0
-        },
-        "goat": {
-          "type": "proposed",
-          "train_token_accuracy": 0.90,
-          "extrap_token_accuracy": 0.75,
-          "deep_extrap_token_accuracy": 0.60,
-          "extrap_exact_accuracy": 0.15,
-          "param_count_M": 0.52,
-          "dense_bias_elements": 0
-        }
-      }
-    },
-    "c4_language_modeling_paper": {
-      "description": "Paper-reported C4 125M language-modeling result from Figure 2 and Table 1. This reference-only experiment records the published setup and in-window perplexity trade-off; it is not reproduced at full scale in this workspace.",
-      "weight": 0.10,
-      "primary_metric": "in_window_perplexity",
-      "metrics": {
-        "in_window_perplexity": {
+        "bpb_in_window": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Published in-distribution C4 perplexity from the Figure 2 inset."
+          "description": "Bits per byte of every next byte in 512-byte windows (the training context). Paper claim: in-window fit better than ALiBi (Fig. 2a inset)."
         },
-        "param_count_M": {
+        "bpb_extrap_4x": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Published model size, approximately 125M parameters."
+          "coefficient": -0.5,
+          "description": "Bits per byte of positions 512..2047 in 2048-byte windows (4x the training context): length extrapolation."
         },
-        "train_tokens_B": {
+        "bpb_extrap_16x": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Published C4 training budget in billions of tokens."
-        },
-        "train_context_length": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Published training context length."
-        },
-        "max_eval_context_multiple": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Published extrapolation range as a multiple of the training context."
+          "coefficient": -1.0,
+          "description": "Bits per byte of positions 512..8191 in 8192-byte windows (16x the training context): the paper's longest extrapolation (Fig. 2a), where RoPE degrades."
         }
       },
       "results": {
-        "rope": {
-          "type": "baseline",
-          "in_window_perplexity": 33.24,
-          "param_count_M": 125.0,
-          "train_tokens_B": 4.0,
-          "train_context_length": 2048,
-          "max_eval_context_multiple": 16.0
+        "goat": {
+          "type": "proposed",
+          "bpb_in_window": 1.30,
+          "bpb_extrap_4x": 1.25,
+          "bpb_extrap_16x": 1.25
         },
         "alibi": {
           "type": "baseline",
-          "in_window_perplexity": 32.49,
-          "param_count_M": 125.0,
-          "train_tokens_B": 4.0,
-          "train_context_length": 2048,
-          "max_eval_context_multiple": 16.0
+          "bpb_in_window": 1.31,
+          "bpb_extrap_4x": 1.26,
+          "bpb_extrap_16x": 1.26
         },
-        "goat": {
-          "type": "proposed",
-          "in_window_perplexity": 30.95,
-          "param_count_M": 125.0,
-          "train_tokens_B": 4.0,
-          "train_context_length": 2048,
-          "max_eval_context_multiple": 16.0
-        }
-      }
-    },
-    "dna_modeling_paper": {
-      "description": "Paper-reported human-reference genome language-modeling result from Figure 4. This reference-only experiment records the published NLL, bits/base, memory, and GC-profile metrics.",
-      "weight": 0.05,
-      "primary_metric": "validation_nll",
-      "metrics": {
-        "validation_nll": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Published validation negative log-likelihood."
-        },
-        "bits_per_base": {
-          "higher_is_better": false,
-          "coefficient": -0.8,
-          "description": "Published bits per base."
-        },
-        "peak_cuda_memory_GB": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Published peak CUDA memory allocation."
-        },
-        "gc_percent_pearson": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Published Pearson correlation between generated and ground-truth sliding-window GC percentage."
-        },
-        "num_continuations": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Published number of continuations used for the generative-quality metrics."
-        }
-      },
-      "results": {
         "rope": {
           "type": "baseline",
-          "validation_nll": 1.2054,
-          "bits_per_base": 1.7390,
-          "peak_cuda_memory_GB": 2.86,
-          "gc_percent_pearson": 0.320,
-          "num_continuations": 3
+          "bpb_in_window": 1.30,
+          "bpb_extrap_4x": 3.0,
+          "bpb_extrap_16x": 5.0
         },
-        "goat": {
-          "type": "proposed",
-          "validation_nll": 1.1294,
-          "bits_per_base": 1.6294,
-          "peak_cuda_memory_GB": 1.83,
-          "gc_percent_pearson": 0.466,
-          "num_continuations": 3
+        "nope": {
+          "type": "baseline",
+          "bpb_in_window": 1.32,
+          "bpb_extrap_4x": 2.5,
+          "bpb_extrap_16x": 4.0
         }
       }
+    }
+  },
+  "_paper_reported": {
+    "_note": "Numbers reported in the paper, kept unchanged. They come from 125M-parameter GPT-2-tokenized models and are not on this gym's byte-level scale, so they are not scored.",
+    "c4_language_modeling": {
+      "source": "Fig. 2 and Table 1: 125M GPT-style models, C4-en, 4B tokens, L_train = 2048, evaluated up to 16x; in-window perplexity (Fig. 2a inset).",
+      "rope": {"in_window_perplexity": 33.24, "param_count_M": 125.0, "train_tokens_B": 4.0, "train_context_length": 2048, "max_eval_context_multiple": 16.0},
+      "alibi": {"in_window_perplexity": 32.49, "param_count_M": 125.0, "train_tokens_B": 4.0, "train_context_length": 2048, "max_eval_context_multiple": 16.0},
+      "goat": {"in_window_perplexity": 30.95, "param_count_M": 125.0, "train_tokens_B": 4.0, "train_context_length": 2048, "max_eval_context_multiple": 16.0},
+      "claims": "GOAT lowers in-distribution perplexity by 1.55 points over ALiBi; RoPE degrades catastrophically past L_train; ALiBi and GOAT extrapolate flat to 16x."
+    },
+    "dna_modeling": {
+      "source": "Fig. 4: 125M decoder-only LM on the human reference genome.",
+      "rope": {"validation_nll": 1.2054, "bits_per_base": 1.7390, "peak_cuda_memory_GB": 2.86, "gc_percent_pearson": 0.320, "num_continuations": 3},
+      "goat": {"validation_nll": 1.1294, "bits_per_base": 1.6294, "peak_cuda_memory_GB": 1.83, "gc_percent_pearson": 0.466, "num_continuations": 3}
+    },
+    "passkey_and_niah": {
+      "source": "Fig. 3: span-token accuracy of an 8-digit passkey / needle vs context length (L_train ~ 1024); plotted only.",
+      "claims": "GOAT stays near-perfect far beyond the training window; RoPE, position-interpolated RoPE and sinusoidal encodings degrade."
     }
   }
 }

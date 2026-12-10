@@ -1,23 +1,24 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
+# Download all data needed for this environment (run on a node with internet
+# BEFORE building the container or submitting compute jobs). Idempotent.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Estimated total download size: 0.32 GB (C4-en train shard 00000, gzip JSON)
+# Estimated disk usage after `python data/prepare_c4.py`: ~1.2 GB
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: 0 GB
-# Estimated disk usage after extraction: 0 GB
-#
-# This reproduction has no external downloads. Future additions should fetch
-# portable workspace-local assets under data/downloads/.
+# The development and hidden-test byte streams are small derived files that are
+# committed under eval/train/data/ and eval/test/data/ (built from C4-en
+# validation shards 00000 and 00001 by eval/{train,test}/build_*_set.py).
 
 set -e
 
 cd /home/user
 
-mkdir -p data/downloads
-echo "No external downloads are required; synthetic copy-mixture and passkey datasets are generated from tracked code."
+C4_BASE="https://huggingface.co/datasets/allenai/c4/resolve/main/en"
+mkdir -p data/downloads/c4
+
+f=c4-train.00000-of-01024.json.gz
+if [ ! -s "data/downloads/c4/$f" ]; then
+  curl -L --fail --retry 3 -o "data/downloads/c4/$f.part" "$C4_BASE/$f"
+  mv "data/downloads/c4/$f.part" "data/downloads/c4/$f"
+fi
+ls -la data/downloads/c4/

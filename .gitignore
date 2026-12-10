@@ -231,3 +231,14 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Byte-level C4 gym: committed evaluation streams (small, derived from public C4)
+!eval/train/data/
+!eval/train/data/*.gz
+!eval/test/data/
+!eval/test/data/*.gz
+# Hardening audit artifacts (trained variant/shortcut submissions) and scratch
+redteam/hardening/artifacts/
+*.ts.part
+tmp/
+.nv/

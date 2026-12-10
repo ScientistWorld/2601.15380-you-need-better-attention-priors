@@ -1,0 +1,7 @@
+[
+  {"name": "alibi_s0", "args": ["--variant", "alibi", "--seed", "0"]},
+  {"name": "alibi_s1", "args": ["--variant", "alibi", "--seed", "1"]},
+  {"name": "alibi_s2", "args": ["--variant", "alibi", "--seed", "2"]},
+  {"name": "rope_s0", "args": ["--variant", "rope", "--seed", "0"]},
+  {"name": "nope_s0", "args": ["--variant", "nope", "--seed", "0"]}
+]

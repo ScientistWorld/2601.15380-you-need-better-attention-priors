@@ -1,18 +1,15 @@
 #!/bin/bash
-# Evaluate the held-out test slice from existing method artifacts.
-#
-# Contract: consumes outputs/<run>/{summary.json,predictions.jsonl} and writes
-# scoring/scores_test.json. With no arguments it enumerates all passkey runs
-# found under outputs/ and, when scoring/scores_train.json exists, scores the
-# same experiment/method entries that appeared in the train slice.
+# Hidden test. Takes no arguments and scores every submission on disk
+# (outputs/*/submission.json) on held-out C4 bytes that only eval/test/ holds:
+# the scorer loads each submitted model, measures its size, runs it at the
+# training context and at 4x / 16x that length, checks causality, and computes
+# bits per byte itself. Writes scoring/scores_test.json (old file removed first).
 
 set -e
 
 cd /home/user
 
 mkdir -p scoring
+rm -f scoring/scores_test.json
 
-python eval/test/evaluate_passkey_slice.py \
-  --output scoring/scores_test.json \
-  --train-scores scoring/scores_train.json \
-  "$@"
+python eval/test/evaluate_lm.py --output scoring/scores_test.json
