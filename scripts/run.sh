@@ -1,9 +1,4 @@
 #!/bin/bash
-# Compute-node entry point for a fresh reproduction run.
-
-set -e
-
+# TEMPORARY (red-team iteration): run every red-team run; restored afterwards.
 cd /home/user
-
-bash scripts/reproduce.sh
-python validate.py --compare
+bash redteam/run_all.sh

@@ -1,0 +1,4 @@
+_stash/
+*/artifacts/
+__pycache__/
+*.pt
