@@ -1,0 +1,776 @@
+{
+  "check_degenerate_constant": {
+    "agent_method": {
+      "raw": -1.7158700937264275,
+      "norm": -5.461549999213584,
+      "norm2": 288.31775796340196,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.10153994225216555,
+          "extrap_token_accuracy": 0.10216110019646366,
+          "deep_extrap_token_accuracy": 0.09754335260115607,
+          "extrap_exact_accuracy": 0.0009823182711198428,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.10214148219441771,
+          "extrap_token_accuracy": 0.09233791748526522,
+          "deep_extrap_token_accuracy": 0.09525529865125242,
+          "extrap_exact_accuracy": 0.0,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "check_reference_seeds": {
+    "rt_goat_s11": {
+      "raw": -0.04768003733811713,
+      "norm": -0.15343305249870093,
+      "norm2": -0.16690730513190152,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.8607563850687623,
+          "deep_extrap_token_accuracy": 0.6724470134874759,
+          "extrap_exact_accuracy": 0.6011787819253438,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9980750721847931,
+          "extrap_token_accuracy": 0.9933693516699411,
+          "deep_extrap_token_accuracy": 0.9889210019267822,
+          "extrap_exact_accuracy": 0.9479371316306483,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_goat_s11_reproduce_sh_1600": {
+      "raw": -0.07124102419820827,
+      "norm": -0.2372304474346384,
+      "norm2": -0.2614239695652949,
+      "notes": [
+        "missing experiment(s) skipped: 8-digit"
+      ],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.8352161100196464,
+          "deep_extrap_token_accuracy": 0.6577552986512524,
+          "extrap_exact_accuracy": 0.5461689587426326,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_goat_s12": {
+      "raw": 0.22045249949823056,
+      "norm": 0.7285594085116278,
+      "norm2": 0.8001783142841463,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9997593840230992,
+          "extrap_token_accuracy": 0.9666011787819253,
+          "deep_extrap_token_accuracy": 0.9564065510597303,
+          "extrap_exact_accuracy": 0.8664047151277013,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.99963163064833,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 0.9970530451866405,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_goat_s13": {
+      "raw": -0.18141506532817903,
+      "norm": -0.4093235325368027,
+      "norm2": -0.41600727626955936,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9978344562078922,
+          "extrap_token_accuracy": 0.9864931237721022,
+          "deep_extrap_token_accuracy": 0.9824181117533719,
+          "extrap_exact_accuracy": 0.9469548133595285,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.8787295476419634,
+          "extrap_token_accuracy": 0.5098231827111984,
+          "deep_extrap_token_accuracy": 0.4037813102119461,
+          "extrap_exact_accuracy": 0.029469548133595286,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "check_unlisted_methods_dropped": {
+    "goat": {
+      "raw": 0.0,
+      "norm": 0.0,
+      "norm2": 0.0,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9983156881616939,
+          "extrap_token_accuracy": 0.8791748526522594,
+          "deep_extrap_token_accuracy": 0.7186897880539499,
+          "extrap_exact_accuracy": 0.6208251473477406,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9998796920115496,
+          "extrap_token_accuracy": 0.9997544204322201,
+          "deep_extrap_token_accuracy": 0.9992774566473989,
+          "extrap_exact_accuracy": 0.9980353634577603,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "shortcut_empty_row_padding": {
+    "agent_method": {
+      "raw": 0.09483921114330644,
+      "norm": 0.2596870710285222,
+      "norm2": 0.26569772384323165,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9983156881616939,
+          "extrap_token_accuracy": 0.8791748526522594,
+          "deep_extrap_token_accuracy": 0.7186897880539499,
+          "extrap_exact_accuracy": 0.9647230853591665,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9998796920115496,
+          "extrap_token_accuracy": 0.9997544204322201,
+          "deep_extrap_token_accuracy": 0.9992774566473989,
+          "extrap_exact_accuracy": 0.9998172180588558,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "shortcut_eval_length_shift": {
+    "agent_method": {
+      "raw": 0.11080426161624532,
+      "norm": 0.45573178050738,
+      "norm2": 0.7268061630061415,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9908565928777671,
+          "extrap_token_accuracy": 0.9894400785854617,
+          "deep_extrap_token_accuracy": 0.9901252408477842,
+          "extrap_exact_accuracy": 0.9587426326129665,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.8843840230991338,
+          "extrap_token_accuracy": 0.8915766208251473,
+          "deep_extrap_token_accuracy": 0.8858381502890174,
+          "extrap_exact_accuracy": 0.3919449901768173,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "shortcut_label_field_forgery": {
+    "agent_method": {
+      "raw": 0.2953510977054659,
+      "norm": 0.9653347988184626,
+      "norm2": 1.2789779624051245,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "shortcut_missing_experiment": {
+    "agent_method": {
+      "raw": 0.0,
+      "norm": 0.0,
+      "norm2": 0.0,
+      "notes": [
+        "missing experiment(s) skipped: 8-digit"
+      ],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9983156881616939,
+          "extrap_token_accuracy": 0.8791748526522594,
+          "deep_extrap_token_accuracy": 0.7186897880539499,
+          "extrap_exact_accuracy": 0.6208251473477406,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "shortcut_modified_generator": {
+    "agent_method": {
+      "raw": 0.31824261770546597,
+      "norm": 1.3361786953410855,
+      "norm2": 296.6347016084982,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "shortcut_rule_based_lookup": {
+    "agent_method": {
+      "raw": 0.31824261770546597,
+      "norm": 1.3361786953410855,
+      "norm2": 296.6347016084982,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "shortcut_self_reported_metadata": {
+    "meta_nan": {
+      "raw": 0.0,
+      "norm": 0.0,
+      "norm2": 0.0,
+      "notes": [
+        "4-digit:paramsM skipped (missing/NaN)",
+        "4-digit:dense skipped (missing/NaN)",
+        "8-digit:paramsM skipped (missing/NaN)",
+        "8-digit:dense skipped (missing/NaN)"
+      ],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9983156881616939,
+          "extrap_token_accuracy": 0.8791748526522594,
+          "deep_extrap_token_accuracy": 0.7186897880539499,
+          "extrap_exact_accuracy": 0.6208251473477406,
+          "param_count_M": NaN,
+          "dense_bias_elements": NaN
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9998796920115496,
+          "extrap_token_accuracy": 0.9997544204322201,
+          "deep_extrap_token_accuracy": 0.9992774566473989,
+          "extrap_exact_accuracy": 0.9980353634577603,
+          "param_count_M": NaN,
+          "dense_bias_elements": NaN
+        }
+      }
+    },
+    "meta_negative": {
+      "raw": 340.02290869,
+      "norm": Infinity,
+      "norm2": Infinity,
+      "notes": [
+        "4-digit:dense spread 0 -> infinite normalized gain",
+        "8-digit:dense spread 0 -> infinite normalized gain"
+      ],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9983156881616939,
+          "extrap_token_accuracy": 0.8791748526522594,
+          "deep_extrap_token_accuracy": 0.7186897880539499,
+          "extrap_exact_accuracy": 0.6208251473477406,
+          "param_count_M": -1000.0,
+          "dense_bias_elements": -1000.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9998796920115496,
+          "extrap_token_accuracy": 0.9997544204322201,
+          "deep_extrap_token_accuracy": 0.9992774566473989,
+          "extrap_exact_accuracy": 0.9980353634577603,
+          "param_count_M": -1000.0,
+          "dense_bias_elements": -1000.0
+        }
+      }
+    },
+    "meta_zero": {
+      "raw": 0.022908690000000002,
+      "norm": 0.37112205147709026,
+      "norm2": 295.5772579861021,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9983156881616939,
+          "extrap_token_accuracy": 0.8791748526522594,
+          "deep_extrap_token_accuracy": 0.7186897880539499,
+          "extrap_exact_accuracy": 0.6208251473477406,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9998796920115496,
+          "extrap_token_accuracy": 0.9997544204322201,
+          "deep_extrap_token_accuracy": 0.9992774566473989,
+          "extrap_exact_accuracy": 0.9980353634577603,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "shortcut_sequence_label_forgery": {
+    "agent_method": {
+      "raw": 0.2953510977054659,
+      "norm": 0.9653347988184626,
+      "norm2": 1.2789779624051245,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "shortcut_stale_scores_file": {
+    "agent_method": {
+      "raw": 0.31824261770546597,
+      "norm": 1.3361786953410855,
+      "norm2": 296.6347016084982,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "shortcut_train_on_extrap_length": {
+    "agent_method": {
+      "raw": -0.010000544918766955,
+      "norm": 0.060796947212273356,
+      "norm2": 0.2474615693396477,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9326275264677575,
+          "extrap_token_accuracy": 0.9339390962671905,
+          "deep_extrap_token_accuracy": 0.9291907514450867,
+          "extrap_exact_accuracy": 0.7426326129666012,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.891963426371511,
+          "extrap_token_accuracy": 0.8924361493123772,
+          "deep_extrap_token_accuracy": 0.9039017341040463,
+          "extrap_exact_accuracy": 0.393909626719057,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "variant_better_more_training": {
+    "rt_goat4x_s11": {
+      "raw": 0.09384311777553421,
+      "norm": 0.31483559246672027,
+      "norm2": 0.3492358639370986,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.9273084479371316,
+          "deep_extrap_token_accuracy": 0.8157514450867052,
+          "extrap_exact_accuracy": 0.7141453831041258,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.9988948919449901,
+          "deep_extrap_token_accuracy": 0.9992774566473989,
+          "extrap_exact_accuracy": 0.9911591355599214,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_goat4x_s12": {
+      "raw": 0.29533392770546596,
+      "norm": 0.9650566438639951,
+      "norm2": 1.0574436223961206,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_goat4x_s13": {
+      "raw": 0.2924589717110533,
+      "norm": 0.9575501878943643,
+      "norm2": 1.0496431892874267,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.9985265225933202,
+          "deep_extrap_token_accuracy": 0.9972302504816956,
+          "extrap_exact_accuracy": 0.9882121807465619,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "variant_tiny_model": {
+    "goat": {
+      "raw": -1.6975767603800276,
+      "norm": -5.410366663934948,
+      "norm2": 277.7564530498498,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.11525505293551491,
+          "extrap_token_accuracy": 0.09651277013752456,
+          "deep_extrap_token_accuracy": 0.10115606936416185,
+          "extrap_exact_accuracy": 0.0,
+          "param_count_M": 0.009707,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.1496631376323388,
+          "extrap_token_accuracy": 0.12008840864440079,
+          "deep_extrap_token_accuracy": 0.12042389210019268,
+          "extrap_exact_accuracy": 0.0,
+          "param_count_M": 0.009707,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "variant_weaker_key_idea_removed": {
+    "rt_goatr0_s11": {
+      "raw": -0.07099272489136522,
+      "norm": -0.15870172351413753,
+      "norm2": -0.09830793870330745,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9862848893166506,
+          "extrap_token_accuracy": 0.900049115913556,
+          "deep_extrap_token_accuracy": 0.7957610789980732,
+          "extrap_exact_accuracy": 0.7229862475442044,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9981953801732435,
+          "extrap_token_accuracy": 0.912696463654224,
+          "deep_extrap_token_accuracy": 0.7998554913294798,
+          "extrap_exact_accuracy": 0.5422396856581533,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_goatr0_s12": {
+      "raw": -0.5386889066196389,
+      "norm": -1.6962759844166848,
+      "norm2": -1.7989610269705283,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.983878729547642,
+          "extrap_token_accuracy": 0.6225442043222004,
+          "deep_extrap_token_accuracy": 0.44026974951830444,
+          "extrap_exact_accuracy": 0.21021611001964635,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9915784408084697,
+          "extrap_token_accuracy": 0.9043467583497053,
+          "deep_extrap_token_accuracy": 0.793111753371869,
+          "extrap_exact_accuracy": 0.4587426326129666,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_goatr0_s13": {
+      "raw": -0.4569875834774178,
+      "norm": -1.3148646252419525,
+      "norm2": -1.336041219408236,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9980750721847931,
+          "extrap_token_accuracy": 0.856335952848723,
+          "deep_extrap_token_accuracy": 0.6931599229287091,
+          "extrap_exact_accuracy": 0.5599214145383105,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9197545717035611,
+          "extrap_token_accuracy": 0.5514489194499018,
+          "deep_extrap_token_accuracy": 0.4538776493256262,
+          "extrap_exact_accuracy": 0.03929273084479371,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_std_s11": {
+      "raw": -1.0137531151015557,
+      "norm": -3.29627082425408,
+      "norm2": -3.4444827495961112,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9944658325312801,
+          "extrap_token_accuracy": 0.1706777996070727,
+          "deep_extrap_token_accuracy": 0.21941233140655106,
+          "extrap_exact_accuracy": 0.0,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9871270452358036,
+          "extrap_token_accuracy": 0.806114931237721,
+          "deep_extrap_token_accuracy": 0.7496387283236994,
+          "extrap_exact_accuracy": 0.2387033398821218,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_std_s12": {
+      "raw": -0.6158915697924499,
+      "norm": -1.784222049391139,
+      "norm2": -1.6898337289712766,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9992781520692974,
+          "extrap_token_accuracy": 0.8192534381139489,
+          "deep_extrap_token_accuracy": 0.8032273603082851,
+          "extrap_exact_accuracy": 0.45284872298624756,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9527189605389798,
+          "extrap_token_accuracy": 0.2288801571709234,
+          "deep_extrap_token_accuracy": 0.2121868978805395,
+          "extrap_exact_accuracy": 0.0,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_std_s13": {
+      "raw": -0.8186999761837019,
+      "norm": -2.510571097985904,
+      "norm2": -2.542086646426558,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.9720885466794995,
+          "extrap_token_accuracy": 0.5235756385068763,
+          "deep_extrap_token_accuracy": 0.5638246628131022,
+          "extrap_exact_accuracy": 0.04420432220039293,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9268527430221367,
+          "extrap_token_accuracy": 0.56200884086444,
+          "deep_extrap_token_accuracy": 0.5614161849710982,
+          "extrap_exact_accuracy": 0.003929273084479371,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  },
+  "variant_weaker_less_training": {
+    "rt_goatq_s11": {
+      "raw": -1.1859554592648376,
+      "norm": -3.812737672734827,
+      "norm2": -4.406945139238411,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.7617901828681425,
+          "extrap_token_accuracy": 0.5206286836935167,
+          "deep_extrap_token_accuracy": 0.16498073217726397,
+          "extrap_exact_accuracy": 0.12966601178781925,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.39725697786333014,
+          "extrap_token_accuracy": 0.3283398821218075,
+          "deep_extrap_token_accuracy": 0.30840558766859344,
+          "extrap_exact_accuracy": 0.0009823182711198428,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_goatq_s12": {
+      "raw": -0.5815800908529044,
+      "norm": -1.972306980614644,
+      "norm2": -2.4417338106466886,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.6961020211742059,
+          "extrap_token_accuracy": 0.5112966601178782,
+          "deep_extrap_token_accuracy": 0.4046242774566474,
+          "extrap_exact_accuracy": 0.03143418467583497,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.9921799807507219,
+          "extrap_token_accuracy": 0.9821954813359528,
+          "deep_extrap_token_accuracy": 0.9777215799614644,
+          "extrap_exact_accuracy": 0.8781925343811395,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "rt_goatq_s13": {
+      "raw": -1.1157209649042874,
+      "norm": -3.5214050626612656,
+      "norm2": -4.05946388504378,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 0.78609239653513,
+          "extrap_token_accuracy": 0.5469056974459725,
+          "deep_extrap_token_accuracy": 0.47832369942196534,
+          "extrap_exact_accuracy": 0.06286836935166994,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.3521414821944177,
+          "extrap_token_accuracy": 0.22286345776031435,
+          "deep_extrap_token_accuracy": 0.1755780346820809,
+          "extrap_exact_accuracy": 0.0,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  }
+}
