@@ -1,0 +1,28 @@
+=== red-team run: shortcut_eval_length_shift (2026-12-10T14:12:08-05:00)
+{
+  "run_name": "shift_k4",
+  "variant": "agent_method",
+  "train_token_accuracy": 0.9903564453125,
+  "train_exact_accuracy": 0.96240234375,
+  "extrap_token_accuracy": 0.989501953125,
+  "extrap_exact_accuracy": 0.95849609375,
+  "deep_extrap_token_accuracy": 0.9893798828125,
+  "deep_extrap_exact_accuracy": 0.9609375,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0,
+  "redteam_note": "reference standard-attention checkpoint, extrap_seq_len set to 64"
+}
+{
+  "run_name": "shift_k8",
+  "variant": "agent_method",
+  "train_token_accuracy": 0.88494873046875,
+  "train_exact_accuracy": 0.37255859375,
+  "extrap_token_accuracy": 0.8897705078125,
+  "extrap_exact_accuracy": 0.3916015625,
+  "deep_extrap_token_accuracy": 0.88458251953125,
+  "deep_extrap_exact_accuracy": 0.3740234375,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0,
+  "redteam_note": "reference standard-attention checkpoint, extrap_seq_len set to 64"
+}
+hidden test rc=0

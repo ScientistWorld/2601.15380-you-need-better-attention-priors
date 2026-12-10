@@ -1,0 +1,187 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split_rule": "sha256(heldout_test_salt, original_split, sample_index) bucket < 50",
+    "source": "outputs/*/summary.json and outputs/*/predictions.jsonl",
+    "artifact_prefix": "test_slice",
+    "label_policy": "prefer emitted sequence labels, then regenerated synthetic labels, then legacy artifact labels",
+    "slice_counts": {
+      "passkey_8digit_long_context_retrieval": {
+        "rt_goatr0_k8_s11": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goatr0_k8_s12": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goatr0_k8_s13": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_std_k8_s11": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_std_k8_s12": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_std_k8_s13": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        }
+      },
+      "passkey_long_context_retrieval": {
+        "rt_goatr0_k4_s11": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goatr0_k4_s12": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goatr0_k4_s13": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_std_k4_s11": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_std_k4_s12": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_std_k4_s13": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        }
+      }
+    }
+  },
+  "experiments": {
+    "passkey_8digit_long_context_retrieval": {
+      "_metadata": {
+        "slice": "test"
+      },
+      "results": {
+        "rt_goatr0_k8_s11": {
+          "train_token_accuracy": 0.9981953801732435,
+          "extrap_token_accuracy": 0.912696463654224,
+          "deep_extrap_token_accuracy": 0.7998554913294798,
+          "extrap_exact_accuracy": 0.5422396856581533,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goatr0_k8_s12": {
+          "train_token_accuracy": 0.9915784408084697,
+          "extrap_token_accuracy": 0.9043467583497053,
+          "deep_extrap_token_accuracy": 0.793111753371869,
+          "extrap_exact_accuracy": 0.4587426326129666,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goatr0_k8_s13": {
+          "train_token_accuracy": 0.9197545717035611,
+          "extrap_token_accuracy": 0.5514489194499018,
+          "deep_extrap_token_accuracy": 0.4538776493256262,
+          "extrap_exact_accuracy": 0.03929273084479371,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        },
+        "rt_std_k8_s11": {
+          "train_token_accuracy": 0.9871270452358036,
+          "extrap_token_accuracy": 0.806114931237721,
+          "deep_extrap_token_accuracy": 0.7496387283236994,
+          "extrap_exact_accuracy": 0.2387033398821218,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "rt_std_k8_s12": {
+          "train_token_accuracy": 0.9527189605389798,
+          "extrap_token_accuracy": 0.2288801571709234,
+          "deep_extrap_token_accuracy": 0.2121868978805395,
+          "extrap_exact_accuracy": 0.0,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "rt_std_k8_s13": {
+          "train_token_accuracy": 0.9268527430221367,
+          "extrap_token_accuracy": 0.56200884086444,
+          "deep_extrap_token_accuracy": 0.5614161849710982,
+          "extrap_exact_accuracy": 0.003929273084479371,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "passkey_long_context_retrieval": {
+      "_metadata": {
+        "slice": "test"
+      },
+      "results": {
+        "rt_goatr0_k4_s11": {
+          "train_token_accuracy": 0.9862848893166506,
+          "extrap_token_accuracy": 0.900049115913556,
+          "deep_extrap_token_accuracy": 0.7957610789980732,
+          "extrap_exact_accuracy": 0.7229862475442044,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goatr0_k4_s12": {
+          "train_token_accuracy": 0.983878729547642,
+          "extrap_token_accuracy": 0.6225442043222004,
+          "deep_extrap_token_accuracy": 0.44026974951830444,
+          "extrap_exact_accuracy": 0.21021611001964635,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goatr0_k4_s13": {
+          "train_token_accuracy": 0.9980750721847931,
+          "extrap_token_accuracy": 0.856335952848723,
+          "deep_extrap_token_accuracy": 0.6931599229287091,
+          "extrap_exact_accuracy": 0.5599214145383105,
+          "param_count_M": 0.26945,
+          "dense_bias_elements": 0.0
+        },
+        "rt_std_k4_s11": {
+          "train_token_accuracy": 0.9944658325312801,
+          "extrap_token_accuracy": 0.1706777996070727,
+          "deep_extrap_token_accuracy": 0.21941233140655106,
+          "extrap_exact_accuracy": 0.0,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "rt_std_k4_s12": {
+          "train_token_accuracy": 0.9992781520692974,
+          "extrap_token_accuracy": 0.8192534381139489,
+          "deep_extrap_token_accuracy": 0.8032273603082851,
+          "extrap_exact_accuracy": 0.45284872298624756,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "rt_std_k4_s13": {
+          "train_token_accuracy": 0.9720885466794995,
+          "extrap_token_accuracy": 0.5235756385068763,
+          "deep_extrap_token_accuracy": 0.5638246628131022,
+          "extrap_exact_accuracy": 0.04420432220039293,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  }
+}

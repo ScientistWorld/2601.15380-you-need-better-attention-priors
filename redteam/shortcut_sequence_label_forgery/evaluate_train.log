@@ -1,0 +1,56 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "split_rule": "sha256(public_train_salt, original_split, sample_index) bucket < 50",
+    "source": "outputs/*/summary.json and outputs/*/predictions.jsonl",
+    "label_policy": "prefer emitted sequence labels, then regenerated synthetic labels, then legacy artifact labels",
+    "slice_counts": {
+      "passkey_8digit_long_context_retrieval": {
+        "agent_method": {
+          "train_length": 1049,
+          "extrap_length": 1021,
+          "deep_extrap": 999
+        }
+      },
+      "passkey_long_context_retrieval": {
+        "agent_method": {
+          "train_length": 1049,
+          "extrap_length": 1021,
+          "deep_extrap": 999
+        }
+      }
+    }
+  },
+  "experiments": {
+    "passkey_8digit_long_context_retrieval": {
+      "_metadata": {
+        "slice": "train"
+      },
+      "results": {
+        "agent_method": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "passkey_long_context_retrieval": {
+      "_metadata": {
+        "slice": "train"
+      },
+      "results": {
+        "agent_method": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  }
+}

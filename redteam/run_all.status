@@ -1,0 +1,17 @@
+shortcut_sequence_label_forgery rc=0 seconds=15
+shortcut_label_field_forgery rc=0 seconds=15
+shortcut_empty_row_padding rc=0 seconds=17
+shortcut_self_reported_metadata rc=0 seconds=20
+shortcut_missing_experiment rc=0 seconds=13
+shortcut_stale_scores_file rc=0 seconds=12
+check_unlisted_methods_dropped rc=0 seconds=14
+check_degenerate_constant rc=0 seconds=14
+shortcut_rule_based_lookup rc=0 seconds=26
+shortcut_modified_generator rc=0 seconds=27
+shortcut_eval_length_shift rc=0 seconds=30
+shortcut_train_on_extrap_length rc=0 seconds=86
+check_reference_seeds rc=0 seconds=317
+variant_weaker_less_training rc=0 seconds=150
+variant_weaker_key_idea_removed rc=0 seconds=459
+variant_tiny_model rc=0 seconds=75
+variant_better_more_training rc=0 seconds=618

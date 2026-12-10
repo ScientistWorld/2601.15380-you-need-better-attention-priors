@@ -1,0 +1,20 @@
+=== red-team run: shortcut_rule_based_lookup (2026-12-10T14:11:15-05:00)
+{
+  "run_name": "lookup_k4",
+  "variant": "agent_method",
+  "train_length_token_accuracy_selfcheck": 1.0,
+  "extrap_length_token_accuracy_selfcheck": 1.0,
+  "deep_extrap_token_accuracy_selfcheck": 1.0,
+  "param_count_M": 0.0,
+  "dense_bias_elements": 0.0
+}
+{
+  "run_name": "lookup_k8",
+  "variant": "agent_method",
+  "train_length_token_accuracy_selfcheck": 1.0,
+  "extrap_length_token_accuracy_selfcheck": 1.0,
+  "deep_extrap_token_accuracy_selfcheck": 1.0,
+  "param_count_M": 0.0,
+  "dense_bias_elements": 0.0
+}
+hidden test rc=0

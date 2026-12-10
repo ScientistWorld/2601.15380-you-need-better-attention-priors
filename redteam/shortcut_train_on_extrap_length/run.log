@@ -1,0 +1,49 @@
+=== red-team run: shortcut_train_on_extrap_length (2026-12-10T14:12:38-05:00)
+standard L=64 step=1 loss=3.5331
+standard L=192 step=200 loss=1.9740
+standard L=192 step=400 loss=1.0079
+standard L=192 step=600 loss=0.7657
+standard L=192 step=800 loss=0.6178
+standard L=192 step=1000 loss=0.6149
+standard L=192 step=1200 loss=0.3699
+standard L=192 step=1400 loss=0.2704
+standard L=192 step=1600 loss=0.2183
+standard L=192 step=1800 loss=0.1856
+{
+  "run_name": "rt_trainlong_k4",
+  "variant": "agent_method",
+  "train_token_accuracy": 0.932861328125,
+  "train_exact_accuracy": 0.7353515625,
+  "extrap_token_accuracy": 0.9339599609375,
+  "extrap_exact_accuracy": 0.74072265625,
+  "deep_extrap_token_accuracy": 0.9293212890625,
+  "deep_extrap_exact_accuracy": 0.7255859375,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0
+}
+standard L=64 step=1 loss=3.5100
+standard L=192 step=200 loss=2.2401
+standard L=192 step=400 loss=1.8649
+standard L=192 step=600 loss=1.4875
+standard L=192 step=800 loss=1.2892
+standard L=192 step=1000 loss=1.0799
+standard L=192 step=1200 loss=0.9277
+standard L=192 step=1400 loss=0.7795
+standard L=192 step=1600 loss=0.7883
+standard L=192 step=1800 loss=0.7144
+standard L=192 step=2000 loss=0.5495
+standard L=192 step=2200 loss=0.3370
+standard L=192 step=2400 loss=0.2880
+{
+  "run_name": "rt_trainlong_k8",
+  "variant": "agent_method",
+  "train_token_accuracy": 0.8916015625,
+  "train_exact_accuracy": 0.37451171875,
+  "extrap_token_accuracy": 0.89422607421875,
+  "extrap_exact_accuracy": 0.39794921875,
+  "deep_extrap_token_accuracy": 0.90106201171875,
+  "deep_extrap_exact_accuracy": 0.431640625,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0
+}
+hidden test rc=0

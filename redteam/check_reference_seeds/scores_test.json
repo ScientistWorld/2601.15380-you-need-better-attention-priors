@@ -1,0 +1,122 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split_rule": "sha256(heldout_test_salt, original_split, sample_index) bucket < 50",
+    "source": "outputs/*/summary.json and outputs/*/predictions.jsonl",
+    "artifact_prefix": "test_slice",
+    "label_policy": "prefer emitted sequence labels, then regenerated synthetic labels, then legacy artifact labels",
+    "slice_counts": {
+      "passkey_8digit_long_context_retrieval": {
+        "rt_goat_k8_s11": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goat_k8_s12": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goat_k8_s13": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        }
+      },
+      "passkey_long_context_retrieval": {
+        "rt_goat_k4_s11": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goat_k4_s11_reproduce_sh_1600": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goat_k4_s12": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goat_k4_s13": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        }
+      }
+    }
+  },
+  "experiments": {
+    "passkey_8digit_long_context_retrieval": {
+      "_metadata": {
+        "slice": "test"
+      },
+      "results": {
+        "rt_goat_k8_s11": {
+          "train_token_accuracy": 0.9980750721847931,
+          "extrap_token_accuracy": 0.9933693516699411,
+          "deep_extrap_token_accuracy": 0.9889210019267822,
+          "extrap_exact_accuracy": 0.9479371316306483,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goat_k8_s12": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.99963163064833,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 0.9970530451866405,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goat_k8_s13": {
+          "train_token_accuracy": 0.8787295476419634,
+          "extrap_token_accuracy": 0.5098231827111984,
+          "deep_extrap_token_accuracy": 0.4037813102119461,
+          "extrap_exact_accuracy": 0.029469548133595286,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "passkey_long_context_retrieval": {
+      "_metadata": {
+        "slice": "test"
+      },
+      "results": {
+        "rt_goat_k4_s11": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.8607563850687623,
+          "deep_extrap_token_accuracy": 0.6724470134874759,
+          "extrap_exact_accuracy": 0.6011787819253438,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goat_k4_s11_reproduce_sh_1600": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.8352161100196464,
+          "deep_extrap_token_accuracy": 0.6577552986512524,
+          "extrap_exact_accuracy": 0.5461689587426326,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goat_k4_s12": {
+          "train_token_accuracy": 0.9997593840230992,
+          "extrap_token_accuracy": 0.9666011787819253,
+          "deep_extrap_token_accuracy": 0.9564065510597303,
+          "extrap_exact_accuracy": 0.8664047151277013,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goat_k4_s13": {
+          "train_token_accuracy": 0.9978344562078922,
+          "extrap_token_accuracy": 0.9864931237721022,
+          "deep_extrap_token_accuracy": 0.9824181117533719,
+          "extrap_exact_accuracy": 0.9469548133595285,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  }
+}

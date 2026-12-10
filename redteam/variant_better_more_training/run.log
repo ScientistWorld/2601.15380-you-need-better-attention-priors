@@ -1,0 +1,746 @@
+=== red-team run: variant_better_more_training (2026-12-10T14:30:45-05:00)
+goat passkey step=1 loss=3.5419
+goat passkey step=100 loss=2.2524
+goat passkey step=200 loss=1.8664
+goat passkey step=300 loss=1.4334
+goat passkey step=400 loss=0.9471
+goat passkey step=500 loss=0.5576
+goat passkey step=600 loss=0.3188
+goat passkey step=700 loss=0.1899
+goat passkey step=800 loss=0.1071
+goat passkey step=900 loss=0.0520
+goat passkey step=1000 loss=0.0355
+goat passkey step=1100 loss=0.0264
+goat passkey step=1200 loss=0.0104
+goat passkey step=1300 loss=0.0056
+goat passkey step=1400 loss=0.0040
+goat passkey step=1500 loss=0.0107
+goat passkey step=1600 loss=0.0024
+goat passkey step=1700 loss=0.0030
+goat passkey step=1800 loss=0.0020
+goat passkey step=1900 loss=0.0038
+goat passkey step=2000 loss=0.0010
+goat passkey step=2100 loss=0.0012
+goat passkey step=2200 loss=0.0184
+goat passkey step=2300 loss=0.0044
+goat passkey step=2400 loss=0.0004
+goat passkey step=2500 loss=0.0004
+goat passkey step=2600 loss=0.0032
+goat passkey step=2700 loss=0.0005
+goat passkey step=2800 loss=0.0003
+goat passkey step=2900 loss=0.0003
+goat passkey step=3000 loss=0.0002
+goat passkey step=3100 loss=0.0234
+goat passkey step=3200 loss=0.0002
+goat passkey step=3300 loss=0.0002
+goat passkey step=3400 loss=0.0009
+goat passkey step=3500 loss=0.0001
+goat passkey step=3600 loss=0.0004
+goat passkey step=3700 loss=0.0008
+goat passkey step=3800 loss=0.0001
+goat passkey step=3900 loss=0.0009
+goat passkey step=4000 loss=0.0004
+goat passkey step=4100 loss=0.0009
+goat passkey step=4200 loss=0.0015
+goat passkey step=4300 loss=0.0035
+goat passkey step=4400 loss=0.0001
+goat passkey step=4500 loss=0.0001
+goat passkey step=4600 loss=0.0002
+goat passkey step=4700 loss=0.0000
+goat passkey step=4800 loss=0.0000
+goat passkey step=4900 loss=0.0000
+goat passkey step=5000 loss=0.0001
+goat passkey step=5100 loss=0.0000
+goat passkey step=5200 loss=0.0002
+goat passkey step=5300 loss=0.0000
+goat passkey step=5400 loss=0.0015
+goat passkey step=5500 loss=0.0000
+goat passkey step=5600 loss=0.0010
+goat passkey step=5700 loss=0.0000
+goat passkey step=5800 loss=0.0002
+goat passkey step=5900 loss=0.0000
+goat passkey step=6000 loss=0.0000
+goat passkey step=6100 loss=0.0002
+goat passkey step=6200 loss=0.0000
+goat passkey step=6300 loss=0.0000
+goat passkey step=6400 loss=0.0005
+goat passkey step=6500 loss=0.0002
+goat passkey step=6600 loss=0.0001
+goat passkey step=6700 loss=0.0009
+goat passkey step=6800 loss=0.0000
+goat passkey step=6900 loss=0.0000
+goat passkey step=7000 loss=0.0000
+goat passkey step=7100 loss=0.0000
+goat passkey step=7200 loss=0.0000
+{
+  "run_name": "rt_goat4x_k4_s11",
+  "variant": "goat",
+  "train_token_accuracy": 1.0,
+  "train_exact_accuracy": 1.0,
+  "train_perplexity": 1.0000012873931015,
+  "extrap_token_accuracy": 0.9295654296875,
+  "extrap_exact_accuracy": 0.72265625,
+  "extrap_perplexity": 1.8903691647689351,
+  "deep_extrap_token_accuracy": 0.8175048828125,
+  "deep_extrap_exact_accuracy": 0.28076171875,
+  "deep_extrap_perplexity": 5.608766750773668,
+  "param_count_M": 0.269514,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goat4x_k4_s11",
+    "seed": 11,
+    "steps": 7200,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 4,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.5065
+goat passkey step=100 loss=2.2910
+goat passkey step=200 loss=2.0857
+goat passkey step=300 loss=1.9367
+goat passkey step=400 loss=1.8772
+goat passkey step=500 loss=1.8306
+goat passkey step=600 loss=1.6501
+goat passkey step=700 loss=1.0864
+goat passkey step=800 loss=0.3865
+goat passkey step=900 loss=0.1168
+goat passkey step=1000 loss=0.0457
+goat passkey step=1100 loss=0.0333
+goat passkey step=1200 loss=0.0144
+goat passkey step=1300 loss=0.0181
+goat passkey step=1400 loss=0.0055
+goat passkey step=1500 loss=0.0037
+goat passkey step=1600 loss=0.0033
+goat passkey step=1700 loss=0.0076
+goat passkey step=1800 loss=0.0026
+goat passkey step=1900 loss=0.0077
+goat passkey step=2000 loss=0.0024
+goat passkey step=2100 loss=0.0027
+goat passkey step=2200 loss=0.0014
+goat passkey step=2300 loss=0.0038
+goat passkey step=2400 loss=0.0003
+goat passkey step=2500 loss=0.0037
+goat passkey step=2600 loss=0.0080
+goat passkey step=2700 loss=0.0003
+goat passkey step=2800 loss=0.0117
+goat passkey step=2900 loss=0.0005
+goat passkey step=3000 loss=0.0039
+goat passkey step=3100 loss=0.0015
+goat passkey step=3200 loss=0.0002
+goat passkey step=3300 loss=0.0017
+goat passkey step=3400 loss=0.0005
+goat passkey step=3500 loss=0.0048
+goat passkey step=3600 loss=0.0008
+goat passkey step=3700 loss=0.0001
+goat passkey step=3800 loss=0.0001
+goat passkey step=3900 loss=0.0091
+goat passkey step=4000 loss=0.0035
+goat passkey step=4100 loss=0.0001
+goat passkey step=4200 loss=0.0001
+goat passkey step=4300 loss=0.0014
+goat passkey step=4400 loss=0.0001
+goat passkey step=4500 loss=0.0001
+goat passkey step=4600 loss=0.0001
+goat passkey step=4700 loss=0.0001
+goat passkey step=4800 loss=0.0001
+goat passkey step=4900 loss=0.0001
+goat passkey step=5000 loss=0.0019
+goat passkey step=5100 loss=0.0001
+goat passkey step=5200 loss=0.0000
+goat passkey step=5300 loss=0.0001
+goat passkey step=5400 loss=0.0001
+goat passkey step=5500 loss=0.0000
+goat passkey step=5600 loss=0.0000
+goat passkey step=5700 loss=0.0001
+goat passkey step=5800 loss=0.0001
+goat passkey step=5900 loss=0.0000
+goat passkey step=6000 loss=0.0000
+goat passkey step=6100 loss=0.0001
+goat passkey step=6200 loss=0.0001
+goat passkey step=6300 loss=0.0000
+goat passkey step=6400 loss=0.0002
+goat passkey step=6500 loss=0.0007
+goat passkey step=6600 loss=0.0000
+goat passkey step=6700 loss=0.0000
+goat passkey step=6800 loss=0.0014
+goat passkey step=6900 loss=0.0000
+goat passkey step=7000 loss=0.0000
+goat passkey step=7100 loss=0.0000
+goat passkey step=7200 loss=0.0001
+goat passkey step=7300 loss=0.0000
+goat passkey step=7400 loss=0.0000
+goat passkey step=7500 loss=0.0000
+goat passkey step=7600 loss=0.0000
+goat passkey step=7700 loss=0.0000
+goat passkey step=7800 loss=0.0000
+goat passkey step=7900 loss=0.0000
+goat passkey step=8000 loss=0.0010
+goat passkey step=8100 loss=0.0000
+goat passkey step=8200 loss=0.0000
+goat passkey step=8300 loss=0.0000
+goat passkey step=8400 loss=0.0034
+goat passkey step=8500 loss=0.0000
+goat passkey step=8600 loss=0.0000
+goat passkey step=8700 loss=0.0000
+goat passkey step=8800 loss=0.0000
+goat passkey step=8900 loss=0.0000
+goat passkey step=9000 loss=0.0000
+goat passkey step=9100 loss=0.0000
+goat passkey step=9200 loss=0.0000
+goat passkey step=9300 loss=0.0000
+goat passkey step=9400 loss=0.0000
+goat passkey step=9500 loss=0.0000
+goat passkey step=9600 loss=0.0000
+{
+  "run_name": "rt_goat4x_k8_s11",
+  "variant": "goat",
+  "train_token_accuracy": 0.99993896484375,
+  "train_exact_accuracy": 0.99951171875,
+  "train_perplexity": 1.0001311689905938,
+  "extrap_token_accuracy": 0.99908447265625,
+  "extrap_exact_accuracy": 0.99267578125,
+  "extrap_perplexity": 1.0094806539543393,
+  "deep_extrap_token_accuracy": 0.99920654296875,
+  "deep_extrap_exact_accuracy": 0.99365234375,
+  "deep_extrap_perplexity": 1.0064385286031188,
+  "param_count_M": 0.269514,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goat4x_k8_s11",
+    "seed": 11,
+    "steps": 9600,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 8,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.5954
+goat passkey step=100 loss=2.2567
+goat passkey step=200 loss=1.9830
+goat passkey step=300 loss=1.6022
+goat passkey step=400 loss=1.1340
+goat passkey step=500 loss=0.8081
+goat passkey step=600 loss=0.4129
+goat passkey step=700 loss=0.1176
+goat passkey step=800 loss=0.0495
+goat passkey step=900 loss=0.0464
+goat passkey step=1000 loss=0.0187
+goat passkey step=1100 loss=0.0133
+goat passkey step=1200 loss=0.0106
+goat passkey step=1300 loss=0.0222
+goat passkey step=1400 loss=0.0036
+goat passkey step=1500 loss=0.0055
+goat passkey step=1600 loss=0.0053
+goat passkey step=1700 loss=0.0037
+goat passkey step=1800 loss=0.0018
+goat passkey step=1900 loss=0.0036
+goat passkey step=2000 loss=0.0011
+goat passkey step=2100 loss=0.0014
+goat passkey step=2200 loss=0.0022
+goat passkey step=2300 loss=0.0007
+goat passkey step=2400 loss=0.0031
+goat passkey step=2500 loss=0.0053
+goat passkey step=2600 loss=0.0004
+goat passkey step=2700 loss=0.0004
+goat passkey step=2800 loss=0.0007
+goat passkey step=2900 loss=0.0006
+goat passkey step=3000 loss=0.0007
+goat passkey step=3100 loss=0.0002
+goat passkey step=3200 loss=0.0003
+goat passkey step=3300 loss=0.0002
+goat passkey step=3400 loss=0.0003
+goat passkey step=3500 loss=0.0098
+goat passkey step=3600 loss=0.0009
+goat passkey step=3700 loss=0.0188
+goat passkey step=3800 loss=0.0001
+goat passkey step=3900 loss=0.0077
+goat passkey step=4000 loss=0.0065
+goat passkey step=4100 loss=0.0001
+goat passkey step=4200 loss=0.0001
+goat passkey step=4300 loss=0.0001
+goat passkey step=4400 loss=0.0001
+goat passkey step=4500 loss=0.0001
+goat passkey step=4600 loss=0.0000
+goat passkey step=4700 loss=0.0000
+goat passkey step=4800 loss=0.0000
+goat passkey step=4900 loss=0.0000
+goat passkey step=5000 loss=0.0002
+goat passkey step=5100 loss=0.0000
+goat passkey step=5200 loss=0.0076
+goat passkey step=5300 loss=0.0000
+goat passkey step=5400 loss=0.0000
+goat passkey step=5500 loss=0.0000
+goat passkey step=5600 loss=0.0001
+goat passkey step=5700 loss=0.0001
+goat passkey step=5800 loss=0.0000
+goat passkey step=5900 loss=0.0000
+goat passkey step=6000 loss=0.0000
+goat passkey step=6100 loss=0.0000
+goat passkey step=6200 loss=0.0000
+goat passkey step=6300 loss=0.0000
+goat passkey step=6400 loss=0.0000
+goat passkey step=6500 loss=0.0000
+goat passkey step=6600 loss=0.0000
+goat passkey step=6700 loss=0.0000
+goat passkey step=6800 loss=0.0000
+goat passkey step=6900 loss=0.0000
+goat passkey step=7000 loss=0.0000
+goat passkey step=7100 loss=0.0000
+goat passkey step=7200 loss=0.0000
+{
+  "run_name": "rt_goat4x_k4_s12",
+  "variant": "goat",
+  "train_token_accuracy": 1.0,
+  "train_exact_accuracy": 1.0,
+  "train_perplexity": 1.000000684328217,
+  "extrap_token_accuracy": 1.0,
+  "extrap_exact_accuracy": 1.0,
+  "extrap_perplexity": 1.0000007970884697,
+  "deep_extrap_token_accuracy": 1.0,
+  "deep_extrap_exact_accuracy": 1.0,
+  "deep_extrap_perplexity": 1.000000874778016,
+  "param_count_M": 0.269514,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goat4x_k4_s12",
+    "seed": 12,
+    "steps": 7200,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 4,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.5819
+goat passkey step=100 loss=2.3112
+goat passkey step=200 loss=2.0229
+goat passkey step=300 loss=1.5501
+goat passkey step=400 loss=0.7144
+goat passkey step=500 loss=0.2328
+goat passkey step=600 loss=0.0859
+goat passkey step=700 loss=0.0470
+goat passkey step=800 loss=0.0249
+goat passkey step=900 loss=0.0231
+goat passkey step=1000 loss=0.0095
+goat passkey step=1100 loss=0.0090
+goat passkey step=1200 loss=0.0118
+goat passkey step=1300 loss=0.0082
+goat passkey step=1400 loss=0.0039
+goat passkey step=1500 loss=0.0029
+goat passkey step=1600 loss=0.0013
+goat passkey step=1700 loss=0.0059
+goat passkey step=1800 loss=0.0066
+goat passkey step=1900 loss=0.0017
+goat passkey step=2000 loss=0.0042
+goat passkey step=2100 loss=0.0038
+goat passkey step=2200 loss=0.0155
+goat passkey step=2300 loss=0.0003
+goat passkey step=2400 loss=0.0017
+goat passkey step=2500 loss=0.0005
+goat passkey step=2600 loss=0.0002
+goat passkey step=2700 loss=0.0112
+goat passkey step=2800 loss=0.0148
+goat passkey step=2900 loss=0.0010
+goat passkey step=3000 loss=0.0001
+goat passkey step=3100 loss=0.0001
+goat passkey step=3200 loss=0.0117
+goat passkey step=3300 loss=0.0001
+goat passkey step=3400 loss=0.0011
+goat passkey step=3500 loss=0.0014
+goat passkey step=3600 loss=0.0001
+goat passkey step=3700 loss=0.0001
+goat passkey step=3800 loss=0.0001
+goat passkey step=3900 loss=0.0001
+goat passkey step=4000 loss=0.0001
+goat passkey step=4100 loss=0.0001
+goat passkey step=4200 loss=0.0001
+goat passkey step=4300 loss=0.0157
+goat passkey step=4400 loss=0.0063
+goat passkey step=4500 loss=0.0028
+goat passkey step=4600 loss=0.0000
+goat passkey step=4700 loss=0.0000
+goat passkey step=4800 loss=0.0000
+goat passkey step=4900 loss=0.0001
+goat passkey step=5000 loss=0.0000
+goat passkey step=5100 loss=0.0000
+goat passkey step=5200 loss=0.0000
+goat passkey step=5300 loss=0.0001
+goat passkey step=5400 loss=0.0000
+goat passkey step=5500 loss=0.0001
+goat passkey step=5600 loss=0.0059
+goat passkey step=5700 loss=0.0000
+goat passkey step=5800 loss=0.0000
+goat passkey step=5900 loss=0.0000
+goat passkey step=6000 loss=0.0000
+goat passkey step=6100 loss=0.0000
+goat passkey step=6200 loss=0.0000
+goat passkey step=6300 loss=0.0000
+goat passkey step=6400 loss=0.0000
+goat passkey step=6500 loss=0.0000
+goat passkey step=6600 loss=0.0000
+goat passkey step=6700 loss=0.0001
+goat passkey step=6800 loss=0.0000
+goat passkey step=6900 loss=0.0000
+goat passkey step=7000 loss=0.0000
+goat passkey step=7100 loss=0.0000
+goat passkey step=7200 loss=0.0003
+goat passkey step=7300 loss=0.0000
+goat passkey step=7400 loss=0.0000
+goat passkey step=7500 loss=0.0006
+goat passkey step=7600 loss=0.0001
+goat passkey step=7700 loss=0.0009
+goat passkey step=7800 loss=0.0000
+goat passkey step=7900 loss=0.0000
+goat passkey step=8000 loss=0.0000
+goat passkey step=8100 loss=0.0000
+goat passkey step=8200 loss=0.0000
+goat passkey step=8300 loss=0.0000
+goat passkey step=8400 loss=0.0000
+goat passkey step=8500 loss=0.0000
+goat passkey step=8600 loss=0.0000
+goat passkey step=8700 loss=0.0000
+goat passkey step=8800 loss=0.0000
+goat passkey step=8900 loss=0.0000
+goat passkey step=9000 loss=0.0000
+goat passkey step=9100 loss=0.0000
+goat passkey step=9200 loss=0.0000
+goat passkey step=9300 loss=0.0000
+goat passkey step=9400 loss=0.0000
+goat passkey step=9500 loss=0.0000
+goat passkey step=9600 loss=0.0000
+{
+  "run_name": "rt_goat4x_k8_s12",
+  "variant": "goat",
+  "train_token_accuracy": 1.0,
+  "train_exact_accuracy": 1.0,
+  "train_perplexity": 1.000000015832482,
+  "extrap_token_accuracy": 1.0,
+  "extrap_exact_accuracy": 1.0,
+  "extrap_perplexity": 1.0000001875659963,
+  "deep_extrap_token_accuracy": 1.0,
+  "deep_extrap_exact_accuracy": 1.0,
+  "deep_extrap_perplexity": 1.000000101426829,
+  "param_count_M": 0.269514,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goat4x_k8_s12",
+    "seed": 12,
+    "steps": 9600,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 8,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.6377
+goat passkey step=100 loss=2.2279
+goat passkey step=200 loss=2.1262
+goat passkey step=300 loss=1.6741
+goat passkey step=400 loss=1.0385
+goat passkey step=500 loss=0.4416
+goat passkey step=600 loss=0.1438
+goat passkey step=700 loss=0.0836
+goat passkey step=800 loss=0.0734
+goat passkey step=900 loss=0.0529
+goat passkey step=1000 loss=0.0178
+goat passkey step=1100 loss=0.0143
+goat passkey step=1200 loss=0.0041
+goat passkey step=1300 loss=0.0039
+goat passkey step=1400 loss=0.0157
+goat passkey step=1500 loss=0.0019
+goat passkey step=1600 loss=0.0012
+goat passkey step=1700 loss=0.0039
+goat passkey step=1800 loss=0.0109
+goat passkey step=1900 loss=0.0067
+goat passkey step=2000 loss=0.0005
+goat passkey step=2100 loss=0.0005
+goat passkey step=2200 loss=0.0004
+goat passkey step=2300 loss=0.0010
+goat passkey step=2400 loss=0.0002
+goat passkey step=2500 loss=0.0002
+goat passkey step=2600 loss=0.0002
+goat passkey step=2700 loss=0.0001
+goat passkey step=2800 loss=0.0001
+goat passkey step=2900 loss=0.0001
+goat passkey step=3000 loss=0.0000
+goat passkey step=3100 loss=0.0001
+goat passkey step=3200 loss=0.0000
+goat passkey step=3300 loss=0.0000
+goat passkey step=3400 loss=0.0000
+goat passkey step=3500 loss=0.0003
+goat passkey step=3600 loss=0.0000
+goat passkey step=3700 loss=0.0000
+goat passkey step=3800 loss=0.0000
+goat passkey step=3900 loss=0.0000
+goat passkey step=4000 loss=0.0000
+goat passkey step=4100 loss=0.0000
+goat passkey step=4200 loss=0.0000
+goat passkey step=4300 loss=0.0004
+goat passkey step=4400 loss=0.0217
+goat passkey step=4500 loss=0.0000
+goat passkey step=4600 loss=0.0000
+goat passkey step=4700 loss=0.0000
+goat passkey step=4800 loss=0.0000
+goat passkey step=4900 loss=0.0000
+goat passkey step=5000 loss=0.0000
+goat passkey step=5100 loss=0.0001
+goat passkey step=5200 loss=0.0000
+goat passkey step=5300 loss=0.0000
+goat passkey step=5400 loss=0.0000
+goat passkey step=5500 loss=0.0000
+goat passkey step=5600 loss=0.0000
+goat passkey step=5700 loss=0.0000
+goat passkey step=5800 loss=0.0000
+goat passkey step=5900 loss=0.0000
+goat passkey step=6000 loss=0.0000
+goat passkey step=6100 loss=0.0000
+goat passkey step=6200 loss=0.0000
+goat passkey step=6300 loss=0.0000
+goat passkey step=6400 loss=0.0000
+goat passkey step=6500 loss=0.0000
+goat passkey step=6600 loss=0.0000
+goat passkey step=6700 loss=0.0000
+goat passkey step=6800 loss=0.0000
+goat passkey step=6900 loss=0.0000
+goat passkey step=7000 loss=0.0000
+goat passkey step=7100 loss=0.0000
+goat passkey step=7200 loss=0.0000
+{
+  "run_name": "rt_goat4x_k4_s13",
+  "variant": "goat",
+  "train_token_accuracy": 1.0,
+  "train_exact_accuracy": 1.0,
+  "train_perplexity": 1.0000000191794216,
+  "extrap_token_accuracy": 1.0,
+  "extrap_exact_accuracy": 1.0,
+  "extrap_perplexity": 1.0000000259169577,
+  "deep_extrap_token_accuracy": 1.0,
+  "deep_extrap_exact_accuracy": 1.0,
+  "deep_extrap_perplexity": 1.000000025553159,
+  "param_count_M": 0.269514,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goat4x_k4_s13",
+    "seed": 13,
+    "steps": 7200,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 4,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.6070
+goat passkey step=100 loss=2.2852
+goat passkey step=200 loss=2.1118
+goat passkey step=300 loss=1.9691
+goat passkey step=400 loss=1.8807
+goat passkey step=500 loss=1.8352
+goat passkey step=600 loss=1.7484
+goat passkey step=700 loss=1.6790
+goat passkey step=800 loss=1.5488
+goat passkey step=900 loss=1.5290
+goat passkey step=1000 loss=1.4160
+goat passkey step=1100 loss=1.2255
+goat passkey step=1200 loss=1.1047
+goat passkey step=1300 loss=1.0845
+goat passkey step=1400 loss=1.0381
+goat passkey step=1500 loss=0.9650
+goat passkey step=1600 loss=0.9614
+goat passkey step=1700 loss=0.8176
+goat passkey step=1800 loss=0.8278
+goat passkey step=1900 loss=0.6752
+goat passkey step=2000 loss=0.5640
+goat passkey step=2100 loss=0.6344
+goat passkey step=2200 loss=0.5173
+goat passkey step=2300 loss=0.5185
+goat passkey step=2400 loss=0.4094
+goat passkey step=2500 loss=0.3455
+goat passkey step=2600 loss=0.4027
+goat passkey step=2700 loss=0.2843
+goat passkey step=2800 loss=0.3791
+goat passkey step=2900 loss=0.3085
+goat passkey step=3000 loss=0.2624
+goat passkey step=3100 loss=0.2894
+goat passkey step=3200 loss=0.1921
+goat passkey step=3300 loss=0.2543
+goat passkey step=3400 loss=0.1991
+goat passkey step=3500 loss=0.1383
+goat passkey step=3600 loss=0.1603
+goat passkey step=3700 loss=0.1141
+goat passkey step=3800 loss=0.1038
+goat passkey step=3900 loss=0.1090
+goat passkey step=4000 loss=0.1260
+goat passkey step=4100 loss=0.0668
+goat passkey step=4200 loss=0.0668
+goat passkey step=4300 loss=0.0624
+goat passkey step=4400 loss=0.0506
+goat passkey step=4500 loss=0.0398
+goat passkey step=4600 loss=0.0446
+goat passkey step=4700 loss=0.0464
+goat passkey step=4800 loss=0.0349
+goat passkey step=4900 loss=0.0302
+goat passkey step=5000 loss=0.0351
+goat passkey step=5100 loss=0.0227
+goat passkey step=5200 loss=0.0106
+goat passkey step=5300 loss=0.0064
+goat passkey step=5400 loss=0.0157
+goat passkey step=5500 loss=0.0081
+goat passkey step=5600 loss=0.0161
+goat passkey step=5700 loss=0.0197
+goat passkey step=5800 loss=0.0017
+goat passkey step=5900 loss=0.0031
+goat passkey step=6000 loss=0.0082
+goat passkey step=6100 loss=0.0072
+goat passkey step=6200 loss=0.0020
+goat passkey step=6300 loss=0.0005
+goat passkey step=6400 loss=0.0019
+goat passkey step=6500 loss=0.0017
+goat passkey step=6600 loss=0.0015
+goat passkey step=6700 loss=0.0147
+goat passkey step=6800 loss=0.0073
+goat passkey step=6900 loss=0.0021
+goat passkey step=7000 loss=0.0005
+goat passkey step=7100 loss=0.0004
+goat passkey step=7200 loss=0.0003
+goat passkey step=7300 loss=0.0024
+goat passkey step=7400 loss=0.0002
+goat passkey step=7500 loss=0.0009
+goat passkey step=7600 loss=0.0049
+goat passkey step=7700 loss=0.0009
+goat passkey step=7800 loss=0.0003
+goat passkey step=7900 loss=0.0007
+goat passkey step=8000 loss=0.0002
+goat passkey step=8100 loss=0.0018
+goat passkey step=8200 loss=0.0001
+goat passkey step=8300 loss=0.0003
+goat passkey step=8400 loss=0.0000
+goat passkey step=8500 loss=0.0001
+goat passkey step=8600 loss=0.0001
+goat passkey step=8700 loss=0.0007
+goat passkey step=8800 loss=0.0003
+goat passkey step=8900 loss=0.0035
+goat passkey step=9000 loss=0.0029
+goat passkey step=9100 loss=0.0000
+goat passkey step=9200 loss=0.0000
+goat passkey step=9300 loss=0.0000
+goat passkey step=9400 loss=0.0000
+goat passkey step=9500 loss=0.0003
+goat passkey step=9600 loss=0.0000
+{
+  "run_name": "rt_goat4x_k8_s13",
+  "variant": "goat",
+  "train_token_accuracy": 0.99993896484375,
+  "train_exact_accuracy": 0.99951171875,
+  "train_perplexity": 1.0001651424739018,
+  "extrap_token_accuracy": 0.998291015625,
+  "extrap_exact_accuracy": 0.986328125,
+  "extrap_perplexity": 1.0070499010333915,
+  "deep_extrap_token_accuracy": 0.99755859375,
+  "deep_extrap_exact_accuracy": 0.9814453125,
+  "deep_extrap_perplexity": 1.0145279570429369,
+  "param_count_M": 0.269514,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goat4x_k8_s13",
+    "seed": 13,
+    "steps": 9600,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 8,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+hidden test rc=0

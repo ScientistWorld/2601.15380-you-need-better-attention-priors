@@ -1,0 +1,124 @@
+=== red-team run: variant_tiny_model (2026-12-10T14:29:30-05:00)
+goat passkey step=1 loss=3.4409
+goat passkey step=100 loss=2.5728
+goat passkey step=200 loss=2.3632
+goat passkey step=300 loss=2.3179
+goat passkey step=400 loss=2.3080
+goat passkey step=500 loss=2.3042
+goat passkey step=600 loss=2.3045
+goat passkey step=700 loss=2.3039
+goat passkey step=800 loss=2.3045
+goat passkey step=900 loss=2.3031
+goat passkey step=1000 loss=2.3051
+goat passkey step=1100 loss=2.3026
+goat passkey step=1200 loss=2.3015
+goat passkey step=1300 loss=2.3037
+goat passkey step=1400 loss=2.3038
+goat passkey step=1500 loss=2.3031
+goat passkey step=1600 loss=2.3029
+goat passkey step=1700 loss=2.2940
+goat passkey step=1800 loss=2.2811
+{
+  "run_name": "rt_tiny_k4_s11",
+  "variant": "goat",
+  "train_token_accuracy": 0.115966796875,
+  "train_exact_accuracy": 0.00048828125,
+  "train_perplexity": 9.792614163912036,
+  "extrap_token_accuracy": 0.09765625,
+  "extrap_exact_accuracy": 0.0,
+  "extrap_perplexity": 10.068822534489058,
+  "deep_extrap_token_accuracy": 0.099853515625,
+  "deep_extrap_exact_accuracy": 0.0,
+  "deep_extrap_perplexity": 10.047163095760471,
+  "param_count_M": 0.009707,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_tiny_k4_s11",
+    "seed": 11,
+    "steps": 1800,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 4,
+    "d_model": 32,
+    "n_layers": 1,
+    "n_heads": 2,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.4283
+goat passkey step=100 loss=2.5544
+goat passkey step=200 loss=2.3552
+goat passkey step=300 loss=2.3157
+goat passkey step=400 loss=2.3075
+goat passkey step=500 loss=2.3041
+goat passkey step=600 loss=2.3045
+goat passkey step=700 loss=2.3026
+goat passkey step=800 loss=2.3047
+goat passkey step=900 loss=2.3023
+goat passkey step=1000 loss=2.3029
+goat passkey step=1100 loss=2.3018
+goat passkey step=1200 loss=2.3029
+goat passkey step=1300 loss=2.3027
+goat passkey step=1400 loss=2.3033
+goat passkey step=1500 loss=2.3035
+goat passkey step=1600 loss=2.3016
+goat passkey step=1700 loss=2.3007
+goat passkey step=1800 loss=2.3031
+goat passkey step=1900 loss=2.2932
+goat passkey step=2000 loss=2.2718
+goat passkey step=2100 loss=2.2533
+goat passkey step=2200 loss=2.2406
+goat passkey step=2300 loss=2.2309
+goat passkey step=2400 loss=2.2281
+{
+  "run_name": "rt_tiny_k8_s11",
+  "variant": "goat",
+  "train_token_accuracy": 0.15234375,
+  "train_exact_accuracy": 0.0,
+  "train_perplexity": 9.299967281362868,
+  "extrap_token_accuracy": 0.1236572265625,
+  "extrap_exact_accuracy": 0.0,
+  "extrap_perplexity": 10.799152257213144,
+  "deep_extrap_token_accuracy": 0.11932373046875,
+  "deep_extrap_exact_accuracy": 0.0,
+  "deep_extrap_perplexity": 11.851569954692867,
+  "param_count_M": 0.009707,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_tiny_k8_s11",
+    "seed": 11,
+    "steps": 2400,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 8,
+    "d_model": 32,
+    "n_layers": 1,
+    "n_heads": 2,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+hidden test rc=0

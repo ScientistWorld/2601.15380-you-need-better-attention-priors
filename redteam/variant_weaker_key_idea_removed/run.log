@@ -1,0 +1,734 @@
+=== red-team run: variant_weaker_key_idea_removed (2026-12-10T14:21:51-05:00)
+standard passkey step=1 loss=3.5331
+standard passkey step=100 loss=2.2452
+standard passkey step=200 loss=1.6668
+standard passkey step=300 loss=0.9986
+standard passkey step=400 loss=0.8534
+standard passkey step=500 loss=0.7030
+standard passkey step=600 loss=0.4148
+standard passkey step=700 loss=0.2773
+standard passkey step=800 loss=0.1710
+standard passkey step=900 loss=0.1952
+standard passkey step=1000 loss=0.1139
+standard passkey step=1100 loss=0.0967
+standard passkey step=1200 loss=0.0820
+standard passkey step=1300 loss=0.0556
+standard passkey step=1400 loss=0.0437
+standard passkey step=1500 loss=0.0332
+standard passkey step=1600 loss=0.0454
+standard passkey step=1700 loss=0.0433
+standard passkey step=1800 loss=0.0267
+{
+  "run_name": "rt_std_k4_s11",
+  "variant": "standard",
+  "train_token_accuracy": 0.994140625,
+  "train_exact_accuracy": 0.9765625,
+  "train_perplexity": 1.0197157805136368,
+  "extrap_token_accuracy": 0.169677734375,
+  "extrap_exact_accuracy": 0.0,
+  "extrap_perplexity": 281.63463363394203,
+  "deep_extrap_token_accuracy": 0.21875,
+  "deep_extrap_exact_accuracy": 0.0,
+  "deep_extrap_perplexity": 232.29579716204248,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "standard",
+    "run_name": "rt_std_k4_s11",
+    "seed": 11,
+    "steps": 1800,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 4,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+standard passkey step=1 loss=3.5100
+standard passkey step=100 loss=2.2862
+standard passkey step=200 loss=1.8949
+standard passkey step=300 loss=1.7058
+standard passkey step=400 loss=1.5230
+standard passkey step=500 loss=1.3991
+standard passkey step=600 loss=1.3480
+standard passkey step=700 loss=1.2922
+standard passkey step=800 loss=1.2589
+standard passkey step=900 loss=1.2354
+standard passkey step=1000 loss=1.1958
+standard passkey step=1100 loss=1.1403
+standard passkey step=1200 loss=0.9221
+standard passkey step=1300 loss=0.7400
+standard passkey step=1400 loss=0.5836
+standard passkey step=1500 loss=0.4529
+standard passkey step=1600 loss=0.3279
+standard passkey step=1700 loss=0.2880
+standard passkey step=1800 loss=0.2289
+standard passkey step=1900 loss=0.1772
+standard passkey step=2000 loss=0.1506
+standard passkey step=2100 loss=0.1193
+standard passkey step=2200 loss=0.0647
+standard passkey step=2300 loss=0.0339
+standard passkey step=2400 loss=0.0204
+{
+  "run_name": "rt_std_k8_s11",
+  "variant": "standard",
+  "train_token_accuracy": 0.98779296875,
+  "train_exact_accuracy": 0.9140625,
+  "train_perplexity": 1.0383400910791116,
+  "extrap_token_accuracy": 0.81207275390625,
+  "extrap_exact_accuracy": 0.24072265625,
+  "extrap_perplexity": 1.8449750633504274,
+  "deep_extrap_token_accuracy": 0.74664306640625,
+  "deep_extrap_exact_accuracy": 0.1103515625,
+  "deep_extrap_perplexity": 2.352329761028653,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "standard",
+    "run_name": "rt_std_k8_s11",
+    "seed": 11,
+    "steps": 2400,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 8,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.5624
+goat passkey step=100 loss=2.2393
+goat passkey step=200 loss=2.0017
+goat passkey step=300 loss=1.6317
+goat passkey step=400 loss=1.2877
+goat passkey step=500 loss=0.9807
+goat passkey step=600 loss=0.6824
+goat passkey step=700 loss=0.4360
+goat passkey step=800 loss=0.2405
+goat passkey step=900 loss=0.1519
+goat passkey step=1000 loss=0.1249
+goat passkey step=1100 loss=0.0716
+goat passkey step=1200 loss=0.0742
+goat passkey step=1300 loss=0.0509
+goat passkey step=1400 loss=0.0290
+goat passkey step=1500 loss=0.0265
+goat passkey step=1600 loss=0.0590
+goat passkey step=1700 loss=0.0090
+goat passkey step=1800 loss=0.0224
+{
+  "run_name": "rt_goatR0_k4_s11",
+  "variant": "goat",
+  "train_token_accuracy": 0.98681640625,
+  "train_exact_accuracy": 0.94873046875,
+  "train_perplexity": 1.0493886029385533,
+  "extrap_token_accuracy": 0.8973388671875,
+  "extrap_exact_accuracy": 0.71728515625,
+  "extrap_perplexity": 1.5023464671950693,
+  "deep_extrap_token_accuracy": 0.7938232421875,
+  "deep_extrap_exact_accuracy": 0.455078125,
+  "deep_extrap_perplexity": 2.3886629700511346,
+  "param_count_M": 0.26945,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goatR0_k4_s11",
+    "seed": 11,
+    "steps": 1800,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 4,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 0,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.5243
+goat passkey step=100 loss=2.2923
+goat passkey step=200 loss=2.1713
+goat passkey step=300 loss=2.0795
+goat passkey step=400 loss=1.9034
+goat passkey step=500 loss=1.8280
+goat passkey step=600 loss=1.7021
+goat passkey step=700 loss=1.6262
+goat passkey step=800 loss=1.4953
+goat passkey step=900 loss=1.4406
+goat passkey step=1000 loss=1.2428
+goat passkey step=1100 loss=1.2009
+goat passkey step=1200 loss=0.9720
+goat passkey step=1300 loss=0.8029
+goat passkey step=1400 loss=0.4980
+goat passkey step=1500 loss=0.3457
+goat passkey step=1600 loss=0.2164
+goat passkey step=1700 loss=0.1461
+goat passkey step=1800 loss=0.0858
+goat passkey step=1900 loss=0.0478
+goat passkey step=2000 loss=0.0427
+goat passkey step=2100 loss=0.0264
+goat passkey step=2200 loss=0.0256
+goat passkey step=2300 loss=0.0263
+goat passkey step=2400 loss=0.0077
+{
+  "run_name": "rt_goatR0_k8_s11",
+  "variant": "goat",
+  "train_token_accuracy": 0.99847412109375,
+  "train_exact_accuracy": 0.98828125,
+  "train_perplexity": 1.012957828362541,
+  "extrap_token_accuracy": 0.914794921875,
+  "extrap_exact_accuracy": 0.55615234375,
+  "extrap_perplexity": 1.4785699172141475,
+  "deep_extrap_token_accuracy": 0.80316162109375,
+  "deep_extrap_exact_accuracy": 0.087890625,
+  "deep_extrap_perplexity": 2.593165176222088,
+  "param_count_M": 0.26945,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goatR0_k8_s11",
+    "seed": 11,
+    "steps": 2400,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 8,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 0,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+standard passkey step=1 loss=3.5634
+standard passkey step=100 loss=2.2806
+standard passkey step=200 loss=1.3956
+standard passkey step=300 loss=0.9267
+standard passkey step=400 loss=0.7367
+standard passkey step=500 loss=0.5862
+standard passkey step=600 loss=0.4383
+standard passkey step=700 loss=0.3564
+standard passkey step=800 loss=0.2331
+standard passkey step=900 loss=0.1498
+standard passkey step=1000 loss=0.1684
+standard passkey step=1100 loss=0.1281
+standard passkey step=1200 loss=0.0716
+standard passkey step=1300 loss=0.0526
+standard passkey step=1400 loss=0.0689
+standard passkey step=1500 loss=0.0464
+standard passkey step=1600 loss=0.0570
+standard passkey step=1700 loss=0.0291
+standard passkey step=1800 loss=0.0105
+{
+  "run_name": "rt_std_k4_s12",
+  "variant": "standard",
+  "train_token_accuracy": 0.99853515625,
+  "train_exact_accuracy": 0.994140625,
+  "train_perplexity": 1.01181267792324,
+  "extrap_token_accuracy": 0.8175048828125,
+  "extrap_exact_accuracy": 0.46044921875,
+  "extrap_perplexity": 1.8938319588709507,
+  "deep_extrap_token_accuracy": 0.8026123046875,
+  "deep_extrap_exact_accuracy": 0.41796875,
+  "deep_extrap_perplexity": 2.0343330591433286,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "standard",
+    "run_name": "rt_std_k4_s12",
+    "seed": 12,
+    "steps": 1800,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 4,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+standard passkey step=1 loss=3.5598
+standard passkey step=100 loss=2.3019
+standard passkey step=200 loss=1.8080
+standard passkey step=300 loss=1.6968
+standard passkey step=400 loss=1.5999
+standard passkey step=500 loss=1.4093
+standard passkey step=600 loss=1.3332
+standard passkey step=700 loss=1.3385
+standard passkey step=800 loss=1.2828
+standard passkey step=900 loss=1.2604
+standard passkey step=1000 loss=1.2337
+standard passkey step=1100 loss=1.2357
+standard passkey step=1200 loss=1.2172
+standard passkey step=1300 loss=1.1179
+standard passkey step=1400 loss=1.0767
+standard passkey step=1500 loss=0.9684
+standard passkey step=1600 loss=0.7210
+standard passkey step=1700 loss=0.4815
+standard passkey step=1800 loss=0.3401
+standard passkey step=1900 loss=0.3178
+standard passkey step=2000 loss=0.2327
+standard passkey step=2100 loss=0.1410
+standard passkey step=2200 loss=0.1345
+standard passkey step=2300 loss=0.1516
+standard passkey step=2400 loss=0.2041
+{
+  "run_name": "rt_std_k8_s12",
+  "variant": "standard",
+  "train_token_accuracy": 0.951416015625,
+  "train_exact_accuracy": 0.68994140625,
+  "train_perplexity": 1.1521097621969012,
+  "extrap_token_accuracy": 0.2254638671875,
+  "extrap_exact_accuracy": 0.0,
+  "extrap_perplexity": 217.97300417590142,
+  "deep_extrap_token_accuracy": 0.21435546875,
+  "deep_extrap_exact_accuracy": 0.0,
+  "deep_extrap_perplexity": 407.48398430558905,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "standard",
+    "run_name": "rt_std_k8_s12",
+    "seed": 12,
+    "steps": 2400,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 8,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.5812
+goat passkey step=100 loss=2.2620
+goat passkey step=200 loss=1.9424
+goat passkey step=300 loss=1.6161
+goat passkey step=400 loss=1.4796
+goat passkey step=500 loss=1.4195
+goat passkey step=600 loss=1.1916
+goat passkey step=700 loss=1.0609
+goat passkey step=800 loss=0.8226
+goat passkey step=900 loss=0.6324
+goat passkey step=1000 loss=0.6305
+goat passkey step=1100 loss=0.4147
+goat passkey step=1200 loss=0.3105
+goat passkey step=1300 loss=0.2510
+goat passkey step=1400 loss=0.2061
+goat passkey step=1500 loss=0.1404
+goat passkey step=1600 loss=0.0960
+goat passkey step=1700 loss=0.0838
+goat passkey step=1800 loss=0.0682
+{
+  "run_name": "rt_goatR0_k4_s12",
+  "variant": "goat",
+  "train_token_accuracy": 0.9853515625,
+  "train_exact_accuracy": 0.94580078125,
+  "train_perplexity": 1.0754912401932235,
+  "extrap_token_accuracy": 0.617431640625,
+  "extrap_exact_accuracy": 0.20654296875,
+  "extrap_perplexity": 6.092746391458999,
+  "deep_extrap_token_accuracy": 0.44140625,
+  "deep_extrap_exact_accuracy": 0.017578125,
+  "deep_extrap_perplexity": 17.74301514642041,
+  "param_count_M": 0.26945,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goatR0_k4_s12",
+    "seed": 12,
+    "steps": 1800,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 4,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 0,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.5751
+goat passkey step=100 loss=2.2988
+goat passkey step=200 loss=2.0902
+goat passkey step=300 loss=1.8811
+goat passkey step=400 loss=1.7032
+goat passkey step=500 loss=1.6885
+goat passkey step=600 loss=1.5682
+goat passkey step=700 loss=1.4993
+goat passkey step=800 loss=1.3781
+goat passkey step=900 loss=1.1872
+goat passkey step=1000 loss=1.0530
+goat passkey step=1100 loss=0.9124
+goat passkey step=1200 loss=0.3874
+goat passkey step=1300 loss=0.0663
+goat passkey step=1400 loss=0.0302
+goat passkey step=1500 loss=0.0156
+goat passkey step=1600 loss=0.0158
+goat passkey step=1700 loss=0.0111
+goat passkey step=1800 loss=0.0149
+goat passkey step=1900 loss=0.0135
+goat passkey step=2000 loss=0.0152
+goat passkey step=2100 loss=0.0027
+goat passkey step=2200 loss=0.0023
+goat passkey step=2300 loss=0.0016
+goat passkey step=2400 loss=0.0250
+{
+  "run_name": "rt_goatR0_k8_s12",
+  "variant": "goat",
+  "train_token_accuracy": 0.9920654296875,
+  "train_exact_accuracy": 0.939453125,
+  "train_perplexity": 1.028939635006916,
+  "extrap_token_accuracy": 0.9044189453125,
+  "extrap_exact_accuracy": 0.4580078125,
+  "extrap_perplexity": 1.7839916271040506,
+  "deep_extrap_token_accuracy": 0.79071044921875,
+  "deep_extrap_exact_accuracy": 0.02587890625,
+  "deep_extrap_perplexity": 3.8088582965074727,
+  "param_count_M": 0.26945,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goatR0_k8_s12",
+    "seed": 12,
+    "steps": 2400,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 8,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 0,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+standard passkey step=1 loss=3.6127
+standard passkey step=100 loss=2.2276
+standard passkey step=200 loss=1.6569
+standard passkey step=300 loss=1.2832
+standard passkey step=400 loss=1.2057
+standard passkey step=500 loss=1.1448
+standard passkey step=600 loss=0.9971
+standard passkey step=700 loss=0.7432
+standard passkey step=800 loss=0.6194
+standard passkey step=900 loss=0.6106
+standard passkey step=1000 loss=0.5250
+standard passkey step=1100 loss=0.4731
+standard passkey step=1200 loss=0.3002
+standard passkey step=1300 loss=0.3440
+standard passkey step=1400 loss=0.2550
+standard passkey step=1500 loss=0.1464
+standard passkey step=1600 loss=0.1183
+standard passkey step=1700 loss=0.1047
+standard passkey step=1800 loss=0.0875
+{
+  "run_name": "rt_std_k4_s13",
+  "variant": "standard",
+  "train_token_accuracy": 0.9747314453125,
+  "train_exact_accuracy": 0.90185546875,
+  "train_perplexity": 1.0852739719781297,
+  "extrap_token_accuracy": 0.5311279296875,
+  "extrap_exact_accuracy": 0.04931640625,
+  "extrap_perplexity": 9.254831112304924,
+  "deep_extrap_token_accuracy": 0.5657958984375,
+  "deep_extrap_exact_accuracy": 0.04736328125,
+  "deep_extrap_perplexity": 8.3797589287937,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "standard",
+    "run_name": "rt_std_k4_s13",
+    "seed": 13,
+    "steps": 1800,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 4,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+standard passkey step=1 loss=3.5842
+standard passkey step=100 loss=2.2991
+standard passkey step=200 loss=1.9733
+standard passkey step=300 loss=1.7727
+standard passkey step=400 loss=1.6170
+standard passkey step=500 loss=1.5098
+standard passkey step=600 loss=1.4370
+standard passkey step=700 loss=1.3043
+standard passkey step=800 loss=1.2204
+standard passkey step=900 loss=0.9713
+standard passkey step=1000 loss=0.7614
+standard passkey step=1100 loss=0.5442
+standard passkey step=1200 loss=0.5669
+standard passkey step=1300 loss=0.4329
+standard passkey step=1400 loss=0.4165
+standard passkey step=1500 loss=0.3707
+standard passkey step=1600 loss=0.3732
+standard passkey step=1700 loss=0.3347
+standard passkey step=1800 loss=0.2861
+standard passkey step=1900 loss=0.3184
+standard passkey step=2000 loss=0.2900
+standard passkey step=2100 loss=0.2564
+standard passkey step=2200 loss=0.2245
+standard passkey step=2300 loss=0.2025
+standard passkey step=2400 loss=0.1998
+{
+  "run_name": "rt_std_k8_s13",
+  "variant": "standard",
+  "train_token_accuracy": 0.92626953125,
+  "train_exact_accuracy": 0.55615234375,
+  "train_perplexity": 1.2447853810740335,
+  "extrap_token_accuracy": 0.55877685546875,
+  "extrap_exact_accuracy": 0.005859375,
+  "extrap_perplexity": 4.696890199290814,
+  "deep_extrap_token_accuracy": 0.55120849609375,
+  "deep_extrap_exact_accuracy": 0.009765625,
+  "deep_extrap_perplexity": 4.894383769686033,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "standard",
+    "run_name": "rt_std_k8_s13",
+    "seed": 13,
+    "steps": 2400,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 8,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 4,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.6242
+goat passkey step=100 loss=2.2293
+goat passkey step=200 loss=1.9940
+goat passkey step=300 loss=1.4493
+goat passkey step=400 loss=0.9746
+goat passkey step=500 loss=0.5865
+goat passkey step=600 loss=0.3748
+goat passkey step=700 loss=0.1994
+goat passkey step=800 loss=0.1351
+goat passkey step=900 loss=0.1013
+goat passkey step=1000 loss=0.0907
+goat passkey step=1100 loss=0.0911
+goat passkey step=1200 loss=0.0625
+goat passkey step=1300 loss=0.0376
+goat passkey step=1400 loss=0.0193
+goat passkey step=1500 loss=0.0450
+goat passkey step=1600 loss=0.0238
+goat passkey step=1700 loss=0.0588
+goat passkey step=1800 loss=0.0134
+{
+  "run_name": "rt_goatR0_k4_s13",
+  "variant": "goat",
+  "train_token_accuracy": 0.9981689453125,
+  "train_exact_accuracy": 0.99267578125,
+  "train_perplexity": 1.0087534726818033,
+  "extrap_token_accuracy": 0.858154296875,
+  "extrap_exact_accuracy": 0.56787109375,
+  "extrap_perplexity": 2.051514080680792,
+  "deep_extrap_token_accuracy": 0.6920166015625,
+  "deep_extrap_exact_accuracy": 0.13427734375,
+  "deep_extrap_perplexity": 5.300749440911798,
+  "param_count_M": 0.26945,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goatR0_k4_s13",
+    "seed": 13,
+    "steps": 1800,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 4,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 0,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+goat passkey step=1 loss=3.5871
+goat passkey step=100 loss=2.3018
+goat passkey step=200 loss=2.1746
+goat passkey step=300 loss=1.8638
+goat passkey step=400 loss=1.6216
+goat passkey step=500 loss=1.4059
+goat passkey step=600 loss=1.2264
+goat passkey step=700 loss=1.1208
+goat passkey step=800 loss=1.0128
+goat passkey step=900 loss=0.9011
+goat passkey step=1000 loss=0.7501
+goat passkey step=1100 loss=0.8196
+goat passkey step=1200 loss=0.7162
+goat passkey step=1300 loss=0.5789
+goat passkey step=1400 loss=0.5590
+goat passkey step=1500 loss=0.5191
+goat passkey step=1600 loss=0.4550
+goat passkey step=1700 loss=0.4599
+goat passkey step=1800 loss=0.3852
+goat passkey step=1900 loss=0.4215
+goat passkey step=2000 loss=0.3075
+goat passkey step=2100 loss=0.3260
+goat passkey step=2200 loss=0.3359
+goat passkey step=2300 loss=0.2528
+goat passkey step=2400 loss=0.2528
+{
+  "run_name": "rt_goatR0_k8_s13",
+  "variant": "goat",
+  "train_token_accuracy": 0.92169189453125,
+  "train_exact_accuracy": 0.5166015625,
+  "train_perplexity": 1.2585309720084141,
+  "extrap_token_accuracy": 0.55035400390625,
+  "extrap_exact_accuracy": 0.037109375,
+  "extrap_perplexity": 5.82317735826711,
+  "deep_extrap_token_accuracy": 0.4517822265625,
+  "deep_extrap_exact_accuracy": 0.00048828125,
+  "deep_extrap_perplexity": 8.957840938907188,
+  "param_count_M": 0.26945,
+  "dense_bias_elements": 0.0,
+  "config": {
+    "variant": "goat",
+    "run_name": "rt_goatR0_k8_s13",
+    "seed": 13,
+    "steps": 2400,
+    "batch_size": 128,
+    "eval_batch_size": 128,
+    "eval_batches": 16,
+    "seq_len": 64,
+    "extrap_seq_len": 192,
+    "vocab_size": 32,
+    "key_len": 8,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "goat_pos_rank": 0,
+    "goat_abs_rank": 4,
+    "goat_prior_init": "seeded",
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "cpu": false
+  }
+}
+hidden test rc=0

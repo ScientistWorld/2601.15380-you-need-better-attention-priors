@@ -1,0 +1,37 @@
+{
+  "_metadata": {
+    "slice": "test"
+  },
+  "experiments": {
+    "passkey_long_context_retrieval": {
+      "_metadata": {
+        "slice": "test"
+      },
+      "results": {
+        "agent_method": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "passkey_8digit_long_context_retrieval": {
+      "_metadata": {
+        "slice": "test"
+      },
+      "results": {
+        "agent_method": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.0,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  }
+}

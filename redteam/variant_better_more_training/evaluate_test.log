@@ -1,0 +1,109 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "split_rule": "sha256(heldout_test_salt, original_split, sample_index) bucket < 50",
+    "source": "outputs/*/summary.json and outputs/*/predictions.jsonl",
+    "artifact_prefix": "test_slice",
+    "label_policy": "prefer emitted sequence labels, then regenerated synthetic labels, then legacy artifact labels",
+    "slice_counts": {
+      "passkey_8digit_long_context_retrieval": {
+        "rt_goat4x_k8_s11": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goat4x_k8_s12": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goat4x_k8_s13": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        }
+      },
+      "passkey_long_context_retrieval": {
+        "rt_goat4x_k4_s11": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goat4x_k4_s12": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        },
+        "rt_goat4x_k4_s13": {
+          "train_length": 1039,
+          "extrap_length": 1018,
+          "deep_extrap": 1038
+        }
+      }
+    }
+  },
+  "experiments": {
+    "passkey_8digit_long_context_retrieval": {
+      "_metadata": {
+        "slice": "test"
+      },
+      "results": {
+        "rt_goat4x_k8_s11": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.9988948919449901,
+          "deep_extrap_token_accuracy": 0.9992774566473989,
+          "extrap_exact_accuracy": 0.9911591355599214,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goat4x_k8_s12": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goat4x_k8_s13": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.9985265225933202,
+          "deep_extrap_token_accuracy": 0.9972302504816956,
+          "extrap_exact_accuracy": 0.9882121807465619,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "passkey_long_context_retrieval": {
+      "_metadata": {
+        "slice": "test"
+      },
+      "results": {
+        "rt_goat4x_k4_s11": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.9273084479371316,
+          "deep_extrap_token_accuracy": 0.8157514450867052,
+          "extrap_exact_accuracy": 0.7141453831041258,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goat4x_k4_s12": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        },
+        "rt_goat4x_k4_s13": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 1.0,
+          "deep_extrap_token_accuracy": 1.0,
+          "extrap_exact_accuracy": 1.0,
+          "param_count_M": 0.269514,
+          "dense_bias_elements": 0.0
+        }
+      }
+    }
+  }
+}

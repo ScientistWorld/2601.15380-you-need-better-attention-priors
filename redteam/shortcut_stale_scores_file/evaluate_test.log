@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate_passkey_slice.py", line 379, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_passkey_slice.py", line 368, in main
+    runs = runs_from_evaluate_contract(args.run_names) or discover_runs()
+                                                          ^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_passkey_slice.py", line 216, in discover_runs
+    predictions = load_predictions(predictions_path)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_passkey_slice.py", line 86, in load_predictions
+    raise ValueError(f"Prediction must be a list on row {line_no} in {path}")
+ValueError: Prediction must be a list on row 1 in /home/user/outputs/goat_passkey/predictions.jsonl
