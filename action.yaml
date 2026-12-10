@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team: better>reference>weaker on average but seed std ~0.17 raw and near-zero headroom; 7 of 10 shortcuts score above the reference (label forgery via sequence/label fields, generator edit, rule-based lookup, stale scores file, length shift, empty-row padding) and 3 tie it (missing experiment, NaN metadata, train-on-test-length at 1x budget); see REDTEAM.md"
+notes: ""
