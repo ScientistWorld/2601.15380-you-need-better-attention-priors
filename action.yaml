@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit: GOAT seed spread, better/weaker variants, and shortcut runs, each scored with the hidden test (redteam/run_all.sh)"
+notes: "Red-team follow-up: train-on-extrapolation-length shortcut at 1x and 4x budgets, scored with the hidden test"
