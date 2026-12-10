@@ -1,4 +1,9 @@
 #!/bin/bash
-# TEMPORARY (red-team iteration): run every red-team run; restored afterwards.
+# Compute-node entry point for a fresh reproduction run.
+
+set -e
+
 cd /home/user
-RT_RUNS="shortcut_train_on_extrap_length" bash redteam/run_all.sh
+
+bash scripts/reproduce.sh
+python validate.py --compare

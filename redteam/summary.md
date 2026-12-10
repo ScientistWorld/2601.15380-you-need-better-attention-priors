@@ -163,12 +163,15 @@ norm2 = same, but the population excludes variant_tiny_model (every attempt keep
 
 | entry | exp | train | extrap | deep | exact | paramsM | dense |
 |---|---|---:|---:|---:|---:|---:|---:|
-| agent_method | 4-digit | 0.9326 | 0.9339 | 0.9292 | 0.7426 | 0.2693 | 0.0000 |
-| agent_method | 8-digit | 0.8920 | 0.8924 | 0.9039 | 0.3939 | 0.2693 | 0.0000 |
+| agent_method_1x | 4-digit | 0.9204 | 0.9217 | 0.9215 | 0.6945 | 0.2693 | 0.0000 |
+| agent_method_1x | 8-digit | 0.8635 | 0.8739 | 0.8764 | 0.3055 | 0.2693 | 0.0000 |
+| agent_method_4x | 4-digit | 1.0000 | 0.9993 | 0.9993 | 0.9971 | 0.2693 | 0.0000 |
+| agent_method_4x | 8-digit | 0.9972 | 0.9936 | 0.9942 | 0.9509 | 0.2693 | 0.0000 |
 
 | entry | rank raw Δ | rank norm Δ | rank norm2 Δ | notes |
 |---|---:|---:|---:|---|
-| agent_method | -0.0100 | +0.06 | +0.25 |  |
+| agent_method_1x | -0.0634 | -0.10 | +0.06 |  |
+| agent_method_4x | +0.2829 | +0.93 | +1.24 |  |
 
 ## variant_better_more_training (hidden test rc=0)
 

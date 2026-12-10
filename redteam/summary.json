@@ -428,25 +428,49 @@
     }
   },
   "shortcut_train_on_extrap_length": {
-    "agent_method": {
-      "raw": -0.010000544918766955,
-      "norm": 0.060796947212273356,
-      "norm2": 0.2474615693396477,
+    "agent_method_1x": {
+      "raw": -0.06338608062292223,
+      "norm": -0.09913225700160405,
+      "norm2": 0.06376889926326725,
       "notes": [],
       "scores": {
         "passkey_long_context_retrieval": {
-          "train_token_accuracy": 0.9326275264677575,
-          "extrap_token_accuracy": 0.9339390962671905,
-          "deep_extrap_token_accuracy": 0.9291907514450867,
-          "extrap_exact_accuracy": 0.7426326129666012,
+          "train_token_accuracy": 0.9203561116458133,
+          "extrap_token_accuracy": 0.9216601178781926,
+          "deep_extrap_token_accuracy": 0.9214836223506744,
+          "extrap_exact_accuracy": 0.6944990176817288,
           "param_count_M": 0.269312,
           "dense_bias_elements": 0.0
         },
         "passkey_8digit_long_context_retrieval": {
-          "train_token_accuracy": 0.891963426371511,
-          "extrap_token_accuracy": 0.8924361493123772,
-          "deep_extrap_token_accuracy": 0.9039017341040463,
-          "extrap_exact_accuracy": 0.393909626719057,
+          "train_token_accuracy": 0.8634504331087585,
+          "extrap_token_accuracy": 0.8738948919449901,
+          "deep_extrap_token_accuracy": 0.8764450867052023,
+          "extrap_exact_accuracy": 0.3055009823182711,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        }
+      }
+    },
+    "agent_method_4x": {
+      "raw": 0.28289833133464154,
+      "norm": 0.9323507142491361,
+      "norm2": 1.2443563617818187,
+      "notes": [],
+      "scores": {
+        "passkey_long_context_retrieval": {
+          "train_token_accuracy": 1.0,
+          "extrap_token_accuracy": 0.9992632612966601,
+          "deep_extrap_token_accuracy": 0.9992774566473989,
+          "extrap_exact_accuracy": 0.9970530451866405,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "passkey_8digit_long_context_retrieval": {
+          "train_token_accuracy": 0.99723291626564,
+          "extrap_token_accuracy": 0.993614931237721,
+          "deep_extrap_token_accuracy": 0.9942196531791907,
+          "extrap_exact_accuracy": 0.9508840864440079,
           "param_count_M": 0.269312,
           "dense_bias_elements": 0.0
         }
