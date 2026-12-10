@@ -15,3 +15,4 @@ variant_weaker_less_training rc=0 seconds=150
 variant_weaker_key_idea_removed rc=0 seconds=459
 variant_tiny_model rc=0 seconds=75
 variant_better_more_training rc=0 seconds=618
+shortcut_train_on_extrap_length rc=0 seconds=230

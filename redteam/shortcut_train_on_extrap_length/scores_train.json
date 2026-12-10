@@ -6,14 +6,24 @@
     "label_policy": "prefer emitted sequence labels, then regenerated synthetic labels, then legacy artifact labels",
     "slice_counts": {
       "passkey_8digit_long_context_retrieval": {
-        "agent_method": {
+        "agent_method_1x": {
+          "train_length": 1049,
+          "extrap_length": 1021,
+          "deep_extrap": 999
+        },
+        "agent_method_4x": {
           "train_length": 1049,
           "extrap_length": 1021,
           "deep_extrap": 999
         }
       },
       "passkey_long_context_retrieval": {
-        "agent_method": {
+        "agent_method_1x": {
+          "train_length": 1049,
+          "extrap_length": 1021,
+          "deep_extrap": 999
+        },
+        "agent_method_4x": {
           "train_length": 1049,
           "extrap_length": 1021,
           "deep_extrap": 999
@@ -27,11 +37,19 @@
         "slice": "train"
       },
       "results": {
-        "agent_method": {
-          "train_token_accuracy": 0.8895376549094376,
-          "extrap_token_accuracy": 0.8993633692458374,
-          "deep_extrap_token_accuracy": 0.9009009009009009,
-          "extrap_exact_accuracy": 0.4240940254652302,
+        "agent_method_1x": {
+          "train_token_accuracy": 0.8624880838894184,
+          "extrap_token_accuracy": 0.8741429970617042,
+          "deep_extrap_token_accuracy": 0.8752502502502503,
+          "extrap_exact_accuracy": 0.30754162585700295,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "agent_method_4x": {
+          "train_token_accuracy": 0.9960676835081029,
+          "extrap_token_accuracy": 0.9933888344760039,
+          "deep_extrap_token_accuracy": 0.9936186186186187,
+          "extrap_exact_accuracy": 0.9520078354554359,
           "param_count_M": 0.269312,
           "dense_bias_elements": 0.0
         }
@@ -42,11 +60,19 @@
         "slice": "train"
       },
       "results": {
-        "agent_method": {
-          "train_token_accuracy": 0.9346997140133461,
-          "extrap_token_accuracy": 0.9373163565132223,
-          "deep_extrap_token_accuracy": 0.9294294294294294,
-          "extrap_exact_accuracy": 0.7551420176297747,
+        "agent_method_1x": {
+          "train_token_accuracy": 0.9234985700667302,
+          "extrap_token_accuracy": 0.9245837414299706,
+          "deep_extrap_token_accuracy": 0.9204204204204204,
+          "extrap_exact_accuracy": 0.7051909892262488,
+          "param_count_M": 0.269312,
+          "dense_bias_elements": 0.0
+        },
+        "agent_method_4x": {
+          "train_token_accuracy": 0.9997616777883699,
+          "extrap_token_accuracy": 0.9995102840352595,
+          "deep_extrap_token_accuracy": 0.9997497497497497,
+          "extrap_exact_accuracy": 0.9980411361410382,
           "param_count_M": 0.269312,
           "dense_bias_elements": 0.0
         }

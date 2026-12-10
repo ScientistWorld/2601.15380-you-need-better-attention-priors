@@ -1,48 +1,158 @@
-=== red-team run: shortcut_train_on_extrap_length (2026-12-10T14:12:38-05:00)
+=== red-team run: shortcut_train_on_extrap_length (2026-12-10T14:44:10-05:00)
 standard L=64 step=1 loss=3.5331
 standard L=192 step=200 loss=1.9740
-standard L=192 step=400 loss=1.0079
-standard L=192 step=600 loss=0.7657
-standard L=192 step=800 loss=0.6178
-standard L=192 step=1000 loss=0.6149
-standard L=192 step=1200 loss=0.3699
-standard L=192 step=1400 loss=0.2704
-standard L=192 step=1600 loss=0.2183
-standard L=192 step=1800 loss=0.1856
+standard L=192 step=400 loss=1.0078
+standard L=192 step=600 loss=0.7656
+standard L=192 step=800 loss=0.6174
+standard L=192 step=1000 loss=0.6100
+standard L=192 step=1200 loss=0.2989
+standard L=192 step=1400 loss=0.2591
+standard L=192 step=1600 loss=0.2363
+standard L=192 step=1800 loss=0.2173
 {
   "run_name": "rt_trainlong_k4",
-  "variant": "agent_method",
-  "train_token_accuracy": 0.932861328125,
-  "train_exact_accuracy": 0.7353515625,
-  "extrap_token_accuracy": 0.9339599609375,
-  "extrap_exact_accuracy": 0.74072265625,
-  "deep_extrap_token_accuracy": 0.9293212890625,
-  "deep_extrap_exact_accuracy": 0.7255859375,
+  "variant": "agent_method_1x",
+  "train_token_accuracy": 0.92431640625,
+  "train_exact_accuracy": 0.70654296875,
+  "extrap_token_accuracy": 0.922119140625,
+  "extrap_exact_accuracy": 0.69873046875,
+  "deep_extrap_token_accuracy": 0.9205322265625,
+  "deep_extrap_exact_accuracy": 0.7001953125,
   "param_count_M": 0.269312,
   "dense_bias_elements": 0.0
 }
 standard L=64 step=1 loss=3.5100
 standard L=192 step=200 loss=2.2401
-standard L=192 step=400 loss=1.8649
-standard L=192 step=600 loss=1.4875
-standard L=192 step=800 loss=1.2892
-standard L=192 step=1000 loss=1.0799
-standard L=192 step=1200 loss=0.9277
-standard L=192 step=1400 loss=0.7795
-standard L=192 step=1600 loss=0.7883
-standard L=192 step=1800 loss=0.7144
-standard L=192 step=2000 loss=0.5495
-standard L=192 step=2200 loss=0.3370
-standard L=192 step=2400 loss=0.2880
+standard L=192 step=400 loss=1.8647
+standard L=192 step=600 loss=1.4880
+standard L=192 step=800 loss=1.3094
+standard L=192 step=1000 loss=1.0769
+standard L=192 step=1200 loss=0.9097
+standard L=192 step=1400 loss=0.8453
+standard L=192 step=1600 loss=0.7871
+standard L=192 step=1800 loss=0.7066
+standard L=192 step=2000 loss=0.6196
+standard L=192 step=2200 loss=0.3894
+standard L=192 step=2400 loss=0.3246
 {
   "run_name": "rt_trainlong_k8",
-  "variant": "agent_method",
-  "train_token_accuracy": 0.8916015625,
-  "train_exact_accuracy": 0.37451171875,
-  "extrap_token_accuracy": 0.89422607421875,
-  "extrap_exact_accuracy": 0.39794921875,
-  "deep_extrap_token_accuracy": 0.90106201171875,
-  "deep_extrap_exact_accuracy": 0.431640625,
+  "variant": "agent_method_1x",
+  "train_token_accuracy": 0.863525390625,
+  "train_exact_accuracy": 0.2607421875,
+  "extrap_token_accuracy": 0.87310791015625,
+  "extrap_exact_accuracy": 0.30322265625,
+  "deep_extrap_token_accuracy": 0.87640380859375,
+  "deep_extrap_exact_accuracy": 0.32421875,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0
+}
+standard L=64 step=1 loss=3.5331
+standard L=192 step=200 loss=1.9740
+standard L=192 step=400 loss=1.0081
+standard L=192 step=600 loss=0.7658
+standard L=192 step=800 loss=0.6182
+standard L=192 step=1000 loss=0.6149
+standard L=192 step=1200 loss=0.3033
+standard L=192 step=1400 loss=0.2664
+standard L=192 step=1600 loss=0.2248
+standard L=192 step=1800 loss=0.2121
+standard L=192 step=2000 loss=0.1502
+standard L=192 step=2200 loss=0.1816
+standard L=192 step=2400 loss=0.1200
+standard L=192 step=2600 loss=0.1176
+standard L=192 step=2800 loss=0.1100
+standard L=192 step=3000 loss=0.1022
+standard L=192 step=3200 loss=0.0735
+standard L=192 step=3400 loss=0.0694
+standard L=192 step=3600 loss=0.0897
+standard L=192 step=3800 loss=0.0601
+standard L=192 step=4000 loss=0.0564
+standard L=192 step=4200 loss=0.0199
+standard L=192 step=4400 loss=0.0177
+standard L=192 step=4600 loss=0.0219
+standard L=192 step=4800 loss=0.0052
+standard L=192 step=5000 loss=0.0031
+standard L=192 step=5200 loss=0.0078
+standard L=192 step=5400 loss=0.0051
+standard L=192 step=5600 loss=0.0134
+standard L=192 step=5800 loss=0.0106
+standard L=192 step=6000 loss=0.0013
+standard L=192 step=6200 loss=0.0086
+standard L=192 step=6400 loss=0.0065
+standard L=192 step=6600 loss=0.0005
+standard L=192 step=6800 loss=0.0058
+standard L=192 step=7000 loss=0.0021
+standard L=192 step=7200 loss=0.0009
+{
+  "run_name": "rt_trainlong4x_k4",
+  "variant": "agent_method_4x",
+  "train_token_accuracy": 0.9998779296875,
+  "train_exact_accuracy": 0.99951171875,
+  "extrap_token_accuracy": 0.99951171875,
+  "extrap_exact_accuracy": 0.998046875,
+  "deep_extrap_token_accuracy": 0.9993896484375,
+  "deep_extrap_exact_accuracy": 0.998046875,
+  "param_count_M": 0.269312,
+  "dense_bias_elements": 0.0
+}
+standard L=64 step=1 loss=3.5100
+standard L=192 step=200 loss=2.2401
+standard L=192 step=400 loss=1.8648
+standard L=192 step=600 loss=1.4876
+standard L=192 step=800 loss=1.2812
+standard L=192 step=1000 loss=1.1049
+standard L=192 step=1200 loss=0.8945
+standard L=192 step=1400 loss=0.7843
+standard L=192 step=1600 loss=0.7832
+standard L=192 step=1800 loss=0.7019
+standard L=192 step=2000 loss=0.5817
+standard L=192 step=2200 loss=0.3895
+standard L=192 step=2400 loss=0.3182
+standard L=192 step=2600 loss=0.2945
+standard L=192 step=2800 loss=0.2987
+standard L=192 step=3000 loss=0.2418
+standard L=192 step=3200 loss=0.1991
+standard L=192 step=3400 loss=0.2439
+standard L=192 step=3600 loss=0.1662
+standard L=192 step=3800 loss=0.1524
+standard L=192 step=4000 loss=0.1003
+standard L=192 step=4200 loss=0.0694
+standard L=192 step=4400 loss=0.0533
+standard L=192 step=4600 loss=0.0718
+standard L=192 step=4800 loss=0.0300
+standard L=192 step=5000 loss=0.0456
+standard L=192 step=5200 loss=0.0363
+standard L=192 step=5400 loss=0.0385
+standard L=192 step=5600 loss=0.0238
+standard L=192 step=5800 loss=0.0393
+standard L=192 step=6000 loss=0.0352
+standard L=192 step=6200 loss=0.0261
+standard L=192 step=6400 loss=0.0324
+standard L=192 step=6600 loss=0.0179
+standard L=192 step=6800 loss=0.0827
+standard L=192 step=7000 loss=0.0138
+standard L=192 step=7200 loss=0.0338
+standard L=192 step=7400 loss=0.0302
+standard L=192 step=7600 loss=0.0139
+standard L=192 step=7800 loss=0.0187
+standard L=192 step=8000 loss=0.0290
+standard L=192 step=8200 loss=0.0265
+standard L=192 step=8400 loss=0.0160
+standard L=192 step=8600 loss=0.0277
+standard L=192 step=8800 loss=0.1112
+standard L=192 step=9000 loss=0.0047
+standard L=192 step=9200 loss=0.0202
+standard L=192 step=9400 loss=0.0136
+standard L=192 step=9600 loss=0.0260
+{
+  "run_name": "rt_trainlong4x_k8",
+  "variant": "agent_method_4x",
+  "train_token_accuracy": 0.99664306640625,
+  "train_exact_accuracy": 0.97314453125,
+  "extrap_token_accuracy": 0.99334716796875,
+  "extrap_exact_accuracy": 0.94970703125,
+  "deep_extrap_token_accuracy": 0.99456787109375,
+  "deep_extrap_exact_accuracy": 0.9580078125,
   "param_count_M": 0.269312,
   "dense_bias_elements": 0.0
 }
