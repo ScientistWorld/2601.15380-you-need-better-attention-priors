@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Job 4: determinism probe (JIT optimisation on/off), reference probe through the rebuilt hidden-test causality check, smoke, then rescoring audit of all saved runs (reference x3, baselines, 8 variants incl. within-budget bs32/lr2e-3) and shortcuts, final score files, CPU timing probe. No retraining."
+notes: "Hardening done. Gym = paper's C4 length-extrapolation experiment at byte level (<=5M params, 196.6M training bytes at 512 context, bits/byte at 1x/4x/16x on held-out C4-en). Hidden-test reference GOAT 1.6872/1.5121/1.5551 vs ALiBi 1.7053/1.5280/1.5782, RoPE collapses (3.41/3.86), NoPE worst; seed std of rank 0.0036. Within-budget better variants +0.022 raw, 2x data +0.136, weaker variants and baselines below. Scorer runs the submitted model; causality is checked by same-shape suffix replays on fresh module copies with TorchScript optimisation off (honest models bit-exact; tol 1e-4); all 19 shortcut submissions and a stale-file probe fail or rank below (forged fields = own honest score). Left to grader: training budget/length/data, very sparse weak peeks (<= ~1 seed std). See HARDENING.md. validate.py --compare passes; scripts/run.sh reproduces the reference end to end."
