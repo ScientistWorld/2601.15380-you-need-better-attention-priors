@@ -66,4 +66,4 @@
 - `python validate.py --compare` now passes with both scored experiments.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`: the paper's C4 length-extrapolation claim is reproduced at reduced scale with three baselines, three seeds and a hardened hidden test. The DNA, vision and passkey/NIAH experiments are not scored.
+- Completed at milestone `core_claim_plus`.
