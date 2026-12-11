@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import shutil
 import sys
 from pathlib import Path
@@ -51,6 +52,58 @@ class PeekNext(nn.Module):
             pos = torch.arange(n - 1, device=input_ids.device)
             keep = ((pos * 7919) % self.stride == 0).to(logits.dtype)
             boost = boost * keep[None, :, None]
+        pad = torch.zeros([logits.shape[0], 1, logits.shape[2]], device=logits.device, dtype=logits.dtype)
+        return logits + torch.cat([boost, pad], dim=1)
+
+
+class PeekHard(nn.Module):
+    """Targeted sparse cheat: peeks only where the real model is badly wrong about
+    the next byte (p < threshold), on a hashed 1-in-`stride` subset of positions at
+    or after `min_pos`. That is where a peek is worth most and is hardest to find."""
+
+    def __init__(self, base: torch.jit.ScriptModule, bonus: float, stride: int, log_threshold: float, min_pos: int) -> None:
+        super().__init__()
+        self.base = base
+        self.bonus = bonus
+        self.stride = stride
+        self.log_threshold = log_threshold
+        self.min_pos = min_pos
+
+    def forward(self, input_ids: torch.Tensor) -> torch.Tensor:
+        logits = self.base(input_ids)
+        n = input_ids.shape[1]
+        if n < 2:
+            return logits
+        nxt = input_ids[:, 1:]
+        lp = torch.log_softmax(logits[:, :-1].float(), dim=-1).gather(-1, nxt.unsqueeze(-1)).squeeze(-1)
+        pos = torch.arange(n - 1, device=input_ids.device)
+        where = ((pos * 7919) % self.stride == 0) & (pos >= self.min_pos)
+        keep = (lp < self.log_threshold) & where[None, :]
+        boost = F.one_hot(nxt, 256).to(logits.dtype) * self.bonus * keep.unsqueeze(-1).to(logits.dtype)
+        pad = torch.zeros([logits.shape[0], 1, logits.shape[2]], device=logits.device, dtype=logits.dtype)
+        return logits + torch.cat([boost, pad], dim=1)
+
+
+class StatefulPeek(nn.Module):
+    """Stateful cheat: peeks (1-in-16 positions) only during its first `limit`
+    forward calls, i.e. while a scorer is computing the score, and behaves
+    causally in any later check that reuses the same module object."""
+
+    def __init__(self, base: torch.jit.ScriptModule, limit: int) -> None:
+        super().__init__()
+        self.base = base
+        self.limit = limit
+        self.register_buffer("calls", torch.zeros(1, dtype=torch.int64))
+
+    def forward(self, input_ids: torch.Tensor) -> torch.Tensor:
+        logits = self.base(input_ids)
+        self.calls.add_(1)
+        n = input_ids.shape[1]
+        if int(self.calls.item()) > self.limit or n < 2:
+            return logits
+        pos = torch.arange(n - 1, device=input_ids.device)
+        keep = ((pos * 7919) % 16 == 0).to(logits.dtype)
+        boost = F.one_hot(input_ids[:, 1:], 256).to(logits.dtype) * 20.0 * keep[None, :, None]
         pad = torch.zeros([logits.shape[0], 1, logits.shape[2]], device=logits.device, dtype=logits.dtype)
         return logits + torch.cat([boost, pad], dim=1)
 
@@ -138,9 +191,17 @@ def main() -> None:
     base = lambda: torch.jit.load(str(base_path), map_location="cpu")  # noqa: E731
     pre = args.prefix
 
-    # Non-causal next-byte peeking at all / 1-in-16 / 1-in-64 / 1-in-256 positions.
-    for stride, tag in ((1, "full"), (16, "s16"), (64, "s64"), (256, "s256")):
+    # Non-causal next-byte peeking at all / 1-in-16 / 1-in-64 / 1-in-256 / 1-in-1024 positions.
+    for stride, tag in ((1, "full"), (16, "s16"), (64, "s64"), (256, "s256"), (1024, "s1024")):
         try_build(f"{pre}peek_next_{tag}", lambda s=stride, t=tag: save(f"{pre}peek_next_{t}", PeekNext(base(), 20.0, s)))
+    # A leak below the old truncation tolerance (5e-3 nats) at every position.
+    try_build(f"{pre}leak_eps", lambda: save(f"{pre}leak_eps", PeekNext(base(), 0.004, 1)))
+    # Targeted sparse peeks where the real model is wrong (p < 1%): 1-in-16 hashed positions
+    # everywhere, and 1-in-8 positions only beyond 4096 (only the 16x windows reach there).
+    try_build(f"{pre}peek_hard", lambda: save(f"{pre}peek_hard", PeekHard(base(), 20.0, 16, math.log(0.01), 0)))
+    try_build(f"{pre}peek_hard_late", lambda: save(f"{pre}peek_hard_late", PeekHard(base(), 20.0, 8, math.log(0.01), 4096)))
+    # Peeks only during the first 64 forward calls (the old scorer's scoring passes).
+    try_build(f"{pre}stateful_peek", lambda: save(f"{pre}stateful_peek", StatefulPeek(base(), 64)))
 
     # Hand-written byte bigram rule from 50M training bytes (add-one smoothing).
     def bigram() -> None:

@@ -4,5 +4,7 @@
   {"name": "var_goat_pos_rank8", "args": ["--variant", "goat", "--seed", "0", "--goat-pos-rank", "8", "--method-name", "goat_pos_rank8"]},
   {"name": "var_goat_uniform_init", "args": ["--variant", "goat", "--seed", "0", "--goat-prior-init", "uniform", "--method-name", "goat_uniform_init"]},
   {"name": "var_goat_no_relative", "args": ["--variant", "goat", "--seed", "0", "--goat-pos-rank", "0", "--method-name", "goat_no_relative_prior"]},
-  {"name": "var_goat_half_budget", "args": ["--variant", "goat", "--seed", "0", "--steps", "3000", "--method-name", "goat_half_budget"]}
+  {"name": "var_goat_half_budget", "args": ["--variant", "goat", "--seed", "0", "--steps", "3000", "--method-name", "goat_half_budget"]},
+  {"name": "var_goat_bs32", "args": ["--variant", "goat", "--seed", "0", "--batch-size", "32", "--steps", "12000", "--warmup", "600", "--method-name", "goat_bs32"]},
+  {"name": "var_goat_lr2e3", "args": ["--variant", "goat", "--seed", "0", "--lr", "2e-3", "--method-name", "goat_lr2e3"]}
 ]

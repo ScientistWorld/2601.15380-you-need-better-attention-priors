@@ -46,8 +46,8 @@ def main() -> None:
     lines.append("")
     lines.append("## Per run")
     lines.append("")
-    lines.append("| run | method | status | " + " | ".join(coefs) + " | raw Δ vs ref | norm Δ | params | causality max diff | note |")
-    lines.append("|---|---|---|" + "---:|" * len(coefs) + "---:|---:|---:|---:|---|")
+    lines.append("| run | method | status | " + " | ".join(coefs) + " | raw Δ vs ref | norm Δ | params | causality max diff | cuts | seconds | note |")
+    lines.append("|---|---|---|" + "---:|" * len(coefs) + "---:|---:|---:|---:|---:|---:|---|")
     for r in runs:
         vals = r["metrics"]
         lines.append(
@@ -55,6 +55,7 @@ def main() -> None:
             + " | ".join(f"{vals[m]:.4f}" for m in coefs)
             + f" | {delta(vals):+.4f} | {delta(vals, scale):+.2f} | {r.get('param_elements', '')} | "
             + (f"{r['causality_max_abs_diff']:.2e}" if "causality_max_abs_diff" in r else "")
+            + f" | {r.get('causality_cuts_checked', '')} | {r.get('seconds', '')}"
             + f" | {r.get('reason', '')[:160]} |"
         )
     lines.append("")
