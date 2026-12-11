@@ -119,9 +119,9 @@ def train(args: argparse.Namespace) -> None:
     if args.context > TRAIN_CONTEXT and not args.allow_long_context:
         raise SystemExit(f"training context {args.context} exceeds the task's {TRAIN_CONTEXT}")
 
-    device = torch.device(args.device if args.device != "auto" else ("cuda" if torch.cuda.is_available() else "cpu"))
-    if device.type == "cuda":
-        torch.cuda.set_device(device)
+    device = torch.device(args.device if args.device != "auto" else ("cuda:0" if torch.cuda.is_available() else "cpu"))
+    if device.type == "cuda" and device.index is not None:
+        torch.cuda.set_device(device.index)
     configure_numerics(device, args.sdpa)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
