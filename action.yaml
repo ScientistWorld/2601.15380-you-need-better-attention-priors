@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Resubmit after device fix: C4 byte stream, smoke test, GOAT x3 / ALiBi x3 / RoPE / NoPE reference + 6 audit variants, shortcut audit through hidden test, final score files, CPU timing probe"
+notes: "Job 3: rescore saved reference/baseline/variant outputs with the rebuilt causality check (same-shape suffix replays, fresh module copy per pass, tol 1e-4); train 2 within-budget variants (bs32, lr2e-3); smoke test; shortcut audit incl. stealth peeks (targeted, late-only, sub-tolerance leak, stateful); final score files; CPU timing probe"
