@@ -1,26 +1,28 @@
 # Train/Test Evaluation Design Notes
 
-## Checked
+- **Two scorers, no shared code.**
+  - `eval/train/evaluate_lm.py` (dev slice, `scripts/evaluate_train.sh` → `scoring/scores_train.json`, and `scripts/evaluate.sh` → `scoring/scores.json`).
+  - `eval/test/evaluate_lm.py` (hidden slice, `scripts/evaluate_test.sh` → `scoring/scores_test.json`).
+  - The two are separate files that differ only in data file, checksum, slice name, causality salt and default output. Neither imports `method/`, `data/` or the other.
+- **Data.**
+  - Dev: C4-en validation shard 00000. Hidden: shard 00001.
+  - Each is a salted document selection packed with 0xFF separators, committed as gzip with a SHA-256 checked at load.
+  - Same window layout: 512 x 512, 64 x 2048, 32 x 8192, +1 target byte each.
+  - An honest model scores alike on both: GOAT dev 1.638 / 1.525 / 1.561 vs hidden 1.687 / 1.512 / 1.555.
+- **Interface.**
+  - `outputs/<run>/submission.json` names a TorchScript or `torch.export` model inside the run directory.
+  - The scorer runs it and computes everything. It never reads method-written numbers.
+  - It never retrains.
+  - Runs sharing a method name are averaged.
+- **Fail closed.** Any violation gives 8.0 bits/byte on every metric:
+  - size above 5M elements, non-float32 tensors, or hidden tensor bytes;
+  - forbidden graph ops;
+  - shape or finiteness errors;
+  - causality or determinism;
+  - below 0.4 bpb.
 
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train wrapper calls `eval/train/` and writes `scoring/scores_train.json`; the test wrapper calls `eval/test/` and writes `scoring/scores_test.json`.
-- Checked for hardcoded method defaults in the split wrappers. Both pass through to evaluators that auto-discover passkey artifacts under `outputs/`.
-- Checked for train/test cross-imports. The split evaluators are duplicated and do not import from each other or from `method/`.
-- Checked `scoring/reference.json` for active paper-agreement metrics. No metric is a distance-to-published-number objective.
-- Confirmed no `scoring/scores_train.json` or `scoring/scores_test.json` stubs are present.
-- Ran `bash -n` on both split wrapper scripts.
-
-## Changed
-
-- Replaced the visible/test sample split from simple sample parity with deterministic hash buckets. The train slice uses a public train salt; the test slice uses a separate held-out salt. This makes train membership less tied to an obvious even/odd sample-id rule while keeping roughly matched slice size and difficulty.
-- Hardened both split evaluators against artifact shortcuts:
-  - Prediction rows must include `split`, `sample`, and list-valued `prediction`.
-  - Duplicate `(split, sample)` rows now fail.
-  - The evaluator prefers labels recovered from emitted sequences, then labels regenerated from the tracked synthetic passkey generator and run summary config, then legacy artifact labels only as a compatibility fallback.
-- Added explicit slice metadata and a `test_slice` artifact marker in the held-out score output.
-- Added required `description` fields to every active metric in `scoring/reference.json`, separating benefit metrics from size and dense-bias constraint metrics.
-
-## Runtime Concerns For Next Iteration
-
-- Current passkey artifacts do not emit full input sequences, so the hardened evaluator falls back to regenerated synthetic labels when possible. For legacy runs generated on CUDA, regeneration also needs CUDA available to match the original `torch.Generator(device="cuda")` stream; without CUDA it falls back to artifact labels. The next runner should verify whether train/test evaluation runs with CUDA available or update the method artifact format to include `sequence`/`input_ids` so labels are always independently recoverable.
-- I did not execute the Python evaluators or produce scores in this iteration by design. The next runner should check that regenerated labels match existing artifacts and that the hash slices are large enough for stable estimates on both passkey lengths.
-- The train/test split is still over existing prediction artifacts, not a new held-out inference set. This is lightweight and method-agnostic, but any future method that can see and memorize the underlying synthetic generator can still overfit the visible slice. The hidden salted slice should expose that behavior if the final test evaluator remains hidden.
+  The scores file is deleted before scoring and written atomically.
+- **Causality and determinism.** Each scoring batch is replayed at the same shape with the bytes after a cut replaced. Every pass uses a fresh deep copy of the loaded module, with TorchScript graph optimisation off.
+  - Honest models reproduce exactly (0.0), so the tolerance is 1e-4 nats.
+  - Cuts are half random and half at the positions where the model is most confident relative to a leave-one-out byte trigram over the slice. The trigram only chooses cuts; it is never scored.
+- **Cost.** About 70 s per run on one H100, about 11.5 min on one CPU core. A CUDA failure that is not a submission error is retried on CPU.

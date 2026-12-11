@@ -2,21 +2,19 @@
 
 ## Research Question
 
-Can a causal sequence model learn to retrieve marked information at context lengths longer than those seen during training while keeping the model size and attention interface comparable?
+Can a small causal language model trained only on short sequences predict natural text well both inside its training window and at much longer contexts (4x and 16x the training length), without growing in size?
 
-This benchmark focuses on synthetic causal sequence tasks that require structural routing and length extrapolation. The active core target is passkey retrieval: a model is trained to copy a marked digit span within a short context window, then evaluated on longer contexts where the marked span may appear much earlier in the sequence.
-
-A secondary, unscored diagnostic uses a copy-mixture process where the correct next token depends on a mixture of two structural sources: the first token in the sequence and the most recent context token.
+The benchmark is byte-level language modelling of English web text (C4-en). Every model sees training sequences of at most 512 bytes. At evaluation it must predict every next byte of held-out text in 512-byte windows, and the bytes at positions 512 onwards of 2048-byte and 8192-byte windows. These are positions it never saw during training, with up to 8191 bytes of preceding context.
 
 ## Why It Matters
 
-Long-context models need behavior learned at one context length to remain reliable when the sequence is longer and the relevant information may be far from the query. A method that only fits the training window can fail when context length or relevant-span depth changes.
+Language models are trained at a fixed context length but are used on longer inputs. A model whose quality collapses as soon as the input exceeds the training length cannot use the long context it is given. A model that stays stable only by giving up quality inside the training window is not a solution either. The question is whether one model can be good at both, at a fixed parameter and training budget.
 
 ## Success Criteria
 
-A successful solution should:
+A successful solution:
 
-- Achieve high passkey answer-token and exact-span accuracy at context lengths longer than training.
-- Keep model size comparable to the reference runs and avoid context-length-specific dense lookup artifacts during the method forward pass.
-
-The copy-mixture task remains a secondary diagnostic, but it is not part of the official scored target set in this workspace.
+- predicts held-out bytes well inside the 512-byte training window (low bits per byte);
+- keeps or improves that quality at positions 512..2047 of 2048-byte windows and 512..8191 of 8192-byte windows, rather than degrading past the training length;
+- stays within the fixed budget: at most 5,000,000 stored parameter + buffer elements, at most 196,608,000 training bytes, training sequences of at most 512 bytes, the provided C4-en training shard as the only training text;
+- is a genuine causal next-byte predictor. Each prediction depends only on earlier bytes, is deterministic, and depends on no state carried between calls.

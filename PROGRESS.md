@@ -1,71 +1,49 @@
 # Progress
 
-## What Works
+## Current state (hardening iteration, 2026-12-11)
 
-- Final audit on 2026-06-03 confirmed `python validate.py --compare` passes from the current workspace, with method/eval separation intact and official scores recomputed from prediction artifacts.
-- `scoring/reference.json` now includes paper-reported C4 and DNA reference-only experiments alongside the reduced-scale passkey gym targets.
-- `scripts/run.sh` now invokes the full end-to-end reproduction path (`scripts/reproduce.sh`) followed by validation.
-- Verification pass on 2026-06-03 confirmed `python validate.py --compare` passes with both scored passkey experiments and the benchmark packaging checks.
-- Continuation audit on 2026-06-03 found and fixed an evaluation provenance issue: official accuracy metrics are now recomputed from full prediction/label artifacts rather than copied from method-authored summaries.
-- `method/train_passkey.py` now writes complete prediction records for train-length, extrapolated-length, and deep-extrapolation splits.
-- `eval/evaluate_copy_mixture.py` now recomputes passkey train, extrapolation, deep-extrapolation, and exact-span accuracies from `predictions.jsonl` while still reading only non-benefit metadata from summaries.
-- Compute job `94e2d0cc-b8e` completed successfully with the stricter evaluator. It reran the 4-digit passkey task and added an 8-digit passkey task.
-- `python validate.py --compare` passed after regeneration, so `scoring/scores.json` now reflects prediction-based metrics rather than method-authored summaries.
-- A post-run validation check flagged the 8-digit standard-attention reference target as too low. Rechecking Figure 3 showed the paper provides plotted ranges rather than a numeric table, with non-GOAT baselines spanning roughly the reproduced reduced-scale value, so `scoring/reference.json` was corrected from an overly pessimistic operational target.
-- Audit continuation on 2026-06-03 confirmed the existing implementation is a real GOAT reproduction rather than a surrogate: `method/goat/attention.py` contains the Fourier relative prior, key-only sink term, content/prior subspace split, and SDPA forward path described in the paper.
-- Read the GOAT paper and identified the minimum faithful target: the copy-mixture prior-ablation task from Figure 1.
-- Vendored the paper authors' released `GoatAttention` implementation into `method/goat/`.
-- Added a small causal language model using GOAT attention and a standard SDPA baseline.
-- Added a method-agnostic copy-mixture data generator in `data/`.
-- Wired `scripts/reproduce.sh`, `scripts/method.sh`, `scripts/baseline.sh`, and `scripts/evaluate.sh`.
-- Added `scoring/reference.json` and target/constraint documentation.
-- Completed one compute-node run: both GOAT and the baseline trained and evaluated on the copy-mixture diagnostic.
-- Completed a routing-only copy-mixture rerun; it also trained and evaluated successfully.
-- Added a method-agnostic passkey retrieval generator, a GOAT/baseline passkey training script, evaluator support, and scoring targets for long-context retrieval.
-- Completed the passkey retrieval job and wrote `passkey_long_context_retrieval` into `scoring/scores.json`.
+- **Task.** The scored task is `c4_byte_lm_length_extrapolation`:
+  - byte-level causal LMs, at most 5M parameters + buffers;
+  - trained on 196.6M bytes of C4-en at 512-byte context;
+  - scored by bits per byte on held-out C4-en at 1x / 4x / 16x the training context.
+  - It replaces the earlier synthetic passkey gym, which a parameter-free copy rule solved (see `REDTEAM.md` for the old audit and `HARDENING.md` for this one).
+- **Method.** `method/goat/` (authors' `GoatAttention`, unchanged) inside `method/lm/models.py`, trained by `method/lm/train_lm.py`. Paper C4 configuration: Pos Rank 2, Abs Rank 8, key bias, seeded init. Exported to TorchScript via `GoatAttentionTS`, checked to a max logit difference of 0.0.
+- **Baselines.** ALiBi (3 seeds), RoPE and NoPE, all with the same shell and recipe.
+- **Scorers.**
+  - `eval/train/evaluate_lm.py` (dev slice, visible) and `eval/test/evaluate_lm.py` (hidden test) are separate copies.
+  - They load each submitted model and measure its size. They check forbidden ops, finiteness, shape and plausibility.
+  - Causality: same-shape suffix replays on a fresh module copy per pass, with TorchScript optimisation off, 5,632 random + targeted cuts per run, tolerance 1e-4 nats.
+  - They compute bits per byte themselves, and any failure gives 8.0 on every metric.
+- **Data.** `scripts/download.sh` fetches the public C4 train shard and `data/prepare_c4.py` packs it. The dev and hidden byte streams are committed gzips with checked SHA-256.
 
-## Results
+## Results (hidden test, bits per byte, lower is better)
 
-The strict passkey scores below are recomputed from full `predictions.jsonl` artifacts written by job `94e2d0cc-b8e`.
+| method | in-window | 4x | 16x |
+|---|---:|---:|---:|
+| GOAT (3 seeds) | 1.6872 | 1.5121 | 1.5551 |
+| ALiBi (3 seeds) | 1.7053 | 1.5280 | 1.5782 |
+| RoPE | 1.6975 | 3.4126 | 3.8638 |
+| NoPE | 1.8541 | 3.6555 | 6.1205 |
 
-| Experiment | Method | Train token acc | Extrap token acc | Deep extrap token acc | Extrap exact acc | Params M | Dense bias elems |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| passkey retrieval, 4-digit | standard_attention | 0.9904 | 0.4579 | 0.4175 | 0.0166 | 0.2693 | 0 |
-| passkey retrieval, 4-digit | goat | 0.9984 | 0.8810 | 0.7163 | 0.6250 | 0.2695 | 0 |
-| passkey retrieval, 8-digit | standard_attention | 0.8849 | 0.4677 | 0.3976 | 0.0005 | 0.2693 | 0 |
-| passkey retrieval, 8-digit | goat | 0.9999 | 0.9998 | 0.9995 | 0.9980 | 0.2695 | 0 |
+- **Seed std (GOAT):** 0.0005 / 0.0019 / 0.0023.
+- **Variants:** lr 2e-3 scores +0.022 raw and batch 32 +0.022; 2x data scores +0.136 (over budget); ½ training −0.199; uniform prior init −4.04.
 
-This supports `core_claim_plus` at reduced scale: GOAT retains substantially higher answer-token and exact-span accuracy beyond the training context length in the core setting and an additional 8-digit setting, while keeping model size comparable and using no dense context-length-specific bias table.
+## Jobs this iteration
 
-The copy-mixture diagnostic remains a negative secondary result:
+1. `6348205d-a39`: device-selection bug (fixed).
+2. `5f66df60-9c3`:
+   - trained everything;
+   - the first audit found a false-positive causality failure and a 1-in-256 peek that passed.
+3. `dbd784b0-ce4`:
+   - rebuilt the check and trained two within-budget variants;
+   - honest GOAT failed because of TorchScript first-call vs fused-graph rounding.
+4. `189c7975-0ac`: fixed scorer; full audit (all shortcuts fail, honest models are bit-exact) and final score files; CPU-only cost about 11.5 min per run.
 
-| Experiment | Method | Extrap accuracy | Extrap perplexity | Prior target mass |
-| --- | --- | ---: | ---: | ---: |
-| copy mixture routing-only | standard_attention | 0.8242 | 2.1840 | 0.0509 |
-| copy mixture routing-only | goat | 0.8244 | 2.1639 | 0.0053 |
+## Known limitations
 
-## Remaining
-
-- Optional next steps for future agents: add NIAH depth heatmaps, reproduce the C4 language-model setting at a larger scale, or extend to genomics/vision experiments.
-- Improve the copy-mixture prior diagnostic if Figure 1 reproduction is needed; current attempts did not recover the reported learned prior.
-
-## Issues
-
-- Final audit found no blocking packaging or scoring issues. `scripts/run.sh` now performs a fresh end-to-end reproduction, while `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` remain available for verifier slice checks.
-- Continuation audit found an evaluation provenance issue: the previous evaluator copied benefit metrics from method-authored summaries and method outputs contained sampled predictions. This was fixed by writing complete prediction artifacts and recomputing all official accuracy metrics in `eval/`.
-- Validation attempt 1 failed because the 8-digit standard-attention operational reference target used `0.20` for extrapolated token accuracy while the reproduced reduced-scale baseline was `0.4677`. The paper does not tabulate this value; after inspecting Figure 3(a), the target was corrected to a plotted-range value of `0.45`, and `python validate.py --compare` passes.
-- Continuation audit found one documentation mismatch: `briefing/problem.md` still listed copy-mixture prior mass as a success criterion even though official scoring only includes passkey retrieval. This was fixed by clarifying copy-mixture as an unscored secondary diagnostic.
-- The paper reports the copy-mixture result qualitatively in Figure 1, so the failed copy-mixture diagnostic is documented here but excluded from the official scored target set.
-- PyTorch is not installed on the login node environment, so model execution is deferred to the compute container.
-- The scheduler-provided log paths from job `669bf4e1-2ff` were not visible inside this container, but the expected artifacts were present in `outputs/`, `checkpoints/`, and `scoring/`.
-- The scheduler-provided log paths from job `249b0380-024` were also not visible inside this container; artifacts were again present locally.
-- The scheduler-provided log paths from job `58591b88-cb0` were also not visible inside this container; passkey artifacts were present locally.
-- The scheduler-provided scratch log paths from job `94e2d0cc-b8e` were not visible inside this container, but local copies under `jobs/94e2d0cc-b8e/` were available and showed a successful run.
-
-## Deviations from Paper
-
-- The paper's main language-model setting uses a 125M GPT-style model trained on 4B C4 tokens at context length 2048. This reproduction uses a small Transformer on the paper's synthetic passkey retrieval task to fit the available budget.
-- The implemented copy-mixture benchmark evaluates numeric prior-recovery metrics derived from the Figure 1 task because the paper does not provide a numeric table for that figure.
-- The next diagnostic run disables residual/MLP shortcuts for the copy-mixture model so that task success depends on attention routing. This is a diagnostic scaling change for Figure 1, not a change to the GOAT attention algorithm.
-- The passkey benchmark uses shorter train contexts and a small Transformer rather than the paper's 125M-scale setup. It preserves the paper's procedure: train a causal LM within a fixed context window and test retrieval beyond that window. The final scorer includes both the earlier 4-digit scaled setting and an 8-digit setting matching the paper's key length.
-- The GOAT attention algorithm itself is not replaced: it uses additive learned log-priors, Fourier relative factors, key-only sink bias, content/prior subspace separation, and a single SDPA call.
+See `HARDENING.md` §7:
+- reduced scale;
+- RoPE vs ALiBi in-window order differs from the paper;
+- the relative Fourier term's contribution is not resolved at this scale;
+- training budget and training data cannot be checked by the scorer;
+- DNA, vision and passkey/NIAH are not scored.

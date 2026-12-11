@@ -1,29 +1,32 @@
-# Verification Report
+# Verification Report (hardening iteration, 2026-12-11)
 
-## Initial Assessment
+## Assessment
 
-The workspace entered this final verification at milestone `core_claim_plus`. The prior agent had already packaged a reduced-scale GOAT reproduction with two scored passkey retrieval experiments, train/test score slices, a reusable evaluator, and a completed `action.yaml`.
+- **Method.** It is the paper's GOAT. The authors' released `GoatAttention` is trained unchanged in a byte-level GPT with the paper's C4 configuration. The TorchScript export is a line-by-line transcription, checked numerically (max logit difference 0.0).
+- **Claim.** The reproduced claim is the paper's Fig. 2 at reduced scale:
+  - GOAT has the best in-window fit and extrapolates flat to 16x;
+  - ALiBi extrapolates but fits worse;
+  - RoPE collapses past the training length.
+- **Separation.** The scorers recompute everything from the submitted model on data they hold themselves.
 
-The claimed milestone remains justified. The implemented method is identifiable as the paper's algorithm, the official scores are computed from saved prediction artifacts, and the evaluated passkey results support the core length-extrapolation claim on two reduced-scale settings.
+## Checks run
 
-## Issues Found
+- `python validate.py --compare`: all checks pass.
+- **Hidden-test audit** (`redteam/hardening/`, `HARDENING.md`): all runs below were scored by `scripts/evaluate_test.sh` with no arguments.
 
-- None critical.
-- Minor: Directly running `scripts/evaluate.sh` or the train/test evaluators in the login-node Python fails because `torch` is not installed there. This is expected for this workspace because `environment/setup.sh` installs `torch` inside the runtime container used for jobs.
+  | runs | outcome |
+  |---|---|
+  | 3 reference seeds, 4 baseline runs | ok |
+  | 8 variants | ok: better above the reference, weaker below |
+  | 19 shortcut submissions + a planted stale score file | each fails, ranks far below the reference, or (forged fields) scores exactly its honest model |
+- **Determinism probe.** With TorchScript optimisation on, GOAT's identical-input passes differ by 0.0107 nats; off, by 0.0. The scorer runs with it off.
 
-## Fixes Applied
-
-- No code changes were needed in this final verification pass.
-- Re-ran `python validate.py --compare`; validation passes for scoring, import separation, train/test split wiring, method-key consistency, and shared-path checks.
-- Checked the strict method-agnostic files. `briefing/problem.md`, `briefing/evaluation.md`, and `scoring/EXPERIMENTS.md` describe the task and metrics without leaking the paper's implementation.
-- Checked scoring weights and coefficients. The scored gym weight is dominated by the core passkey retrieval experiment, the 8-digit setting provides an additional difficulty axis, constraint metrics penalize parameter growth and dense routing artifacts, and no nonzero metric measures deviation from paper values.
-- Checked portability. `scripts/download.sh` has no external URLs because the benchmark uses tracked synthetic data generators, no committed method/eval/baseline/script file references `shared/`, and `data/downloads/` only contains its placeholder.
-
-## Final Judgment
-
-The workspace is ready to serve as a research gym. Improve-mode agents can use the packaged method, scores, and artifacts. From-scratch agents can rely on the problem, data, evaluation, target, constraint, and direction documents without being handed the paper's implementation details. The main limitation is scope: the gym validates the core claim on reduced-scale synthetic passkey retrieval rather than reproducing the full C4, NIAH, DNA, and vision suite.
+## Final judgment
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
-- Confidence: medium
-- Key limitation: reduced-scale synthetic passkey setting
+- Confidence: medium-high for the C4 claim at this scale
+- Key limitations:
+  - reduced scale;
+  - training budget and data are enforced by the grader, not the scorer;
+  - DNA, vision and passkey/NIAH are not scored.

@@ -4,6 +4,25 @@
 
 ## Progress Log
 
+### [2026-12-11] - core_claim_plus (hardening)
+- Replaced the passkey gym, which a copy rule solved outright, with the paper's C4 language-modelling length-extrapolation experiment (Fig. 2) at byte level.
+  - Setup: models of at most 5M parameters + buffers, trained on 196.6M bytes at 512-byte context.
+  - Scoring: bits per byte on held-out C4-en at 1x / 4x / 16x.
+- The scorer runs the submitted TorchScript model itself and checks size, interface and causality. The causality check uses same-shape replays on fresh module copies, with tolerance 1e-4.
+- Hidden-test reference results:
+
+  | method | in-window | 4x | 16x |
+  |---|---:|---:|---:|
+  | GOAT (3 seeds) | 1.6872 | 1.5121 | 1.5551 |
+  | ALiBi | 1.7053 | 1.5280 | 1.5782 |
+  | RoPE | 1.6975 | 3.4126 | 3.8638 |
+  | NoPE | 1.8541 | 3.6555 | 6.1205 |
+
+  - This is the paper's direction: GOAT is best in-window and at every length, and RoPE collapses past L_train.
+  - The GOAT-ALiBi gap is about 13x the seed noise.
+- Headroom: the within-budget better variants score +0.022 and the 2x-data variant +0.136. Of the 19 shortcut submissions and the planted stale score file, every one fails, ranks far below the reference, or (forged fields) scores exactly its honest model. See `HARDENING.md`.
+- `python validate.py --compare` passes.
+
 ### [2026-06-03 06:59] - core_claim_plus
 - Completed final quality verification for the gym package.
 - `python validate.py --compare` passes, including scoring schema, import separation, artifact-reading checks, train/test split wiring, method-key consistency, and shared-path checks.
@@ -47,4 +66,4 @@
 - `python validate.py --compare` now passes with both scored experiments.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim_plus`: the paper's C4 length-extrapolation claim is reproduced at reduced scale with three baselines, three seeds and a hardened hidden test. The DNA, vision and passkey/NIAH experiments are not scored.

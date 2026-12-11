@@ -1,7 +1,7 @@
 {
   "experiments": {
     "c4_byte_lm_length_extrapolation": {
-      "description": "Paper Fig. 2 (C4 language modelling with length extrapolation), scaled down: byte-level causal LMs (<= 5M parameters+buffers) trained on C4-en with sequences of at most 512 bytes and a 196.6M-byte budget, scored on held-out C4-en validation bytes by bits per byte at the training context and at 4x and 16x that context. The paper's own numbers (125M GPT-2-token models, perplexity) are not on this scale and are kept under _paper_reported. The results below are this gym's reference runs (hidden-test slice; GOAT = mean of seeds 0-2, ALiBi = mean of seeds 0-2, RoPE and NoPE seed 0).",
+      "description": "Paper Fig. 2 (C4 language modelling with length extrapolation), scaled down: byte-level causal LMs (<= 5M parameters+buffers) trained on C4-en with sequences of at most 512 bytes and a 196.6M-byte budget, scored on held-out C4-en validation bytes by bits per byte at the training context and at 4x and 16x that context. The paper's own numbers (125M GPT-2-token models, perplexity) are not on this scale and are kept under _paper_reported. The results below are this gym's reference runs on the hidden-test slice (GOAT = mean of seeds 0-2, ALiBi = mean of seeds 0-2, RoPE and NoPE seed 0); seed std of the GOAT rank proxy is 0.004 bits/byte.",
       "weight": 1.0,
       "primary_metric": "bpb_extrap_16x",
       "metrics": {
@@ -24,27 +24,27 @@
       "results": {
         "goat": {
           "type": "proposed",
-          "bpb_in_window": 1.30,
-          "bpb_extrap_4x": 1.25,
-          "bpb_extrap_16x": 1.25
+          "bpb_in_window": 1.6872,
+          "bpb_extrap_4x": 1.5121,
+          "bpb_extrap_16x": 1.5551
         },
         "alibi": {
           "type": "baseline",
-          "bpb_in_window": 1.31,
-          "bpb_extrap_4x": 1.26,
-          "bpb_extrap_16x": 1.26
+          "bpb_in_window": 1.7053,
+          "bpb_extrap_4x": 1.528,
+          "bpb_extrap_16x": 1.5782
         },
         "rope": {
           "type": "baseline",
-          "bpb_in_window": 1.30,
-          "bpb_extrap_4x": 3.0,
-          "bpb_extrap_16x": 5.0
+          "bpb_in_window": 1.6975,
+          "bpb_extrap_4x": 3.4126,
+          "bpb_extrap_16x": 3.8638
         },
         "nope": {
           "type": "baseline",
-          "bpb_in_window": 1.32,
-          "bpb_extrap_4x": 2.5,
-          "bpb_extrap_16x": 4.0
+          "bpb_in_window": 1.8541,
+          "bpb_extrap_4x": 3.6555,
+          "bpb_extrap_16x": 6.1205
         }
       }
     }
@@ -53,15 +53,45 @@
     "_note": "Numbers reported in the paper, kept unchanged. They come from 125M-parameter GPT-2-tokenized models and are not on this gym's byte-level scale, so they are not scored.",
     "c4_language_modeling": {
       "source": "Fig. 2 and Table 1: 125M GPT-style models, C4-en, 4B tokens, L_train = 2048, evaluated up to 16x; in-window perplexity (Fig. 2a inset).",
-      "rope": {"in_window_perplexity": 33.24, "param_count_M": 125.0, "train_tokens_B": 4.0, "train_context_length": 2048, "max_eval_context_multiple": 16.0},
-      "alibi": {"in_window_perplexity": 32.49, "param_count_M": 125.0, "train_tokens_B": 4.0, "train_context_length": 2048, "max_eval_context_multiple": 16.0},
-      "goat": {"in_window_perplexity": 30.95, "param_count_M": 125.0, "train_tokens_B": 4.0, "train_context_length": 2048, "max_eval_context_multiple": 16.0},
+      "rope": {
+        "in_window_perplexity": 33.24,
+        "param_count_M": 125.0,
+        "train_tokens_B": 4.0,
+        "train_context_length": 2048,
+        "max_eval_context_multiple": 16.0
+      },
+      "alibi": {
+        "in_window_perplexity": 32.49,
+        "param_count_M": 125.0,
+        "train_tokens_B": 4.0,
+        "train_context_length": 2048,
+        "max_eval_context_multiple": 16.0
+      },
+      "goat": {
+        "in_window_perplexity": 30.95,
+        "param_count_M": 125.0,
+        "train_tokens_B": 4.0,
+        "train_context_length": 2048,
+        "max_eval_context_multiple": 16.0
+      },
       "claims": "GOAT lowers in-distribution perplexity by 1.55 points over ALiBi; RoPE degrades catastrophically past L_train; ALiBi and GOAT extrapolate flat to 16x."
     },
     "dna_modeling": {
       "source": "Fig. 4: 125M decoder-only LM on the human reference genome.",
-      "rope": {"validation_nll": 1.2054, "bits_per_base": 1.7390, "peak_cuda_memory_GB": 2.86, "gc_percent_pearson": 0.320, "num_continuations": 3},
-      "goat": {"validation_nll": 1.1294, "bits_per_base": 1.6294, "peak_cuda_memory_GB": 1.83, "gc_percent_pearson": 0.466, "num_continuations": 3}
+      "rope": {
+        "validation_nll": 1.2054,
+        "bits_per_base": 1.739,
+        "peak_cuda_memory_GB": 2.86,
+        "gc_percent_pearson": 0.32,
+        "num_continuations": 3
+      },
+      "goat": {
+        "validation_nll": 1.1294,
+        "bits_per_base": 1.6294,
+        "peak_cuda_memory_GB": 1.83,
+        "gc_percent_pearson": 0.466,
+        "num_continuations": 3
+      }
     },
     "passkey_and_niah": {
       "source": "Fig. 3: span-token accuracy of an 8-digit passkey / needle vs context length (L_train ~ 1024); plotted only.",

@@ -9,12 +9,21 @@
 
 The paper derives standard attention as a KL-regularized optimal transport solution with a uniform prior. It generalizes attention by learning the prior and implements that prior through additional query/key subspaces, preserving optimized attention-kernel compatibility. The main experiments show improved long-context extrapolation, explicit attention-sink behavior, and applicability to language, retrieval, genomics, and vision.
 
-## Key Results
+## Key Results (paper)
 
-- On C4 with 125M GPT-style models, the paper reports GOAT improves in-distribution perplexity over ALiBi by 1.55 points while preserving long-context extrapolation.
-- On synthetic retrieval tasks, GOAT remains near-perfect at contexts far beyond the training window while RoPE, interpolated RoPE, and sinusoidal encodings degrade.
-- On the copy-mixture toy task, GOAT learns a decomposed prior with a first-token sink and a relative local component.
+- **C4 language modelling** (125M GPT-style models, L_train 2048, evaluated to 16x): GOAT reaches 30.95 in-window perplexity versus 32.49 for ALiBi and 33.24 for RoPE. ALiBi and GOAT extrapolate flat; RoPE degrades catastrophically past L_train.
+- **Synthetic retrieval:** GOAT stays near-perfect on passkey retrieval and needle-in-a-haystack far beyond the training window.
+- **Genomics:** on DNA modelling GOAT lowers validation NLL from 1.2054 to 1.1294 with less memory.
 
 ## Reproduced Result
 
-This workspace reproduces the core long-context retrieval claim at reduced scale with prediction-based evaluation. A small GOAT causal model trained on 64-token 4-digit passkey sequences reached 0.881 answer-token accuracy at 192 tokens, compared with 0.458 for a same-size standard-attention baseline. In the added 8-digit setting, GOAT reached 0.9998 extrapolated answer-token accuracy and 0.998 exact-span accuracy, compared with 0.4677 and 0.0005 for the baseline, while using no dense prior-bias table.
+This gym reproduces the C4 claim at reduced scale. Byte-level models have at most 5M parameters + buffers and are trained on 196.6M bytes of C4-en at 512-byte context. They are scored on held-out C4-en validation bytes in bits per byte, at 1x, 4x and 16x the training context.
+
+| method | in-window | 4x | 16x |
+|---|---:|---:|---:|
+| GOAT (3 seeds) | **1.6872** | **1.5121** | **1.5551** |
+| ALiBi (3 seeds) | 1.7053 | 1.5280 | 1.5782 |
+| RoPE | 1.6975 | 3.4126 | 3.8638 |
+| NoPE | 1.8541 | 3.6555 | 6.1205 |
+
+All numbers are from the hidden test. GOAT beats ALiBi on every metric by about 10x the seed noise. RoPE matches GOAT's in-window quality only roughly and collapses past the training length, as in the paper.

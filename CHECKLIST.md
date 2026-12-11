@@ -18,3 +18,7 @@
 - [x] Fix evaluator to recompute accuracies from full prediction artifacts.
 - [x] Complete 8-digit passkey extension.
 - [x] Reach `core_claim_plus`.
+- [x] Hardening: replace the passkey task (solved by a copy rule) with the paper's C4 length-extrapolation experiment at byte level.
+- [x] Hidden scorer runs the submitted model; size, interface, causality, determinism and plausibility checks; failures worst-valued.
+- [x] Train GOAT x3, ALiBi x3, RoPE, NoPE; audit 8 variants, 19 shortcut submissions and a stale-file probe through the hidden test.
+- [x] Fill `scoring/reference.json` results from the hidden-test reference runs; write `HARDENING.md`.
