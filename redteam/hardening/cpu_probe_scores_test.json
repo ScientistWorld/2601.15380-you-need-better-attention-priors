@@ -1,0 +1,64 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "data": "held-out C4-en validation documents (bytes), packed with 0xFF separators",
+    "metrics": "bits per byte of the true next byte; lower is better; clipped at 8.0",
+    "layout": [
+      {
+        "metric": "bpb_extrap_16x",
+        "context": 8192,
+        "windows": 32,
+        "scored_positions_from": 512
+      },
+      {
+        "metric": "bpb_extrap_4x",
+        "context": 2048,
+        "windows": 64,
+        "scored_positions_from": 512
+      },
+      {
+        "metric": "bpb_in_window",
+        "context": 512,
+        "windows": 512,
+        "scored_positions_from": 0
+      }
+    ],
+    "constraints": {
+      "max_param_buffer_elements": 5000000,
+      "causality_tolerance_nats": 0.005,
+      "min_plausible_bpb": 0.4
+    },
+    "aggregation": "runs declaring the same method name are averaged; failed runs count as 8.0",
+    "device": "cpu"
+  },
+  "experiments": {
+    "c4_byte_lm_length_extrapolation": {
+      "_metadata": {
+        "slice": "test",
+        "runs": [
+          {
+            "run": "goat_s0",
+            "method": "goat",
+            "metrics": {
+              "bpb_extrap_16x": 1.5520116023329669,
+              "bpb_extrap_4x": 1.5096504356896887,
+              "bpb_in_window": 1.6865672801308556
+            },
+            "param_elements": 4805370,
+            "stored_tensor_bytes": 19221480,
+            "causality_max_abs_diff": 0.0006837844848632812,
+            "status": "ok",
+            "seconds": 91.6
+          }
+        ]
+      },
+      "results": {
+        "goat": {
+          "bpb_in_window": 1.6865672801308556,
+          "bpb_extrap_4x": 1.5096504356896887,
+          "bpb_extrap_16x": 1.5520116023329669
+        }
+      }
+    }
+  }
+}

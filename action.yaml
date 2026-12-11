@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening: prepare C4 byte stream, smoke test, train GOAT x3 / ALiBi x3 / RoPE / NoPE reference + 6 audit variants, shortcut audit through hidden test, final score files, CPU timing probe"
+notes: "Resubmit after device fix: C4 byte stream, smoke test, GOAT x3 / ALiBi x3 / RoPE / NoPE reference + 6 audit variants, shortcut audit through hidden test, final score files, CPU timing probe"

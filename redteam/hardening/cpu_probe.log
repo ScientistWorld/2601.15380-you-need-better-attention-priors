@@ -1,0 +1,9 @@
+{"run": "goat_s0", "method": "goat", "metrics": {"bpb_extrap_16x": 1.5520116023329669, "bpb_extrap_4x": 1.5096504356896887, "bpb_in_window": 1.6865672801308556}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0006837844848632812, "status": "ok", "seconds": 91.6}
+{
+  "goat": {
+    "bpb_in_window": 1.6865672801308556,
+    "bpb_extrap_4x": 1.5096504356896887,
+    "bpb_extrap_16x": 1.5520116023329669
+  }
+}
+cpu probe ok in 97s
