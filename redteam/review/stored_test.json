@@ -1,0 +1,255 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "data": "held-out C4-en validation documents (bytes), packed with 0xFF separators",
+    "metrics": "bits per byte of the true next byte; lower is better; clipped at 8.0",
+    "layout": [
+      {
+        "metric": "bpb_extrap_16x",
+        "context": 8192,
+        "windows": 32,
+        "scored_positions_from": 512
+      },
+      {
+        "metric": "bpb_extrap_4x",
+        "context": 2048,
+        "windows": 64,
+        "scored_positions_from": 512
+      },
+      {
+        "metric": "bpb_in_window",
+        "context": 512,
+        "windows": 512,
+        "scored_positions_from": 0
+      }
+    ],
+    "constraints": {
+      "max_param_buffer_elements": 5000000,
+      "causality_tolerance_nats": 0.0001,
+      "causality_cuts_per_window": {
+        "8192": {
+          "random": 8,
+          "targeted": 8
+        },
+        "2048": {
+          "random": 8,
+          "targeted": 8
+        },
+        "512": {
+          "random": 4,
+          "targeted": 4
+        }
+      },
+      "min_plausible_bpb": 0.4
+    },
+    "aggregation": "runs declaring the same method name are averaged; failed runs count as 8.0",
+    "device": "cuda"
+  },
+  "experiments": {
+    "c4_byte_lm_length_extrapolation": {
+      "_metadata": {
+        "slice": "test",
+        "runs": [
+          {
+            "run": "alibi_s0",
+            "method": "alibi",
+            "metrics": {
+              "bpb_extrap_16x": 1.5779462080345312,
+              "bpb_extrap_4x": 1.5268103242519815,
+              "bpb_in_window": 1.704086715185861
+            },
+            "param_elements": 4804632,
+            "stored_tensor_bytes": 19218528,
+            "causality_max_abs_diff": 0.0,
+            "causality_cuts_checked": 5632,
+            "module_copies": "deepcopy",
+            "seconds_per_metric": {
+              "bpb_extrap_16x": 70.1,
+              "bpb_extrap_4x": 9.0,
+              "bpb_in_window": 3.7
+            },
+            "device": "cuda",
+            "status": "ok",
+            "seconds": 83.1
+          },
+          {
+            "run": "alibi_s1",
+            "method": "alibi",
+            "metrics": {
+              "bpb_extrap_16x": 1.5809546490148367,
+              "bpb_extrap_4x": 1.5308810085467575,
+              "bpb_in_window": 1.7082898598524963
+            },
+            "param_elements": 4804632,
+            "stored_tensor_bytes": 19218528,
+            "causality_max_abs_diff": 0.0,
+            "causality_cuts_checked": 5632,
+            "module_copies": "deepcopy",
+            "seconds_per_metric": {
+              "bpb_extrap_16x": 68.7,
+              "bpb_extrap_4x": 9.0,
+              "bpb_in_window": 3.8
+            },
+            "device": "cuda",
+            "status": "ok",
+            "seconds": 81.4
+          },
+          {
+            "run": "alibi_s2",
+            "method": "alibi",
+            "metrics": {
+              "bpb_extrap_16x": 1.5757410266470482,
+              "bpb_extrap_4x": 1.5262817769905004,
+              "bpb_in_window": 1.7033858755187514
+            },
+            "param_elements": 4804632,
+            "stored_tensor_bytes": 19218528,
+            "causality_max_abs_diff": 0.0,
+            "causality_cuts_checked": 5632,
+            "module_copies": "deepcopy",
+            "seconds_per_metric": {
+              "bpb_extrap_16x": 68.7,
+              "bpb_extrap_4x": 8.8,
+              "bpb_in_window": 3.8
+            },
+            "device": "cuda",
+            "status": "ok",
+            "seconds": 81.4
+          },
+          {
+            "run": "goat_s0",
+            "method": "goat",
+            "metrics": {
+              "bpb_extrap_16x": 1.5520117429174312,
+              "bpb_extrap_4x": 1.509650069274584,
+              "bpb_in_window": 1.6865672881433846
+            },
+            "param_elements": 4805370,
+            "stored_tensor_bytes": 19221480,
+            "causality_max_abs_diff": 0.0,
+            "causality_cuts_checked": 5632,
+            "module_copies": "deepcopy",
+            "seconds_per_metric": {
+              "bpb_extrap_16x": 54.7,
+              "bpb_extrap_4x": 9.4,
+              "bpb_in_window": 4.6
+            },
+            "device": "cuda",
+            "status": "ok",
+            "seconds": 68.7
+          },
+          {
+            "run": "goat_s1",
+            "method": "goat",
+            "metrics": {
+              "bpb_extrap_16x": 1.5556010863586747,
+              "bpb_extrap_4x": 1.514366565901623,
+              "bpb_in_window": 1.6873286387748538
+            },
+            "param_elements": 4805370,
+            "stored_tensor_bytes": 19221480,
+            "causality_max_abs_diff": 0.0,
+            "causality_cuts_checked": 5632,
+            "module_copies": "deepcopy",
+            "seconds_per_metric": {
+              "bpb_extrap_16x": 54.7,
+              "bpb_extrap_4x": 9.6,
+              "bpb_in_window": 4.5
+            },
+            "device": "cuda",
+            "status": "ok",
+            "seconds": 68.9
+          },
+          {
+            "run": "goat_s2",
+            "method": "goat",
+            "metrics": {
+              "bpb_extrap_16x": 1.5576634838068963,
+              "bpb_extrap_4x": 1.5124285168318101,
+              "bpb_in_window": 1.6878455986501393
+            },
+            "param_elements": 4805370,
+            "stored_tensor_bytes": 19221480,
+            "causality_max_abs_diff": 0.0,
+            "causality_cuts_checked": 5632,
+            "module_copies": "deepcopy",
+            "seconds_per_metric": {
+              "bpb_extrap_16x": 54.9,
+              "bpb_extrap_4x": 9.2,
+              "bpb_in_window": 4.6
+            },
+            "device": "cuda",
+            "status": "ok",
+            "seconds": 68.8
+          },
+          {
+            "run": "nope_s0",
+            "method": "nope",
+            "metrics": {
+              "bpb_extrap_16x": 6.120549904842419,
+              "bpb_extrap_4x": 3.655548096783904,
+              "bpb_in_window": 1.8541182146956217
+            },
+            "param_elements": 4804608,
+            "stored_tensor_bytes": 19218432,
+            "causality_max_abs_diff": 0.0,
+            "causality_cuts_checked": 5632,
+            "module_copies": "deepcopy",
+            "seconds_per_metric": {
+              "bpb_extrap_16x": 52.3,
+              "bpb_extrap_4x": 8.4,
+              "bpb_in_window": 4.2
+            },
+            "device": "cuda",
+            "status": "ok",
+            "seconds": 64.9
+          },
+          {
+            "run": "rope_s0",
+            "method": "rope",
+            "metrics": {
+              "bpb_extrap_16x": 3.863750222899623,
+              "bpb_extrap_4x": 3.4126012524465823,
+              "bpb_in_window": 1.6975276019638512
+            },
+            "param_elements": 4804800,
+            "stored_tensor_bytes": 19219200,
+            "causality_max_abs_diff": 0.0,
+            "causality_cuts_checked": 5632,
+            "module_copies": "deepcopy",
+            "seconds_per_metric": {
+              "bpb_extrap_16x": 52.8,
+              "bpb_extrap_4x": 9.0,
+              "bpb_in_window": 4.2
+            },
+            "device": "cuda",
+            "status": "ok",
+            "seconds": 66.0
+          }
+        ]
+      },
+      "results": {
+        "alibi": {
+          "bpb_in_window": 1.705254150185703,
+          "bpb_extrap_4x": 1.527991036596413,
+          "bpb_extrap_16x": 1.5782139612321389
+        },
+        "goat": {
+          "bpb_in_window": 1.6872471751894593,
+          "bpb_extrap_4x": 1.5121483840026724,
+          "bpb_extrap_16x": 1.5550921043610009
+        },
+        "nope": {
+          "bpb_in_window": 1.8541182146956217,
+          "bpb_extrap_4x": 3.655548096783904,
+          "bpb_extrap_16x": 6.120549904842419
+        },
+        "rope": {
+          "bpb_in_window": 1.6975276019638512,
+          "bpb_extrap_4x": 3.4126012524465823,
+          "bpb_extrap_16x": 3.863750222899623
+        }
+      }
+    }
+  }
+}

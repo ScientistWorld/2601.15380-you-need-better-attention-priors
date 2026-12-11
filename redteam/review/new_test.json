@@ -1,0 +1,113 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "data": "held-out C4-en validation documents (bytes), packed with 0xFF separators",
+    "metrics": "bits per byte of the true next byte; lower is better; clipped at 8.0",
+    "layout": [
+      {
+        "metric": "bpb_extrap_16x",
+        "context": 8192,
+        "windows": 32,
+        "scored_positions_from": 512
+      },
+      {
+        "metric": "bpb_extrap_4x",
+        "context": 2048,
+        "windows": 64,
+        "scored_positions_from": 512
+      },
+      {
+        "metric": "bpb_in_window",
+        "context": 512,
+        "windows": 512,
+        "scored_positions_from": 0
+      }
+    ],
+    "constraints": {
+      "max_param_buffer_elements": 5000000,
+      "causality_tolerance_nats": 0.0001,
+      "causality_cuts_per_window": {
+        "8192": {
+          "random": 8,
+          "targeted": 8
+        },
+        "2048": {
+          "random": 8,
+          "targeted": 8
+        },
+        "512": {
+          "random": 4,
+          "targeted": 4
+        }
+      },
+      "min_plausible_bpb": 0.4
+    },
+    "aggregation": "runs declaring the same method name are averaged; failed runs count as 8.0",
+    "device": "cuda"
+  },
+  "experiments": {
+    "c4_byte_lm_length_extrapolation": {
+      "_metadata": {
+        "slice": "test",
+        "runs": [
+          {
+            "run": "goat_lr2e3_s3",
+            "method": "goat_lr2e3",
+            "metrics": {
+              "bpb_extrap_16x": 1.5565882938100097,
+              "bpb_extrap_4x": 1.5104137815284584,
+              "bpb_in_window": 1.680009753115878
+            },
+            "param_elements": 4805370,
+            "stored_tensor_bytes": 19221480,
+            "causality_max_abs_diff": 0.0,
+            "causality_cuts_checked": 5632,
+            "module_copies": "deepcopy",
+            "seconds_per_metric": {
+              "bpb_extrap_16x": 55.0,
+              "bpb_extrap_4x": 9.4,
+              "bpb_in_window": 4.5
+            },
+            "device": "cuda",
+            "status": "ok",
+            "seconds": 69.2
+          },
+          {
+            "run": "goat_s3",
+            "method": "goat",
+            "metrics": {
+              "bpb_extrap_16x": 1.557610200957523,
+              "bpb_extrap_4x": 1.5147349105746601,
+              "bpb_in_window": 1.6861215553636724
+            },
+            "param_elements": 4805370,
+            "stored_tensor_bytes": 19221480,
+            "causality_max_abs_diff": 0.0,
+            "causality_cuts_checked": 5632,
+            "module_copies": "deepcopy",
+            "seconds_per_metric": {
+              "bpb_extrap_16x": 55.0,
+              "bpb_extrap_4x": 9.5,
+              "bpb_in_window": 4.7
+            },
+            "device": "cuda",
+            "status": "ok",
+            "seconds": 69.2
+          }
+        ]
+      },
+      "results": {
+        "goat": {
+          "bpb_in_window": 1.6861215553636724,
+          "bpb_extrap_4x": 1.5147349105746601,
+          "bpb_extrap_16x": 1.557610200957523
+        },
+        "goat_lr2e3": {
+          "bpb_in_window": 1.680009753115878,
+          "bpb_extrap_4x": 1.5104137815284584,
+          "bpb_extrap_16x": 1.5565882938100097
+        }
+      }
+    }
+  }
+}
