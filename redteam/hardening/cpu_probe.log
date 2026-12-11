@@ -1,9 +1,9 @@
-{"run": "goat_s0", "method": "goat", "metrics": {"bpb_extrap_16x": 1.5520116023329669, "bpb_extrap_4x": 1.5096504356896887, "bpb_in_window": 1.6865672801308556}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0006837844848632812, "status": "ok", "seconds": 91.6}
+{"run": "goat_s0", "method": "goat", "metrics": {"bpb_extrap_16x": 1.5520116023329669, "bpb_extrap_4x": 1.509650435689688, "bpb_in_window": 1.6865672801308556}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 552.1, "bpb_extrap_4x": 82.1, "bpb_in_window": 53.2}, "device": "cpu", "status": "ok", "seconds": 687.5}
 {
   "goat": {
     "bpb_in_window": 1.6865672801308556,
-    "bpb_extrap_4x": 1.5096504356896887,
+    "bpb_extrap_4x": 1.509650435689688,
     "bpb_extrap_16x": 1.5520116023329669
   }
 }
-cpu probe ok in 97s
+cpu probe ok in 700s

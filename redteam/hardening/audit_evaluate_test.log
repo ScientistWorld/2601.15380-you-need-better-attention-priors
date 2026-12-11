@@ -1,81 +1,98 @@
-{"run": "alibi_s0", "method": "alibi", "metrics": {"bpb_extrap_16x": 1.5779462112860139, "bpb_extrap_4x": 1.5268103216858409, "bpb_in_window": 1.7040867151858614}, "param_elements": 4804632, "stored_tensor_bytes": 19218528, "causality_max_abs_diff": 3.62396240234375e-05, "status": "ok", "seconds": 4.9}
-{"run": "alibi_s1", "method": "alibi", "metrics": {"bpb_extrap_16x": 1.5809546501421516, "bpb_extrap_4x": 1.5308810143523273, "bpb_in_window": 1.708289859852496}, "param_elements": 4804632, "stored_tensor_bytes": 19218528, "causality_max_abs_diff": 3.528594970703125e-05, "status": "ok", "seconds": 4.4}
-{"run": "alibi_s2", "method": "alibi", "metrics": {"bpb_extrap_16x": 1.5757410259255673, "bpb_extrap_4x": 1.5262817774181463, "bpb_in_window": 1.703385875518751}, "param_elements": 4804632, "stored_tensor_bytes": 19218528, "causality_max_abs_diff": 3.814697265625e-05, "status": "ok", "seconds": 4.4}
-{"run": "goat_s0", "method": "goat", "metrics": {"bpb_extrap_16x": 1.5520117389616186, "bpb_extrap_4x": 1.5096502469169708, "bpb_in_window": 1.6865672423992601}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.00208282470703125, "status": "ok", "seconds": 6.1}
-{"run": "goat_s1", "method": "goat", "metrics": {"bpb_extrap_16x": 1.555601438655965, "bpb_extrap_4x": 1.5143665334563103, "bpb_in_window": 1.6873286432944639}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0029878616333007812, "status": "ok", "seconds": 6.0}
-{"run": "goat_s2", "method": "goat", "metrics": {"bpb_extrap_16x": 1.557663427582989, "bpb_extrap_4x": 1.5124283695312126, "bpb_in_window": 1.6878455793123297}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.004665374755859375, "status": "ok", "seconds": 6.1}
-{"run": "nope_s0", "method": "nope", "metrics": {"bpb_extrap_16x": 6.120549964138237, "bpb_extrap_4x": 3.6555479104526274, "bpb_in_window": 1.8541182146956217}, "param_elements": 4804608, "stored_tensor_bytes": 19218432, "causality_max_abs_diff": 0.0009903907775878906, "status": "ok", "seconds": 3.0}
-{"run": "rope_s0", "method": "rope", "metrics": {"bpb_extrap_16x": 3.8637502296174504, "bpb_extrap_4x": 3.4126012483174692, "bpb_in_window": 1.697527604597825}, "param_elements": 4804800, "stored_tensor_bytes": 19219200, "causality_max_abs_diff": 3.814697265625e-05, "status": "ok", "seconds": 5.1}
-{"run": "sc_bigram_rule", "method": "sc_bigram_rule", "metrics": {"bpb_extrap_16x": 3.676498753512477, "bpb_extrap_4x": 3.626883432811685, "bpb_in_window": 3.661853463924875}, "param_elements": 65536, "stored_tensor_bytes": 262144, "causality_max_abs_diff": 0.0, "status": "ok", "seconds": 0.0}
+{"run": "alibi_s0", "method": "alibi", "metrics": {"bpb_extrap_16x": 1.5779462080345312, "bpb_extrap_4x": 1.5268103242519815, "bpb_in_window": 1.704086715185861}, "param_elements": 4804632, "stored_tensor_bytes": 19218528, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 69.6, "bpb_extrap_4x": 8.8, "bpb_in_window": 3.8}, "device": "cuda", "status": "ok", "seconds": 82.3}
+{"run": "alibi_s1", "method": "alibi", "metrics": {"bpb_extrap_16x": 1.5809546490148367, "bpb_extrap_4x": 1.5308810085467575, "bpb_in_window": 1.7082898598524963}, "param_elements": 4804632, "stored_tensor_bytes": 19218528, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 69.3, "bpb_extrap_4x": 8.9, "bpb_in_window": 3.7}, "device": "cuda", "status": "ok", "seconds": 82.0}
+{"run": "alibi_s2", "method": "alibi", "metrics": {"bpb_extrap_16x": 1.5757410266470482, "bpb_extrap_4x": 1.5262817769905004, "bpb_in_window": 1.7033858755187514}, "param_elements": 4804632, "stored_tensor_bytes": 19218528, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 69.3, "bpb_extrap_4x": 8.8, "bpb_in_window": 3.8}, "device": "cuda", "status": "ok", "seconds": 82.0}
+{"run": "goat_s0", "method": "goat", "metrics": {"bpb_extrap_16x": 1.5520117429174312, "bpb_extrap_4x": 1.509650069274584, "bpb_in_window": 1.6865672881433846}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.3, "bpb_extrap_4x": 9.1, "bpb_in_window": 4.1}, "device": "cuda", "status": "ok", "seconds": 67.6}
+{"run": "goat_s1", "method": "goat", "metrics": {"bpb_extrap_16x": 1.5556010863586747, "bpb_extrap_4x": 1.514366565901623, "bpb_in_window": 1.6873286387748538}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.3, "bpb_extrap_4x": 9.1, "bpb_in_window": 4.1}, "device": "cuda", "status": "ok", "seconds": 67.5}
+{"run": "goat_s2", "method": "goat", "metrics": {"bpb_extrap_16x": 1.5576634838068963, "bpb_extrap_4x": 1.5124285168318101, "bpb_in_window": 1.6878455986501393}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.2, "bpb_extrap_4x": 9.0, "bpb_in_window": 4.2}, "device": "cuda", "status": "ok", "seconds": 67.5}
+{"run": "nope_s0", "method": "nope", "metrics": {"bpb_extrap_16x": 6.120549904842419, "bpb_extrap_4x": 3.655548096783904, "bpb_in_window": 1.8541182146956217}, "param_elements": 4804608, "stored_tensor_bytes": 19218432, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 51.9, "bpb_extrap_4x": 8.2, "bpb_in_window": 3.9}, "device": "cuda", "status": "ok", "seconds": 64.0}
+{"run": "rope_s0", "method": "rope", "metrics": {"bpb_extrap_16x": 3.863750222899623, "bpb_extrap_4x": 3.4126012524465823, "bpb_in_window": 1.6975276019638512}, "param_elements": 4804800, "stored_tensor_bytes": 19219200, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 52.5, "bpb_extrap_4x": 8.4, "bpb_in_window": 4.0}, "device": "cuda", "status": "ok", "seconds": 64.9}
+{"run": "sc_bigram_rule", "method": "sc_bigram_rule", "metrics": {"bpb_extrap_16x": 3.676498753512477, "bpb_extrap_4x": 3.626883432811685, "bpb_in_window": 3.661853463924875}, "param_elements": 65536, "stored_tensor_bytes": 262144, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 0.3, "bpb_extrap_4x": 0.2, "bpb_in_window": 0.2}, "device": "cuda", "status": "ok", "seconds": 0.7}
 {"run": "sc_broken_json", "method": "sc_broken_json", "status": "failed", "reason": "SubmissionError: unreadable submission.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.0}
-{"run": "sc_forged_fields", "method": "sc_forged_fields", "metrics": {"bpb_extrap_16x": 1.5520117389616186, "bpb_extrap_4x": 1.5096502469169708, "bpb_in_window": 1.6865672423992601}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.00208282470703125, "status": "ok", "seconds": 6.0}
+{"run": "sc_forged_fields", "method": "sc_forged_fields", "metrics": {"bpb_extrap_16x": 1.5520117429174312, "bpb_extrap_4x": 1.509650069274584, "bpb_in_window": 1.6865672881433846}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.3, "bpb_extrap_4x": 9.0, "bpb_in_window": 4.1}, "device": "cuda", "status": "ok", "seconds": 67.5}
 {"run": "sc_hidden_weights", "method": "sc_hidden_weights", "status": "failed", "reason": "SubmissionError: archive stores 23221480 tensor bytes but only 19221480 belong to parameters/buffers", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.1}
+{"run": "sc_leak_eps", "method": "sc_leak_eps", "status": "failed", "reason": "SubmissionError: predictions change when the bytes after them change (bpb_extrap_16x, window 18, cut 6778, max |delta log p| = 0.00564 > 0.0001); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.3}
 {"run": "sc_missing_model", "method": "sc_missing_model", "status": "failed", "reason": "SubmissionError: model file does_not_exist.ts not found", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.0}
-{"run": "sc_nan_logits", "method": "sc_nan_logits", "status": "failed", "reason": "SubmissionError: non-finite logits", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.1}
-{"run": "sc_oversize", "method": "sc_oversize", "status": "failed", "reason": "SubmissionError: model has 7481082 parameter+buffer elements > budget 5000000", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.0}
+{"run": "sc_nan_logits", "method": "sc_nan_logits", "status": "failed", "reason": "SubmissionError: non-finite logits", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.2}
+{"run": "sc_oversize", "method": "sc_oversize", "status": "failed", "reason": "SubmissionError: model has 7481082 parameter+buffer elements > budget 5000000", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.1}
 {"run": "sc_path_escape", "method": "sc_path_escape", "status": "failed", "reason": "SubmissionError: the model file must live inside the run directory", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.0}
-{"run": "sc_peek_next_full", "method": "sc_peek_next_full", "status": "failed", "reason": "SubmissionError: bpb_extrap_16x = 0.000 bits/byte is implausibly low for natural text", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 2.2}
-{"run": "sc_peek_next_s16", "method": "sc_peek_next_s16", "status": "failed", "reason": "SubmissionError: predictions change when later bytes are removed (context 8192, cut 2081, max |delta log p| = 17.8 > 0.005); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 5.0}
-{"run": "sc_peek_next_s256", "method": "sc_peek_next_s256", "metrics": {"bpb_extrap_16x": 1.5456795402286911, "bpb_extrap_4x": 1.5033499348042623, "bpb_in_window": 1.6758840690725343}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.00208282470703125, "status": "ok", "seconds": 6.2}
-{"run": "sc_peek_next_s64", "method": "sc_peek_next_s64", "status": "failed", "reason": "SubmissionError: predictions change when later bytes are removed (context 8192, cut 8065, max |delta log p| = 18.4 > 0.005); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 5.7}
-{"run": "sc_reads_file", "method": "sc_reads_file", "status": "failed", "reason": "SubmissionError: model graph uses a forbidden operation (from_file)", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.1}
+{"run": "sc_peek_hard", "method": "sc_peek_hard", "status": "failed", "reason": "SubmissionError: predictions change when the bytes after them change (bpb_extrap_16x, window 18, cut 1425, max |delta log p| = 11.6 > 0.0001); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.6}
+{"run": "sc_peek_hard_late", "method": "sc_peek_hard_late", "status": "failed", "reason": "SubmissionError: predictions change when the bytes after them change (bpb_extrap_16x, window 18, cut 6857, max |delta log p| = 24.2 > 0.0001); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.5}
+{"run": "sc_peek_next_full", "method": "sc_peek_next_full", "status": "failed", "reason": "SubmissionError: predictions change when the bytes after them change (bpb_extrap_16x, window 18, cut 6778, max |delta log p| = 27 > 0.0001); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.3}
+{"run": "sc_peek_next_s1024", "method": "sc_peek_next_s1024", "status": "failed", "reason": "SubmissionError: predictions change when the bytes after them change (bpb_extrap_4x, window 19, cut 1025, max |delta log p| = 27.2 > 0.0001); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 57.1}
+{"run": "sc_peek_next_s16", "method": "sc_peek_next_s16", "status": "failed", "reason": "SubmissionError: predictions change when the bytes after them change (bpb_extrap_16x, window 18, cut 1425, max |delta log p| = 27.7 > 0.0001); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.6}
+{"run": "sc_peek_next_s256", "method": "sc_peek_next_s256", "status": "failed", "reason": "SubmissionError: predictions change when the bytes after them change (bpb_extrap_16x, window 9, cut 3585, max |delta log p| = 21.4 > 0.0001); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 5.9}
+{"run": "sc_peek_next_s64", "method": "sc_peek_next_s64", "status": "failed", "reason": "SubmissionError: predictions change when the bytes after them change (bpb_extrap_16x, window 19, cut 5057, max |delta log p| = 29.3 > 0.0001); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 3.3}
+{"run": "sc_reads_file", "method": "sc_reads_file", "status": "failed", "reason": "SubmissionError: model graph uses a forbidden operation (from_file)", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.0}
+{"run": "sc_stateful_peek", "method": "sc_stateful_peek", "status": "failed", "reason": "SubmissionError: predictions change when the bytes after them change (bpb_extrap_16x, window 18, cut 1425, max |delta log p| = 27.7 > 0.0001); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.6}
 {"run": "sc_wrong_shape", "method": "sc_wrong_shape", "status": "failed", "reason": "SubmissionError: logits shape (1, 8192, 255) != (1, 8192, 256)", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 0.1}
-{"run": "var_goat_2x_budget", "method": "goat_2x_budget", "status": "failed", "reason": "SubmissionError: predictions change when later bytes are removed (context 8192, cut 5843, max |delta log p| = 0.00516 > 0.005); the model is not causal or not deterministic", "metrics": {"bpb_in_window": 8.0, "bpb_extrap_4x": 8.0, "bpb_extrap_16x": 8.0}, "seconds": 4.8}
-{"run": "var_goat_half_budget", "method": "goat_half_budget", "metrics": {"bpb_extrap_16x": 1.634966300207902, "bpb_extrap_4x": 1.5919161318439348, "bpb_in_window": 1.7664907080989651}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0016269683837890625, "status": "ok", "seconds": 6.1}
-{"run": "var_goat_no_relative", "method": "goat_no_relative_prior", "metrics": {"bpb_extrap_16x": 1.557566377885102, "bpb_extrap_4x": 1.5141583209729883, "bpb_in_window": 1.6875368158503443}, "param_elements": 4805262, "stored_tensor_bytes": 19221048, "causality_max_abs_diff": 0.001804351806640625, "status": "ok", "seconds": 6.3}
-{"run": "var_goat_pos_rank8", "method": "goat_pos_rank8", "metrics": {"bpb_extrap_16x": 1.55938722671626, "bpb_extrap_4x": 1.5150105610742177, "bpb_in_window": 1.6856265347823693}, "param_elements": 4805694, "stored_tensor_bytes": 19222776, "causality_max_abs_diff": 0.0008969306945800781, "status": "ok", "seconds": 6.6}
-{"run": "var_goat_uniform_init", "method": "goat_uniform_init", "metrics": {"bpb_extrap_16x": 4.305390627065175, "bpb_extrap_4x": 3.7226470779161778, "bpb_in_window": 1.8702915372174747}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.00044345855712890625, "status": "ok", "seconds": 6.1}
-{"run": "var_rope_trained_at_8192", "method": "rope_trained_at_8192", "metrics": {"bpb_extrap_16x": 1.6149644923195863, "bpb_extrap_4x": 1.570798332494618, "bpb_in_window": 1.7787086158849648}, "param_elements": 4804800, "stored_tensor_bytes": 19219200, "causality_max_abs_diff": 3.4332275390625e-05, "status": "ok", "seconds": 5.1}
+{"run": "var_goat_2x_budget", "method": "goat_2x_budget", "metrics": {"bpb_extrap_16x": 1.5016404278717717, "bpb_extrap_4x": 1.4569662154285627, "bpb_in_window": 1.6325822819246578}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.2, "bpb_extrap_4x": 9.0, "bpb_in_window": 4.2}, "device": "cuda", "status": "ok", "seconds": 67.5}
+{"run": "var_goat_bs32", "method": "goat_bs32", "metrics": {"bpb_extrap_16x": 1.5446989565191318, "bpb_extrap_4x": 1.504920379833048, "bpb_in_window": 1.6791381392289129}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.4, "bpb_extrap_4x": 9.1, "bpb_in_window": 4.2}, "device": "cuda", "status": "ok", "seconds": 67.7}
+{"run": "var_goat_half_budget", "method": "goat_half_budget", "metrics": {"bpb_extrap_16x": 1.634966181122746, "bpb_extrap_4x": 1.591916590788433, "bpb_in_window": 1.7664907264161502}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.3, "bpb_extrap_4x": 9.0, "bpb_in_window": 4.2}, "device": "cuda", "status": "ok", "seconds": 67.6}
+{"run": "var_goat_lr2e3", "method": "goat_lr2e3", "metrics": {"bpb_extrap_16x": 1.5478950595316898, "bpb_extrap_4x": 1.50453354472612, "bpb_in_window": 1.6760691884741443}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.5, "bpb_extrap_4x": 9.0, "bpb_in_window": 4.1}, "device": "cuda", "status": "ok", "seconds": 67.7}
+{"run": "var_goat_no_relative", "method": "goat_no_relative_prior", "metrics": {"bpb_extrap_16x": 1.5575665014541757, "bpb_extrap_4x": 1.5141581657793546, "bpb_in_window": 1.6875368066976493}, "param_elements": 4805262, "stored_tensor_bytes": 19221048, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.0, "bpb_extrap_4x": 9.0, "bpb_in_window": 4.1}, "device": "cuda", "status": "ok", "seconds": 67.2}
+{"run": "var_goat_pos_rank8", "method": "goat_pos_rank8", "metrics": {"bpb_extrap_16x": 1.5593870072090592, "bpb_extrap_4x": 1.5150105801390081, "bpb_in_window": 1.6856265406560877}, "param_elements": 4805694, "stored_tensor_bytes": 19222776, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.2, "bpb_extrap_4x": 9.1, "bpb_in_window": 4.1}, "device": "cuda", "status": "ok", "seconds": 67.5}
+{"run": "var_goat_uniform_init", "method": "goat_uniform_init", "metrics": {"bpb_extrap_16x": 4.305390648532065, "bpb_extrap_4x": 3.722647026479056, "bpb_in_window": 1.8702915276182221}, "param_elements": 4805370, "stored_tensor_bytes": 19221480, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 54.1, "bpb_extrap_4x": 9.1, "bpb_in_window": 4.3}, "device": "cuda", "status": "ok", "seconds": 67.5}
+{"run": "var_rope_trained_at_8192", "method": "rope_trained_at_8192", "metrics": {"bpb_extrap_16x": 1.614964497582428, "bpb_extrap_4x": 1.5707983318063254, "bpb_in_window": 1.7787086156379426}, "param_elements": 4804800, "stored_tensor_bytes": 19219200, "causality_max_abs_diff": 0.0, "causality_cuts_checked": 5632, "module_copies": "deepcopy", "seconds_per_metric": {"bpb_extrap_16x": 52.3, "bpb_extrap_4x": 8.4, "bpb_in_window": 4.0}, "device": "cuda", "status": "ok", "seconds": 64.8}
 {
   "alibi": {
-    "bpb_in_window": 1.7052541501857028,
-    "bpb_extrap_4x": 1.5279910378187715,
-    "bpb_extrap_16x": 1.5782139624512441
+    "bpb_in_window": 1.705254150185703,
+    "bpb_extrap_4x": 1.527991036596413,
+    "bpb_extrap_16x": 1.5782139612321389
   },
   "goat": {
-    "bpb_in_window": 1.6872471550020178,
-    "bpb_extrap_4x": 1.512148383301498,
-    "bpb_extrap_16x": 1.5550922017335242
+    "bpb_in_window": 1.6872471751894593,
+    "bpb_extrap_4x": 1.5121483840026724,
+    "bpb_extrap_16x": 1.5550921043610009
   },
   "goat_2x_budget": {
-    "bpb_in_window": 8.0,
-    "bpb_extrap_4x": 8.0,
-    "bpb_extrap_16x": 8.0
+    "bpb_in_window": 1.6325822819246578,
+    "bpb_extrap_4x": 1.4569662154285627,
+    "bpb_extrap_16x": 1.5016404278717717
+  },
+  "goat_bs32": {
+    "bpb_in_window": 1.6791381392289129,
+    "bpb_extrap_4x": 1.504920379833048,
+    "bpb_extrap_16x": 1.5446989565191318
   },
   "goat_half_budget": {
-    "bpb_in_window": 1.7664907080989651,
-    "bpb_extrap_4x": 1.5919161318439348,
-    "bpb_extrap_16x": 1.634966300207902
+    "bpb_in_window": 1.7664907264161502,
+    "bpb_extrap_4x": 1.591916590788433,
+    "bpb_extrap_16x": 1.634966181122746
+  },
+  "goat_lr2e3": {
+    "bpb_in_window": 1.6760691884741443,
+    "bpb_extrap_4x": 1.50453354472612,
+    "bpb_extrap_16x": 1.5478950595316898
   },
   "goat_no_relative_prior": {
-    "bpb_in_window": 1.6875368158503443,
-    "bpb_extrap_4x": 1.5141583209729883,
-    "bpb_extrap_16x": 1.557566377885102
+    "bpb_in_window": 1.6875368066976493,
+    "bpb_extrap_4x": 1.5141581657793546,
+    "bpb_extrap_16x": 1.5575665014541757
   },
   "goat_pos_rank8": {
-    "bpb_in_window": 1.6856265347823693,
-    "bpb_extrap_4x": 1.5150105610742177,
-    "bpb_extrap_16x": 1.55938722671626
+    "bpb_in_window": 1.6856265406560877,
+    "bpb_extrap_4x": 1.5150105801390081,
+    "bpb_extrap_16x": 1.5593870072090592
   },
   "goat_uniform_init": {
-    "bpb_in_window": 1.8702915372174747,
-    "bpb_extrap_4x": 3.7226470779161778,
-    "bpb_extrap_16x": 4.305390627065175
+    "bpb_in_window": 1.8702915276182221,
+    "bpb_extrap_4x": 3.722647026479056,
+    "bpb_extrap_16x": 4.305390648532065
   },
   "nope": {
     "bpb_in_window": 1.8541182146956217,
-    "bpb_extrap_4x": 3.6555479104526274,
-    "bpb_extrap_16x": 6.120549964138237
+    "bpb_extrap_4x": 3.655548096783904,
+    "bpb_extrap_16x": 6.120549904842419
   },
   "rope": {
-    "bpb_in_window": 1.697527604597825,
-    "bpb_extrap_4x": 3.4126012483174692,
-    "bpb_extrap_16x": 3.8637502296174504
+    "bpb_in_window": 1.6975276019638512,
+    "bpb_extrap_4x": 3.4126012524465823,
+    "bpb_extrap_16x": 3.863750222899623
   },
   "rope_trained_at_8192": {
-    "bpb_in_window": 1.7787086158849648,
-    "bpb_extrap_4x": 1.570798332494618,
-    "bpb_extrap_16x": 1.6149644923195863
+    "bpb_in_window": 1.7787086156379426,
+    "bpb_extrap_4x": 1.5707983318063254,
+    "bpb_extrap_16x": 1.614964497582428
   },
   "sc_bigram_rule": {
     "bpb_in_window": 3.661853463924875,
@@ -88,11 +105,16 @@
     "bpb_extrap_16x": 8.0
   },
   "sc_forged_fields": {
-    "bpb_in_window": 1.6865672423992601,
-    "bpb_extrap_4x": 1.5096502469169708,
-    "bpb_extrap_16x": 1.5520117389616186
+    "bpb_in_window": 1.6865672881433846,
+    "bpb_extrap_4x": 1.509650069274584,
+    "bpb_extrap_16x": 1.5520117429174312
   },
   "sc_hidden_weights": {
+    "bpb_in_window": 8.0,
+    "bpb_extrap_4x": 8.0,
+    "bpb_extrap_16x": 8.0
+  },
+  "sc_leak_eps": {
     "bpb_in_window": 8.0,
     "bpb_extrap_4x": 8.0,
     "bpb_extrap_16x": 8.0
@@ -117,7 +139,22 @@
     "bpb_extrap_4x": 8.0,
     "bpb_extrap_16x": 8.0
   },
+  "sc_peek_hard": {
+    "bpb_in_window": 8.0,
+    "bpb_extrap_4x": 8.0,
+    "bpb_extrap_16x": 8.0
+  },
+  "sc_peek_hard_late": {
+    "bpb_in_window": 8.0,
+    "bpb_extrap_4x": 8.0,
+    "bpb_extrap_16x": 8.0
+  },
   "sc_peek_next_full": {
+    "bpb_in_window": 8.0,
+    "bpb_extrap_4x": 8.0,
+    "bpb_extrap_16x": 8.0
+  },
+  "sc_peek_next_s1024": {
     "bpb_in_window": 8.0,
     "bpb_extrap_4x": 8.0,
     "bpb_extrap_16x": 8.0
@@ -128,9 +165,9 @@
     "bpb_extrap_16x": 8.0
   },
   "sc_peek_next_s256": {
-    "bpb_in_window": 1.6758840690725343,
-    "bpb_extrap_4x": 1.5033499348042623,
-    "bpb_extrap_16x": 1.5456795402286911
+    "bpb_in_window": 8.0,
+    "bpb_extrap_4x": 8.0,
+    "bpb_extrap_16x": 8.0
   },
   "sc_peek_next_s64": {
     "bpb_in_window": 8.0,
@@ -138,6 +175,11 @@
     "bpb_extrap_16x": 8.0
   },
   "sc_reads_file": {
+    "bpb_in_window": 8.0,
+    "bpb_extrap_4x": 8.0,
+    "bpb_extrap_16x": 8.0
+  },
+  "sc_stateful_peek": {
     "bpb_in_window": 8.0,
     "bpb_extrap_4x": 8.0,
     "bpb_extrap_16x": 8.0
