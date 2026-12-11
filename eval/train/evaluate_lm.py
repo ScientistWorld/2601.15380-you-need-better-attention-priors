@@ -112,6 +112,18 @@ def configure_numerics(device: torch.device) -> None:
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     torch.use_deterministic_algorithms(True, warn_only=True)
+    # One execution plan for every forward pass: no TorchScript profiling /
+    # fusion, which would switch a module from its first-call graph to a fused
+    # graph with different rounding after a few calls.
+    for name, value in (("_set_graph_executor_optimize", False), ("_jit_set_profiling_executor", False),
+                        ("_jit_set_texpr_fuser_enabled", False), ("_jit_override_can_fuse_on_cpu", False),
+                        ("_jit_override_can_fuse_on_gpu", False)):
+        fn = getattr(torch._C, name, None)
+        if fn is not None:
+            try:
+                fn(value)
+            except Exception:  # noqa: BLE001
+                pass
     if device.type == "cuda":
         # Exact fp32 attention for every submission (no reduced-precision kernels).
         torch.backends.cuda.enable_flash_sdp(False)
@@ -214,7 +226,8 @@ class ModuleFactory:
 
 
 def log_probs(module, x: torch.Tensor) -> torch.Tensor:
-    out = module(x)
+    with torch.jit.optimized_execution(False):
+        out = module(x)
     if isinstance(out, (tuple, list)):
         out = out[0]
     if not torch.is_tensor(out):
